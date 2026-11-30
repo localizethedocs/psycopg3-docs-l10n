@@ -25,7 +25,7 @@ msgstr "`!abc` -- Psycopg 抽象類別"
 msgid ""
 "The module exposes Psycopg definitions which can be used for static type "
 "checking."
-msgstr ""
+msgstr "該模組會公開可用於靜態型別檢查的 Psycopg 定義。"
 
 #: ../../../api/abc.rst:11
 msgid ""
