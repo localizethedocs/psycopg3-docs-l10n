@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr ""
 #: ../../../api/abc.rst:11
 msgid ""
 ":ref:`adapt-life-cycle` for more information about how these objects are "
-"used by Psycopg,"
+"used by Psycopg."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/abc.py:docstring
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Parameters"
 msgstr ""
 
-#: ../../../api/abc.rst:21 ../../../api/abc.rst:72
+#: ../../../api/abc.rst:21
 msgid "The type that will be managed by this dumper."
 msgstr ""
 
@@ -65,8 +65,8 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
 #: of psycopg.abc.Dumper.format:1
 msgid ""
-"The format that this class `dump()` method produces, `~psycopg.pq.Format."
-"TEXT` or `~psycopg.pq.Format.BINARY`."
+"The format that this class's `dump()` method produces, "
+"`~psycopg.pq.Format.TEXT` or `~psycopg.pq.Format.BINARY`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
@@ -126,9 +126,10 @@ msgstr ""
 
 #: ../../../api/abc.rst:57
 msgid ""
-"You can use the `psycopg.adapters`\\ ``.`` `~psycopg.adapt.AdaptersMap."
-"types` registry to find the OID of builtin types, and you can use `~psycopg."
-"types.TypeInfo` to extend the registry to custom types."
+"You can use the `psycopg.adapters`\\ ``.`` "
+"`~psycopg.adapt.AdaptersMap.types` registry to find the OID of builtin "
+"types, and you can use `~psycopg.types.TypeInfo` to extend the registry to "
+"custom types."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/abc.py:docstring
@@ -206,8 +207,8 @@ msgstr ""
 msgid ""
 "Once `Transformer.get_dumper()` has been notified by `get_key()` that this "
 "Dumper class cannot handle `!obj` itself, it will invoke `!upgrade()`, which "
-"should return a new `Dumper` instance, which will be reused for every "
-"objects for which `!get_key()` returns the same result."
+"should return a new `Dumper` instance, which will be reused for every object "
+"for which `!get_key()` returns the same result."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/abc.py:docstring
@@ -222,11 +223,15 @@ msgid ""
 "as `psycopg.adapt.Loader`."
 msgstr ""
 
+#: ../../../api/abc.rst:72
+msgid "The type that will be managed by this loader."
+msgstr ""
+
 #: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
 #: of psycopg.abc.Loader.format:1
 msgid ""
-"The format that this class `load()` method can convert, `~psycopg.pq.Format."
-"TEXT` or `~psycopg.pq.Format.BINARY`."
+"The format that this class's `load()` method can convert, "
+"`~psycopg.pq.Format.TEXT` or `~psycopg.pq.Format.BINARY`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/abc.py:docstring
@@ -247,7 +252,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/abc.py:docstring
 #: of psycopg.abc.AdaptContext:3
 msgid ""
-"Example of `!AdaptContext` are `~psycopg.Connection`, `~psycopg.Cursor`, "
+"Examples of `!AdaptContext` are `~psycopg.Connection`, `~psycopg.Cursor`, "
 "`~psycopg.adapt.Transformer`, `~psycopg.adapt.AdaptersMap`."
 msgstr ""
 
@@ -272,11 +277,38 @@ msgstr ""
 msgid "The connection used by this object, if available."
 msgstr ""
 
-#: ../../../api/abc.rst:0
-msgid "Return type"
+#: ../../../api/abc.rst:92
+msgid "Type aliases"
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/abc.py:docstring
-#: of psycopg.abc.AdaptContext.connection:3
-msgid "`~psycopg.Connection` or `~psycopg.AsyncConnection` or `!None`"
+#: ../../../api/abc.rst:96
+msgid ""
+"The type of the data handled by dumpers and loaders: an object implementing "
+"the buffer protocol."
+msgstr ""
+
+#: ../../../api/abc.rst:99
+msgid ""
+"A `Dumper.dump()` method can return any of these types. A `Loader.load()` "
+"method must accept all of them: don't assume you will receive `!bytes`, but "
+"convert the data with ``bytes(data)`` if you need methods such as `!"
+"decode()`."
+msgstr ""
+
+#: ../../../api/abc.rst:106
+msgid ""
+"The type of a query that can be passed to `~psycopg.Cursor.execute()` and "
+"similar methods. See :ref:`query-parameters` and :ref:`template-strings`."
+msgstr ""
+
+#: ../../../api/abc.rst:111
+msgid ""
+"Any `Query` type except a template string: the type of the queries that can "
+"be used with separate `Params`."
+msgstr ""
+
+#: ../../../api/abc.rst:116
+msgid ""
+"The type of the parameters of a query: a sequence, for ``%s`` positional "
+"placeholders, or a mapping, for ``%(name)s`` named placeholders."
 msgstr ""

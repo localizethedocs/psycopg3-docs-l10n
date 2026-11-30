@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,8 +23,8 @@ msgstr ""
 
 #: ../../../basic/tstrings.rst:13
 msgid ""
-"Psycopg can process queries expressed as `template strings`__ defined in :"
-"pep:`750` and implemented for the first time in Python 3.14."
+"Psycopg can process queries expressed as `template strings`__ defined "
+"in :pep:`750` and implemented for the first time in Python 3.14."
 msgstr ""
 
 #: ../../../basic/tstrings.rst:18
@@ -48,9 +48,9 @@ msgstr ""
 
 #: ../../../basic/tstrings.rst:33
 msgid ""
-"For example you can pass to a query some strings parameters, which may "
+"For example you can pass to a query some string parameters, which may "
 "contain unsafe characters such as ``'``, or come from untrusted sources such "
-"as a web form, and leave Psycopg to perform the right processing:"
+"as a web form, and let Psycopg perform the right processing:"
 msgstr ""
 
 #: ../../../basic/tstrings.rst:37
@@ -84,8 +84,8 @@ msgstr ""
 #: ../../../basic/tstrings.rst:56
 msgid ""
 "If you want to convert the template string to a regular string, instead of "
-"executing it directly, you can use the `sql.as_string()` or `~sql."
-"as_bytes()` functions:"
+"executing it directly, you can use the `sql.as_string()` or "
+"`~sql.as_bytes()` functions:"
 msgstr ""
 
 #: ../../../basic/tstrings.rst:60
@@ -99,7 +99,7 @@ msgstr ""
 #: ../../../basic/tstrings.rst:67
 msgid ""
 "With template strings it is also easy to parametrize parts of the query "
-"other than parameter values, for example tables or fields names:"
+"other than parameter values, for example table or field names:"
 msgstr ""
 
 #: ../../../basic/tstrings.rst:70
@@ -112,19 +112,19 @@ msgstr ""
 
 #: ../../../basic/tstrings.rst:76
 msgid ""
-"The ``:i`` specifies to merge `!table_name` to the query on the client using "
-"the `identifier syntax`__ before continuing with the normal processing "
+"The ``:i`` tells Psycopg to merge `!table_name` into the query on the client "
+"using the `identifier syntax`__ before continuing with the normal processing "
 "(which might involve preparing the query, sending the parameters separately, "
 "etc.)"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:84
+#: ../../../basic/tstrings.rst:85
 msgid "Format specifiers"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:86
+#: ../../../basic/tstrings.rst:87
 msgid ""
-"Format specifiers can be associated to template strings interpolation using "
+"Format specifiers can be associated with template string interpolation using "
 "a ``:`` in the placeholder, for example in ``{id:b}``. Psycopg supports a "
 "few format specifiers specifying :ref:`how to pass a parameter to the server "
 "<binary-data>` and a few format specifiers specifying how to compose query "
@@ -132,57 +132,57 @@ msgid ""
 "`psycopg.sql` objects."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:93
+#: ../../../basic/tstrings.rst:94
 msgid "The supported specifiers for parameter formats are:"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:95
+#: ../../../basic/tstrings.rst:96
 msgid ""
 "``s``: automatic parameter format, similar to using ``%s`` in a classic "
-"query. This is the same effect of using no format specifier."
+"query. This is the same effect as using no format specifier."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:97
+#: ../../../basic/tstrings.rst:98
 msgid ""
 "``b``: use the binary format to pass the parameter, similar to using ``%b`` "
 "in a classic query."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:99
+#: ../../../basic/tstrings.rst:100
 msgid ""
 "``t``: use the text format to pass the parameter, similar to using ``%t`` in "
 "a classic query."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:102
+#: ../../../basic/tstrings.rst:103
 msgid "The supported specifiers for query composition are:"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:104
+#: ../../../basic/tstrings.rst:105
 msgid ""
 "``i``: the parameter is an identifier_, for example a table or column name. "
 "The parameter must be a string or a `sql.Identifier` instance."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:106
+#: ../../../basic/tstrings.rst:107
 msgid ""
-"``l``: the parameter is a literal value, which will be merged to the query "
-"on the client. This allows to parametrize statements that :ref:`don't "
+"``l``: the parameter is a literal value, which will be merged into the query "
+"on the client. This allows you to parametrize statements that :ref:`don't "
 "support parametrization in PostgreSQL <server-side-binding>`."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:109
+#: ../../../basic/tstrings.rst:110
 msgid ""
 "``q``: the parameter is a snippet of statement to be included verbatim in "
 "the query. The parameter must be another template string or a `sql.SQL`\\/\\ "
 "`~sql.Composed` instance."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:120
+#: ../../../basic/tstrings.rst:121
 msgid "Example: NOTIFY"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:122
+#: ../../../basic/tstrings.rst:123
 msgid ""
 "The NOTIFY_ command takes a *channel* parameter (an identifier, so it must "
 "be quoted with double quotes if it contains any non-alphanumeric character), "
@@ -190,45 +190,45 @@ msgid ""
 "syntax, hence with single quotes)."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:129
+#: ../../../basic/tstrings.rst:130
 msgid ""
 "The :sql:`NOTIFY` command cannot be parametrized by PostgreSQL, so it must "
 "be composed entirely on the client side. Using template strings this could "
 "be as simple as:"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:133
+#: ../../../basic/tstrings.rst:134
 msgid ""
 "def send_notify(conn: Connection, channel: str, payload: str) -> None:\n"
 "    conn.execute(t\"NOTIFY {channel:i}, {payload:l}\")"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:138
+#: ../../../basic/tstrings.rst:139
 msgid ""
 "Calling the function with channel ``foo.bar`` and payload ``O'Reilly`` will "
 "result in executing the statement ``NOTIFY \"foo.bar\", 'O''Reilly'``."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:145
+#: ../../../basic/tstrings.rst:146
 msgid "Example: nested templates"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:147
+#: ../../../basic/tstrings.rst:148
 msgid ""
 "A string template merges literal parts of the query with parameters. It is "
 "also possible to pass templates to templates in order to compose more and "
 "more complex and dynamic SQL statements."
 msgstr ""
 
-#: ../../../basic/tstrings.rst:151
+#: ../../../basic/tstrings.rst:152
 msgid ""
-"For example let's say we have an `!User` Python object mapping to an "
-"``users`` database table. We might want to implement a `!search()` function "
-"to return users by a list of ids, by names pattern, by group. This function "
-"might be written as:"
+"For example let's say we have a `!User` Python object mapping to a ``users`` "
+"database table. We might want to implement a `!search()` function to return "
+"users by a list of ids, by name pattern, by group. This function might be "
+"written as:"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:156
+#: ../../../basic/tstrings.rst:157
 msgid ""
 "def search_users(\n"
 "    conn: Connection,\n"
@@ -253,7 +253,7 @@ msgid ""
 "    return cur.fetchall()"
 msgstr ""
 
-#: ../../../basic/tstrings.rst:180
+#: ../../../basic/tstrings.rst:181
 msgid ""
 "In this example we have used the `sql.SQL.join()` method overload that takes "
 "a list of templates and returns a joined template in order to create an AND-"
