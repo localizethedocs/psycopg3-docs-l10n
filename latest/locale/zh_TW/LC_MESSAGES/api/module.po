@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../../api/module.rst:2
 msgid "The `!psycopg` module"
-msgstr ""
+msgstr "`!psycopg` 模組"
 
 #: ../../../api/module.rst:4
 msgid ""
