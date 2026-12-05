@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,17 +23,17 @@ msgstr ""
 
 #: ../../../api/crdb.rst:8
 msgid ""
-"CockroachDB_ is a distributed database using the same fronted-backend "
-"protocol of PostgreSQL. As such, Psycopg can be used to write Python "
+"CockroachDB_ is a distributed database using the same frontend-backend "
+"protocol as PostgreSQL. As such, Psycopg can be used to write Python "
 "programs interacting with CockroachDB."
 msgstr ""
 
 #: ../../../api/crdb.rst:14
 msgid ""
 "Opening a connection to a CRDB database using `psycopg.connect()` provides a "
-"largely working object. However, using the `psycopg.crdb.connect()` function "
-"instead, Psycopg will create more specialised objects and provide a types "
-"mapping tweaked on the CockroachDB data model."
+"largely working object. However, if you use the `psycopg.crdb.connect()` "
+"function instead, Psycopg will create more specialised objects and provide a "
+"types mapping tweaked for the CockroachDB data model."
 msgstr ""
 
 #: ../../../api/crdb.rst:23
@@ -100,8 +100,8 @@ msgstr ""
 
 #: ../../../api/crdb.rst:66
 msgid ""
-"If you need an asynchronous connection use the `AsyncCrdbConnection."
-"connect()` method instead."
+"If you need an asynchronous connection use the "
+"`AsyncCrdbConnection.connect()` method instead."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/crdb/__init__.py:docstring
@@ -131,7 +131,7 @@ msgstr ""
 msgid "Wrapper for an async connection to a CockroachDB database."
 msgstr ""
 
-#: ../../../api/crdb.rst:82
+#: ../../../api/crdb.rst:81
 msgid "`psycopg.AsyncConnection` subclass."
 msgstr ""
 
@@ -141,24 +141,24 @@ msgid ""
 "`~psycopg.ConnectionInfo` subclass to get info about a CockroachDB database."
 msgstr ""
 
-#: ../../../api/crdb.rst:87
+#: ../../../api/crdb.rst:86
 msgid ""
 "The object is returned by the `~psycopg.Connection.info` attribute of "
 "`CrdbConnection` and `AsyncCrdbConnection`."
 msgstr ""
 
-#: ../../../api/crdb.rst:90
+#: ../../../api/crdb.rst:89
 msgid ""
 "The object behaves like `!ConnectionInfo`, with the following differences:"
 msgstr ""
 
-#: ../../../api/crdb.rst:94
+#: ../../../api/crdb.rst:93
 msgid "The `CockroachDB` string."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/crdb/__init__.py:docstring
 #: of psycopg.crdb.CrdbConnectionInfo.server_version:1
-msgid "Return the CockroachDB server version connected."
+msgid "Return the CockroachDB server version connected to."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/crdb/__init__.py:docstring
@@ -176,7 +176,7 @@ msgstr ""
 msgid ""
 "The map is used as a template when new connections are created, using "
 "`psycopg.crdb.connect()` (similarly to the way `psycopg.adapters` is used as "
-"template for new PostgreSQL connections)."
+"a template for new PostgreSQL connections)."
 msgstr ""
 
 #: ../../../api/crdb.rst:108

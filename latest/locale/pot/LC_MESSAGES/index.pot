@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr ""
 #: ../../../index.rst:8
 msgid ""
 "Psycopg 3 presents a familiar interface for everyone who has used `Psycopg "
-"2`_ or any other `DB-API 2.0`_ database adapter, but allows to use more "
+"2`_ or any other `DB-API 2.0`_ database adapter, but allows you to use more "
 "modern PostgreSQL and Python features, such as:"
 msgstr ""
 
@@ -51,7 +51,7 @@ msgid ":ref:`Support for static typing <static-typing>`"
 msgstr ""
 
 #: ../../../index.rst:16
-msgid ":ref:`Server-side parameters binding <server-side-binding>`"
+msgid ":ref:`Server-side parameter binding <server-side-binding>`"
 msgstr ""
 
 #: ../../../index.rst:17

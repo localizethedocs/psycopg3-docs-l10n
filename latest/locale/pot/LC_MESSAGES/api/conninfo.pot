@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -58,7 +58,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/conninfo.py:docstring
 #: of psycopg.conninfo.conninfo_to_dict:8
 msgid ""
-"Raise `~psycopg.ProgrammingError` if `!conninfo` is not a a valid connection "
+"Raise `~psycopg.ProgrammingError` if `!conninfo` is not a valid connection "
 "string."
 msgstr ""
 

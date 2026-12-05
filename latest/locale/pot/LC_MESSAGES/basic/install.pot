@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 17:18+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,15 +57,15 @@ msgid "Python: from version 3.10 to 3.15"
 msgstr ""
 
 #: ../../../basic/install.rst:28
-msgid "Python 3.8 and 3.9 are supported before Psycopg 3.3"
+msgid "Python 3.8 and 3.9 are supported in Psycopg versions before 3.3"
 msgstr ""
 
 #: ../../../basic/install.rst:29
-msgid "Python 3.7 is supported before Psycopg 3.2"
+msgid "Python 3.7 is supported in Psycopg versions before 3.2"
 msgstr ""
 
 #: ../../../basic/install.rst:30
-msgid "Python 3.6 is supported before Psycopg 3.1"
+msgid "Python 3.6 is supported in Psycopg versions before 3.1"
 msgstr ""
 
 #: ../../../basic/install.rst:32
@@ -73,7 +73,7 @@ msgid "PyPy: from version 3.10 to 3.11"
 msgstr ""
 
 #: ../../../basic/install.rst:34
-msgid "PyPy 3.9 is supported before Psycopg 3.3"
+msgid "PyPy 3.9 is supported in Psycopg versions before 3.3"
 msgstr ""
 
 #: ../../../basic/install.rst:35
@@ -81,12 +81,12 @@ msgid "**Note:** Only the pure Python installation is currently supported."
 msgstr ""
 
 #: ../../../basic/install.rst:37
-msgid "PostgreSQL: from version 10 to 18"
+msgid "PostgreSQL: from version 10 to 19"
 msgstr ""
 
 #: ../../../basic/install.rst:39
 msgid ""
-"**Note:** PostgreSQL `currently supported release`__ are actively tested in "
+"**Note:** PostgreSQL `currently supported releases`__ are actively tested in "
 "the CI. Out-of-support releases are supported on a best-effort basis."
 msgstr ""
 
@@ -109,7 +109,7 @@ msgid "Unofficial Python distributions such as Conda;"
 msgstr ""
 
 #: ../../../basic/install.rst:54
-msgid "Alternative PostgreSQL implementation;"
+msgid "Alternative PostgreSQL implementations;"
 msgstr ""
 
 #: ../../../basic/install.rst:55
@@ -120,7 +120,7 @@ msgstr ""
 msgid ""
 "If you use an unsupported system, things might work (because, for instance, "
 "the database may use the same wire protocol as PostgreSQL) but we cannot "
-"guarantee the correct working or a smooth ride."
+"guarantee correct operation or a smooth ride."
 msgstr ""
 
 #: ../../../basic/install.rst:65
@@ -247,15 +247,15 @@ msgstr ""
 
 #: ../../../basic/install.rst:125
 msgid ""
-"For further information about the differences between the packages see :ref:"
-"`pq-impl`."
+"For further information about the differences between the packages "
+"see :ref:`pq-impl`."
 msgstr ""
 
 #: ../../../basic/install.rst:128
 msgid ""
-"If your platform is not supported, or if the libpq packaged is not suitable, "
-"you should proceed to a :ref:`local installation <local-installation>` or a :"
-"ref:`pure Python installation <pure-python-installation>`."
+"If your platform is not supported, or if the packaged libpq is not suitable, "
+"you should proceed to a :ref:`local installation <local-installation>` or "
+"a :ref:`pure Python installation <pure-python-installation>`."
 msgstr ""
 
 #: ../../../basic/install.rst:134
@@ -281,7 +281,7 @@ msgstr ""
 #: ../../../basic/install.rst:153
 msgid ""
 "Starting from Psycopg 3.1.20, ARM64 macOS binary packages (i.e. for Apple M1 "
-"machines) are no more available for macOS versions before 14.0. Please "
+"machines) are no longer available for macOS versions before 14.0. Please "
 "upgrade your OS to at least 14.0 or use a :ref:`local <local-installation>` "
 "or a :ref:`Python <pure-python-installation>` installation."
 msgstr ""
@@ -296,9 +296,9 @@ msgstr ""
 
 #: ../../../basic/install.rst:168
 msgid ""
-"A \"Local installation\" results in a performing and maintainable library. "
-"The library will include the speed-up C module and will be linked to the "
-"system libraries (``libpq``, ``libssl``...) so that system upgrade of "
+"A \"Local installation\" results in a performant and maintainable library. "
+"The library will include the speed-up C package and will be linked to the "
+"system libraries (``libpq``, ``libssl``...) so that a system upgrade of the "
 "libraries will upgrade the libraries used by Psycopg 3 too. This is the "
 "preferred way to install Psycopg for a production site."
 msgstr ""
@@ -340,8 +340,8 @@ msgstr ""
 
 #: ../../../basic/install.rst:189
 msgid ""
-"This will install a self-contained package with all the libraries needed. If "
-"you are coming from Psycopg 2, this is the equivalent of installing the "
+"This will build the C package and link it to the system libraries. If you "
+"are coming from Psycopg 2, this is the equivalent of installing the "
 "``psycopg2`` package, both in terms of build requirements and system "
 "dependencies at runtime."
 msgstr ""
@@ -372,7 +372,7 @@ msgstr ""
 msgid ""
 "The pure Python installation is much slower than the :ref:`binary-"
 "installation` or :ref:`local-installation`. It is likely sufficient for "
-"local developments or small tasks but, for production loads, you might want "
+"local development or small tasks but, for production loads, you might want "
 "to install one of the speed-up extensions too."
 msgstr ""
 
@@ -417,7 +417,7 @@ msgstr ""
 msgid ""
 "In order to use the pool you must install the ``pool`` extra, using ``pip "
 "install \"psycopg[pool]\"``, or install the `psycopg_pool` package "
-"separately, which would allow to specify the release to install more "
+"separately, which would allow you to specify the release to install more "
 "precisely."
 msgstr ""
 
@@ -444,8 +444,8 @@ msgstr ""
 msgid ""
 "If your project is a final application (e.g. a service running on a server) "
 "you can require a specific implementation, for instance ``psycopg[c]``, "
-"after you have made sure that the prerequisites are met (e.g. the depending "
-"libraries and tools are installed in the host machine)."
+"after you have made sure that the prerequisites are met (e.g. the required "
+"libraries and tools are installed on the host machine)."
 msgstr ""
 
 #: ../../../basic/install.rst:269
@@ -458,6 +458,6 @@ msgstr ""
 msgid ""
 "If you want to make sure that a specific implementation is used you can "
 "specify the :envvar:`PSYCOPG_IMPL` environment variable: importing the "
-"library will fail if the implementation specified is not available. See :ref:"
-"`pq-impl`."
+"library will fail if the implementation specified is not available. "
+"See :ref:`pq-impl`."
 msgstr ""
