@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,15 +23,22 @@ msgstr ""
 
 #: ../../../api/rows.rst:8
 msgid ""
-"The module exposes a few generic `~psycopg.RowFactory` implementation, which "
-"can be used to retrieve data from the database in more complex structures "
-"than the basic tuples."
+"The module exposes a few generic `~psycopg.RowFactory` implementations, "
+"which can be used to retrieve data from the database in more complex "
+"structures than the basic tuples."
 msgstr ""
 
 #: ../../../api/rows.rst:12
 msgid ""
 "Check out :ref:`row-factory-create` for information about how to use these "
 "objects."
+msgstr ""
+
+#: ../../../api/rows.rst:16
+msgid ""
+"The type of the records returned by a cursor, for instance by "
+"`~psycopg.Cursor.fetchone()`. It depends on the cursor row factory: by "
+"default the records are tuples. See :ref:`static-typing` for details."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/rows.py:docstring
@@ -46,12 +53,12 @@ msgid ""
 "`~psycopg.Connection.cursor()` are called without a `!row_factory` parameter."
 msgstr ""
 
-#: ../../../api/rows.rst:16 ../../../api/rows.rst:24 ../../../api/rows.rst:32
-#: ../../../api/rows.rst:40 ../../../api/rows.rst:54
+#: ../../../api/rows.rst:22 ../../../api/rows.rst:30 ../../../api/rows.rst:38
+#: ../../../api/rows.rst:46 ../../../api/rows.rst:60
 msgid "Example::"
 msgstr ""
 
-#: ../../../api/rows.rst:18
+#: ../../../api/rows.rst:24
 msgid ""
 ">>> cur = conn.cursor(row_factory=tuple_row)\n"
 ">>> cur.execute(\"SELECT 10 AS foo, 'hello' AS bar\").fetchone()\n"
@@ -69,7 +76,7 @@ msgid ""
 "The dictionary keys are taken from the column names of the returned columns."
 msgstr ""
 
-#: ../../../api/rows.rst:26
+#: ../../../api/rows.rst:32
 msgid ""
 ">>> cur = conn.cursor(row_factory=dict_row)\n"
 ">>> cur.execute(\"SELECT 10 AS foo, 'hello' AS bar\").fetchone()\n"
@@ -88,7 +95,7 @@ msgid ""
 "with some mangling to deal with invalid names."
 msgstr ""
 
-#: ../../../api/rows.rst:34
+#: ../../../api/rows.rst:40
 msgid ""
 ">>> cur = conn.cursor(row_factory=namedtuple_row)\n"
 ">>> cur.execute(\"SELECT 10 AS foo, 'hello' AS bar\").fetchone()\n"
@@ -100,7 +107,7 @@ msgstr ""
 msgid "Generate a row factory returning the first column as a scalar value."
 msgstr ""
 
-#: ../../../api/rows.rst:42
+#: ../../../api/rows.rst:48
 msgid ""
 ">>> cur = conn.cursor(row_factory=scalar_row)\n"
 ">>> cur.execute(\"SELECT 10 AS foo, 'hello' AS bar\").fetchone()\n"
@@ -138,14 +145,14 @@ msgstr ""
 msgid "`!Callable[[Cursor],` `RowMaker`\\[~T]]"
 msgstr ""
 
-#: ../../../api/rows.rst:50
+#: ../../../api/rows.rst:56
 msgid ""
 "This is not a row factory, but rather a factory of row factories. Specifying "
 "`!row_factory=class_row(MyClass)` will create connections and cursors "
 "returning `!MyClass` objects on fetch."
 msgstr ""
 
-#: ../../../api/rows.rst:56
+#: ../../../api/rows.rst:62
 msgid ""
 "from dataclasses import dataclass\n"
 "import psycopg\n"
@@ -192,11 +199,11 @@ msgid ""
 "the query as keyword arguments."
 msgstr ""
 
-#: ../../../api/rows.rst:77
+#: ../../../api/rows.rst:83
 msgid "Formal rows protocols"
 msgstr ""
 
-#: ../../../api/rows.rst:79
+#: ../../../api/rows.rst:85
 msgid ""
 "These objects can be used to describe your own rows adapter for static "
 "typing checks, such as mypy_."
@@ -204,13 +211,13 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/rows.py:docstring
 #: of psycopg.rows.RowMaker:1
-msgid "Callable protocol taking a sequence of value and returning an object."
+msgid "Callable protocol taking a sequence of values and returning an object."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/rows.py:docstring
 #: of psycopg.rows.RowMaker:3
 msgid ""
-"The sequence of value is what is returned from a database query, already "
+"The sequence of values is what is returned from a database query, already "
 "adapted to the right Python types. The return value is the object that your "
 "program would like to receive: by default (`tuple_row()`) it is a simple "
 "tuple, but it may be any type of object."
@@ -221,7 +228,7 @@ msgstr ""
 msgid "Typically, `!RowMaker` functions are returned by `RowFactory`."
 msgstr ""
 
-#: ../../../api/rows.rst:89
+#: ../../../api/rows.rst:95
 msgid "Convert a sequence of values from the database to a finished object."
 msgstr ""
 
@@ -243,12 +250,12 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/rows.py:docstring
 #: of psycopg.rows.RowFactory:8
 msgid ""
-"For instance the `dict_row()` `!RowFactory` uses the names of the column to "
-"define the dictionary key and returns a `!RowMaker` function which would use "
-"the values to create a dictionary for each record."
+"For instance the `dict_row()` `!RowFactory` uses the names of the columns to "
+"define the dictionary keys and returns a `!RowMaker` function which would "
+"use the values to create a dictionary for each record."
 msgstr ""
 
-#: ../../../api/rows.rst:96
+#: ../../../api/rows.rst:102
 msgid "Inspect the result on a cursor and return a `RowMaker` to convert rows."
 msgstr ""
 
@@ -262,10 +269,10 @@ msgstr ""
 msgid "Like `RowFactory`, taking either type of cursor as argument."
 msgstr ""
 
-#: ../../../api/rows.rst:102
+#: ../../../api/rows.rst:108
 msgid ""
 "Note that it's easy to implement an object implementing both `!RowFactory` "
 "and `!AsyncRowFactory`: usually, everything you need to implement a row "
 "factory is to access the cursor's `~psycopg.Cursor.description`, which is "
-"provided by both the cursor flavours."
+"provided by both cursor flavours."
 msgstr ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -57,7 +57,7 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/__init__.py:docstring
 #: of psycopg.Error:1
-msgid "Base exception for all the errors psycopg will raise."
+msgid "Base exception for all the errors Psycopg will raise."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/__init__.py:docstring
@@ -84,7 +84,7 @@ msgstr ""
 
 #: ../../../api/errors.rst:48
 msgid ""
-"This attribute is also available as class attribute on the :ref:`sqlstate-"
+"This attribute is also available as a class attribute on the :ref:`sqlstate-"
 "exceptions` classes."
 msgstr ""
 
@@ -94,16 +94,12 @@ msgid ""
 "The connection object, if the error was raised from a connection attempt."
 msgstr ""
 
-#: ../../../api/errors.rst:0
-msgid "Return type"
-msgstr ""
-
 #: ../../../api/errors.rst:53
 msgid ""
 "It has been closed and will be in `~psycopg.pq.ConnStatus.BAD` state; "
 "however it might be useful to verify precisely what went wrong, for instance "
 "checking the `~psycopg.pq.PGconn.needs_password` and "
-"`~psycopg.pq.PGconn.used_password` attributes. Attempting to operate this "
+"`~psycopg.pq.PGconn.used_password` attributes. Attempting to operate on this "
 "connection will raise an :exc:`OperationalError`."
 msgstr ""
 
@@ -170,7 +166,7 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/__init__.py:docstring
 #: of psycopg.InternalError:1
-msgid "An error generated when the database encounters an internal error,"
+msgid "An error generated when the database encounters an internal error."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/__init__.py:docstring
@@ -182,7 +178,7 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/__init__.py:docstring
 #: of psycopg.ProgrammingError:1
-msgid "Exception raised for programming errors"
+msgid "Exception raised for programming errors."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/__init__.py:docstring
@@ -218,12 +214,12 @@ msgstr ""
 #: of psycopg.errors.ConnectionTimeout:3
 msgid ""
 "The error is raised if the ``connect_timeout`` is specified and a connection "
-"is not obtained in useful time."
+"is not obtained in time."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
 #: of psycopg.errors.CancellationTimeout:4 psycopg.errors.ConnectionTimeout:6
-#: psycopg.errors.PipelineAborted:3
+#: psycopg.errors.PipelineAborted:4
 msgid "Subclass of `~psycopg.OperationalError`."
 msgstr ""
 
@@ -237,7 +233,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
 #: of psycopg.errors.PipelineAborted:1
 msgid ""
-"Raised when a operation fails because the current pipeline is in aborted "
+"Raised when an operation fails because the current pipeline is in an aborted "
 "state."
 msgstr ""
 
@@ -260,42 +256,243 @@ msgstr ""
 #: ../../../api/errors.rst:105
 msgid ""
 "All the information available from the :pq:`PQresultErrorField()` function "
-"are exposed as attributes by the object. For instance the `!severity` "
-"attribute returns the `!PG_DIAG_SEVERITY` code. Please refer to the "
-"PostgreSQL documentation for the meaning of all the attributes."
+"is exposed as attributes by the object. For instance the `!severity` "
+"attribute returns the `!PG_DIAG_SEVERITY` code."
 msgstr ""
 
-#: ../../../api/errors.rst:110
-msgid "The attributes available are:"
-msgstr ""
-
-#: ../../../api/errors.rst:132
+#: ../../../api/errors.rst:109
 msgid ""
-"A string with the error field if available; `!None` if not available. The "
-"attribute value is available only for errors sent by the server: not all the "
-"fields are available for all the errors and for all the server versions."
+"Every attribute is a string with the error field if available; `!None` if "
+"not available. The attribute value is available only for errors sent by the "
+"server: not all the fields are available for all the errors and for all the "
+"server versions."
 msgstr ""
 
-#: ../../../api/errors.rst:141
+#: ../../../api/errors.rst:116
+msgid ""
+"The fields for schema name, table name, column name, data type name, and "
+"constraint name are supplied only for a limited number of error types. Do "
+"not assume that the presence of any of these fields guarantees the presence "
+"of another field."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.severity:1
+msgid "The severity of the notice or error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.severity:3
+msgid ""
+"The field contents are ``ERROR``, ``FATAL``, or ``PANIC`` (in an error "
+"message), or ``WARNING``, ``NOTICE``, ``DEBUG``, ``INFO``, or ``LOG`` (in a "
+"notice message), or a localized translation of one of these. Always present."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.severity_nonlocalized:1
+msgid "The severity of the notice or error, never localized."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.severity_nonlocalized:3
+msgid ""
+"This is identical to the `severity` field except that the contents are never "
+"localized. This is present only in reports generated by PostgreSQL versions "
+"9.6 and later."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.sqlstate:1
+msgid "The SQLSTATE code for the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.sqlstate:3
+msgid ""
+"The SQLSTATE code identifies the type of error that has occurred; it can be "
+"used by front-end applications to perform specific operations (such as error "
+"handling) in response to a particular database error. See :ref:`exceptions-"
+"list` for the possible values. This field is not localizable, and is always "
+"present."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.message_primary:1
+msgid "The primary human-readable error message (typically one line)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.message_primary:3
+msgid "Always present."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.message_detail:1
+msgid ""
+"An optional secondary error message carrying more detail about the problem."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.message_detail:4
+msgid "Might run to multiple lines."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.message_hint:1
+msgid "An optional suggestion what to do about the problem."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.message_hint:3
+msgid ""
+"This is intended to differ from detail in that it offers advice (potentially "
+"inappropriate) rather than hard facts. Might run to multiple lines."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.statement_position:1
+msgid ""
+"An error cursor position as an index into the original statement string."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.statement_position:4
+msgid ""
+"The value is a string containing a decimal integer. The first character has "
+"index 1, and positions are measured in characters not bytes."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.internal_position:1
+msgid "An error cursor position into an internally generated command."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.internal_position:3
+msgid ""
+"This is defined the same as the `statement_position` field, but it is used "
+"when the cursor position refers to an internally generated command rather "
+"than the one submitted by the client. The `internal_query` field will always "
+"appear when this field appears."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.internal_query:1
+msgid "The text of a failed internally-generated command."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.internal_query:3
+msgid "This could be, for example, an SQL query issued by a PL/pgSQL function."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.context:1
+msgid "An indication of the context in which the error occurred."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.context:3
+msgid ""
+"Presently this includes a call stack traceback of active procedural language "
+"functions and internally-generated queries. The trace is one entry per line, "
+"most recent first."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.schema_name:1
+msgid "The name of the schema containing the object associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.schema_name:3
+msgid ""
+"If the error was associated with a specific database object, the name of the "
+"schema containing that object, if any."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.table_name:1
+msgid "The name of the table associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.table_name:3
+msgid "Refer to the `schema_name` field for the name of the table's schema."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.column_name:1
+msgid "The name of the table column associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.column_name:3
+msgid ""
+"Refer to the `schema_name` and `table_name` fields to identify the table."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.datatype_name:1
+msgid "The name of the data type associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.datatype_name:3
+msgid ""
+"Refer to the `schema_name` field for the name of the data type's schema."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.constraint_name:1
+msgid "The name of the constraint associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.constraint_name:3
+msgid ""
+"Refer to fields listed above for the associated table or domain. (For this "
+"purpose, indexes are treated as constraints, even if they weren't created "
+"with constraint syntax.)"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.source_file:1
+msgid "The file name of the source-code location where the error was reported."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.source_line:1
+msgid ""
+"The line number of the source-code location where the error was reported."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
+#: of psycopg.errors.Diagnostic.source_function:1
+msgid "The name of the source-code function reporting the error."
+msgstr ""
+
+#: ../../../api/errors.rst:144
 msgid "SQLSTATE exceptions"
 msgstr ""
 
-#: ../../../api/errors.rst:143
+#: ../../../api/errors.rst:146
 msgid ""
-"Errors coming from a database server (as opposite as ones generated client-"
-"side, such as connection failed) usually have a 5-letters error code called "
+"Errors coming from a database server (as opposed to ones generated client-"
+"side, such as connection failed) usually have a 5-letter error code called "
 "SQLSTATE (available in the `~Diagnostic.sqlstate` attribute of the error's "
 "`~psycopg.Error.diag` attribute)."
 msgstr ""
 
-#: ../../../api/errors.rst:148
+#: ../../../api/errors.rst:151
 msgid ""
-"Psycopg exposes a different class for each SQLSTATE value, allowing to write "
-"idiomatic error handling code according to specific conditions happening in "
-"the database:"
+"Psycopg exposes a different class for each SQLSTATE value, allowing you to "
+"write idiomatic error handling code according to specific conditions "
+"happening in the database:"
 msgstr ""
 
-#: ../../../api/errors.rst:152
+#: ../../../api/errors.rst:155
 msgid ""
 "try:\n"
 "    cur.execute(\"LOCK TABLE mytable IN ACCESS EXCLUSIVE MODE NOWAIT\")\n"
@@ -303,32 +500,28 @@ msgid ""
 "    locked = True"
 msgstr ""
 
-#: ../../../api/errors.rst:159
+#: ../../../api/errors.rst:162
 msgid ""
 "The exception names are generated from the PostgreSQL source code and "
-"includes classes for every error defined by PostgreSQL in versions between "
-"9.6 and 15. Every class in the module is named after what referred as "
+"include classes for every error defined by PostgreSQL in versions between "
+"9.6 and 15. Every class in the module is named after what is referred to as "
 "\"condition name\" `in the documentation`__, converted to CamelCase: e.g. "
 "the error 22012, ``division_by_zero`` is exposed by this module as the class "
 "`!DivisionByZero`. There is a handful of... exceptions to this rule, "
-"required for disambiguate name clashes: please refer to the :ref:`table "
-"below <exceptions-list>` for all the classes defined."
-msgstr ""
-
-#: ../../../api/errors.rst:170
-msgid ""
-"Every exception class is a subclass of one of the :ref:`standard DB-API "
-"exception <dbapi-exceptions>`, thus exposing the `~psycopg.Error` interface."
+"required to disambiguate name clashes: please refer to the :ref:`table below "
+"<exceptions-list>` for all the classes defined."
 msgstr ""
 
 #: ../../../api/errors.rst:173
-msgid "Added exceptions introduced in PostgreSQL 15."
+msgid ""
+"Every exception class is a subclass of one of the :ref:`standard DB-API "
+"exceptions <dbapi-exceptions>`, thus exposing the `~psycopg.Error` interface."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
 #: of psycopg.errors.lookup:1
 msgid ""
-"Lookup an error code or `constant name`__ and return its exception class."
+"Look up an error code or `constant name`__ and return its exception class."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/errors.py:docstring
@@ -358,7 +551,7 @@ msgstr ""
 
 #: ../../../api/errors.rst:196
 msgid ""
-"The following are all the SQLSTATE-related error classed defined by this "
+"The following are all the SQLSTATE-related error classes defined by this "
 "module, together with the base DBAPI exception they derive from."
 msgstr ""
 
@@ -393,7 +586,7 @@ msgstr ""
 #: ../../../api/errors.rst:232 ../../../api/errors.rst:235
 #: ../../../api/errors.rst:236 ../../../api/errors.rst:239
 #: ../../../api/errors.rst:242 ../../../api/errors.rst:243
-#: ../../../api/errors.rst:496
+#: ../../../api/errors.rst:497
 msgid "`!DatabaseError`"
 msgstr ""
 
@@ -432,47 +625,47 @@ msgstr ""
 #: ../../../api/errors.rst:213 ../../../api/errors.rst:214
 #: ../../../api/errors.rst:215 ../../../api/errors.rst:216
 #: ../../../api/errors.rst:217 ../../../api/errors.rst:218
-#: ../../../api/errors.rst:219 ../../../api/errors.rst:355
-#: ../../../api/errors.rst:358 ../../../api/errors.rst:359
-#: ../../../api/errors.rst:369 ../../../api/errors.rst:370
-#: ../../../api/errors.rst:371 ../../../api/errors.rst:372
-#: ../../../api/errors.rst:373 ../../../api/errors.rst:379
-#: ../../../api/errors.rst:380 ../../../api/errors.rst:381
-#: ../../../api/errors.rst:382 ../../../api/errors.rst:383
-#: ../../../api/errors.rst:386 ../../../api/errors.rst:387
-#: ../../../api/errors.rst:388 ../../../api/errors.rst:389
-#: ../../../api/errors.rst:390 ../../../api/errors.rst:391
-#: ../../../api/errors.rst:394 ../../../api/errors.rst:395
-#: ../../../api/errors.rst:404 ../../../api/errors.rst:405
-#: ../../../api/errors.rst:406 ../../../api/errors.rst:407
-#: ../../../api/errors.rst:408 ../../../api/errors.rst:460
-#: ../../../api/errors.rst:461 ../../../api/errors.rst:462
-#: ../../../api/errors.rst:463 ../../../api/errors.rst:464
-#: ../../../api/errors.rst:467 ../../../api/errors.rst:468
-#: ../../../api/errors.rst:469 ../../../api/errors.rst:470
-#: ../../../api/errors.rst:473 ../../../api/errors.rst:474
-#: ../../../api/errors.rst:475 ../../../api/errors.rst:476
-#: ../../../api/errors.rst:477 ../../../api/errors.rst:480
-#: ../../../api/errors.rst:481 ../../../api/errors.rst:482
-#: ../../../api/errors.rst:483 ../../../api/errors.rst:484
-#: ../../../api/errors.rst:485 ../../../api/errors.rst:486
-#: ../../../api/errors.rst:489 ../../../api/errors.rst:490
-#: ../../../api/errors.rst:491 ../../../api/errors.rst:492
-#: ../../../api/errors.rst:493 ../../../api/errors.rst:499
-#: ../../../api/errors.rst:500 ../../../api/errors.rst:503
-#: ../../../api/errors.rst:504 ../../../api/errors.rst:505
-#: ../../../api/errors.rst:506 ../../../api/errors.rst:507
-#: ../../../api/errors.rst:508 ../../../api/errors.rst:509
-#: ../../../api/errors.rst:510 ../../../api/errors.rst:511
-#: ../../../api/errors.rst:512 ../../../api/errors.rst:513
-#: ../../../api/errors.rst:514 ../../../api/errors.rst:515
-#: ../../../api/errors.rst:516 ../../../api/errors.rst:517
-#: ../../../api/errors.rst:518 ../../../api/errors.rst:519
-#: ../../../api/errors.rst:520 ../../../api/errors.rst:521
-#: ../../../api/errors.rst:522 ../../../api/errors.rst:523
-#: ../../../api/errors.rst:524 ../../../api/errors.rst:525
-#: ../../../api/errors.rst:526 ../../../api/errors.rst:527
-#: ../../../api/errors.rst:528 ../../../api/errors.rst:529
+#: ../../../api/errors.rst:219 ../../../api/errors.rst:356
+#: ../../../api/errors.rst:359 ../../../api/errors.rst:360
+#: ../../../api/errors.rst:370 ../../../api/errors.rst:371
+#: ../../../api/errors.rst:372 ../../../api/errors.rst:373
+#: ../../../api/errors.rst:374 ../../../api/errors.rst:380
+#: ../../../api/errors.rst:381 ../../../api/errors.rst:382
+#: ../../../api/errors.rst:383 ../../../api/errors.rst:384
+#: ../../../api/errors.rst:387 ../../../api/errors.rst:388
+#: ../../../api/errors.rst:389 ../../../api/errors.rst:390
+#: ../../../api/errors.rst:391 ../../../api/errors.rst:392
+#: ../../../api/errors.rst:395 ../../../api/errors.rst:396
+#: ../../../api/errors.rst:405 ../../../api/errors.rst:406
+#: ../../../api/errors.rst:407 ../../../api/errors.rst:408
+#: ../../../api/errors.rst:409 ../../../api/errors.rst:461
+#: ../../../api/errors.rst:462 ../../../api/errors.rst:463
+#: ../../../api/errors.rst:464 ../../../api/errors.rst:465
+#: ../../../api/errors.rst:468 ../../../api/errors.rst:469
+#: ../../../api/errors.rst:470 ../../../api/errors.rst:471
+#: ../../../api/errors.rst:474 ../../../api/errors.rst:475
+#: ../../../api/errors.rst:476 ../../../api/errors.rst:477
+#: ../../../api/errors.rst:478 ../../../api/errors.rst:481
+#: ../../../api/errors.rst:482 ../../../api/errors.rst:483
+#: ../../../api/errors.rst:484 ../../../api/errors.rst:485
+#: ../../../api/errors.rst:486 ../../../api/errors.rst:487
+#: ../../../api/errors.rst:490 ../../../api/errors.rst:491
+#: ../../../api/errors.rst:492 ../../../api/errors.rst:493
+#: ../../../api/errors.rst:494 ../../../api/errors.rst:500
+#: ../../../api/errors.rst:501 ../../../api/errors.rst:504
+#: ../../../api/errors.rst:505 ../../../api/errors.rst:506
+#: ../../../api/errors.rst:507 ../../../api/errors.rst:508
+#: ../../../api/errors.rst:509 ../../../api/errors.rst:510
+#: ../../../api/errors.rst:511 ../../../api/errors.rst:512
+#: ../../../api/errors.rst:513 ../../../api/errors.rst:514
+#: ../../../api/errors.rst:515 ../../../api/errors.rst:516
+#: ../../../api/errors.rst:517 ../../../api/errors.rst:518
+#: ../../../api/errors.rst:519 ../../../api/errors.rst:520
+#: ../../../api/errors.rst:521 ../../../api/errors.rst:522
+#: ../../../api/errors.rst:523 ../../../api/errors.rst:524
+#: ../../../api/errors.rst:525 ../../../api/errors.rst:526
+#: ../../../api/errors.rst:527 ../../../api/errors.rst:528
+#: ../../../api/errors.rst:529 ../../../api/errors.rst:530
 msgid "`!OperationalError`"
 msgstr ""
 
@@ -649,34 +842,34 @@ msgid "`!InvalidArgumentForXquery`"
 msgstr ""
 
 #: ../../../api/errors.rst:246 ../../../api/errors.rst:249
-#: ../../../api/errors.rst:252 ../../../api/errors.rst:352
-#: ../../../api/errors.rst:376 ../../../api/errors.rst:398
-#: ../../../api/errors.rst:401 ../../../api/errors.rst:411
-#: ../../../api/errors.rst:412 ../../../api/errors.rst:413
-#: ../../../api/errors.rst:414 ../../../api/errors.rst:415
-#: ../../../api/errors.rst:416 ../../../api/errors.rst:417
-#: ../../../api/errors.rst:418 ../../../api/errors.rst:419
-#: ../../../api/errors.rst:420 ../../../api/errors.rst:421
-#: ../../../api/errors.rst:422 ../../../api/errors.rst:423
-#: ../../../api/errors.rst:424 ../../../api/errors.rst:425
-#: ../../../api/errors.rst:426 ../../../api/errors.rst:427
-#: ../../../api/errors.rst:428 ../../../api/errors.rst:429
-#: ../../../api/errors.rst:430 ../../../api/errors.rst:431
-#: ../../../api/errors.rst:432 ../../../api/errors.rst:433
-#: ../../../api/errors.rst:434 ../../../api/errors.rst:435
-#: ../../../api/errors.rst:436 ../../../api/errors.rst:437
-#: ../../../api/errors.rst:438 ../../../api/errors.rst:439
-#: ../../../api/errors.rst:440 ../../../api/errors.rst:441
-#: ../../../api/errors.rst:442 ../../../api/errors.rst:443
-#: ../../../api/errors.rst:444 ../../../api/errors.rst:445
-#: ../../../api/errors.rst:446 ../../../api/errors.rst:447
-#: ../../../api/errors.rst:448 ../../../api/errors.rst:449
-#: ../../../api/errors.rst:450 ../../../api/errors.rst:451
-#: ../../../api/errors.rst:452 ../../../api/errors.rst:453
-#: ../../../api/errors.rst:454 ../../../api/errors.rst:457
-#: ../../../api/errors.rst:532 ../../../api/errors.rst:533
-#: ../../../api/errors.rst:534 ../../../api/errors.rst:535
-#: ../../../api/errors.rst:536
+#: ../../../api/errors.rst:252 ../../../api/errors.rst:353
+#: ../../../api/errors.rst:377 ../../../api/errors.rst:399
+#: ../../../api/errors.rst:402 ../../../api/errors.rst:412
+#: ../../../api/errors.rst:413 ../../../api/errors.rst:414
+#: ../../../api/errors.rst:415 ../../../api/errors.rst:416
+#: ../../../api/errors.rst:417 ../../../api/errors.rst:418
+#: ../../../api/errors.rst:419 ../../../api/errors.rst:420
+#: ../../../api/errors.rst:421 ../../../api/errors.rst:422
+#: ../../../api/errors.rst:423 ../../../api/errors.rst:424
+#: ../../../api/errors.rst:425 ../../../api/errors.rst:426
+#: ../../../api/errors.rst:427 ../../../api/errors.rst:428
+#: ../../../api/errors.rst:429 ../../../api/errors.rst:430
+#: ../../../api/errors.rst:431 ../../../api/errors.rst:432
+#: ../../../api/errors.rst:433 ../../../api/errors.rst:434
+#: ../../../api/errors.rst:435 ../../../api/errors.rst:436
+#: ../../../api/errors.rst:437 ../../../api/errors.rst:438
+#: ../../../api/errors.rst:439 ../../../api/errors.rst:440
+#: ../../../api/errors.rst:441 ../../../api/errors.rst:442
+#: ../../../api/errors.rst:443 ../../../api/errors.rst:444
+#: ../../../api/errors.rst:445 ../../../api/errors.rst:446
+#: ../../../api/errors.rst:447 ../../../api/errors.rst:448
+#: ../../../api/errors.rst:449 ../../../api/errors.rst:450
+#: ../../../api/errors.rst:451 ../../../api/errors.rst:452
+#: ../../../api/errors.rst:453 ../../../api/errors.rst:454
+#: ../../../api/errors.rst:455 ../../../api/errors.rst:458
+#: ../../../api/errors.rst:533 ../../../api/errors.rst:534
+#: ../../../api/errors.rst:535 ../../../api/errors.rst:536
+#: ../../../api/errors.rst:537
 msgid "`!ProgrammingError`"
 msgstr ""
 
@@ -750,6 +943,7 @@ msgstr ""
 #: ../../../api/errors.rst:317 ../../../api/errors.rst:318
 #: ../../../api/errors.rst:319 ../../../api/errors.rst:320
 #: ../../../api/errors.rst:321 ../../../api/errors.rst:322
+#: ../../../api/errors.rst:323
 msgid "`!DataError`"
 msgstr ""
 
@@ -1290,1455 +1484,1467 @@ msgid "`!NonstandardUseOfEscapeCharacter`"
 msgstr ""
 
 #: ../../../api/errors.rst:323
+msgid "``22P07``"
+msgstr ""
+
+#: ../../../api/errors.rst:323
+msgid "`!DatumVersionMismatch`"
+msgstr ""
+
+#: ../../../api/errors.rst:324
 msgid "**Class 23** - Integrity Constraint Violation"
 msgstr ""
 
-#: ../../../api/errors.rst:325
+#: ../../../api/errors.rst:326
 msgid "``23000``"
 msgstr ""
 
-#: ../../../api/errors.rst:325
+#: ../../../api/errors.rst:326
 msgid "`!IntegrityConstraintViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:325 ../../../api/errors.rst:326
-#: ../../../api/errors.rst:327 ../../../api/errors.rst:328
-#: ../../../api/errors.rst:329 ../../../api/errors.rst:330
-#: ../../../api/errors.rst:331
+#: ../../../api/errors.rst:326 ../../../api/errors.rst:327
+#: ../../../api/errors.rst:328 ../../../api/errors.rst:329
+#: ../../../api/errors.rst:330 ../../../api/errors.rst:331
+#: ../../../api/errors.rst:332
 msgid "`!IntegrityError`"
 msgstr ""
 
-#: ../../../api/errors.rst:326
+#: ../../../api/errors.rst:327
 msgid "``23001``"
 msgstr ""
 
-#: ../../../api/errors.rst:326
+#: ../../../api/errors.rst:327
 msgid "`!RestrictViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:327
+#: ../../../api/errors.rst:328
 msgid "``23502``"
 msgstr ""
 
-#: ../../../api/errors.rst:327
+#: ../../../api/errors.rst:328
 msgid "`!NotNullViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:328
+#: ../../../api/errors.rst:329
 msgid "``23503``"
 msgstr ""
 
-#: ../../../api/errors.rst:328
+#: ../../../api/errors.rst:329
 msgid "`!ForeignKeyViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:329
+#: ../../../api/errors.rst:330
 msgid "``23505``"
 msgstr ""
 
-#: ../../../api/errors.rst:329
+#: ../../../api/errors.rst:330
 msgid "`!UniqueViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:330
+#: ../../../api/errors.rst:331
 msgid "``23514``"
 msgstr ""
 
-#: ../../../api/errors.rst:330
+#: ../../../api/errors.rst:331
 msgid "`!CheckViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:331
+#: ../../../api/errors.rst:332
 msgid "``23P01``"
 msgstr ""
 
-#: ../../../api/errors.rst:331
+#: ../../../api/errors.rst:332
 msgid "`!ExclusionViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:332
+#: ../../../api/errors.rst:333
 msgid "**Class 24** - Invalid Cursor State"
 msgstr ""
 
-#: ../../../api/errors.rst:334
+#: ../../../api/errors.rst:335
 msgid "``24000``"
 msgstr ""
 
-#: ../../../api/errors.rst:334
+#: ../../../api/errors.rst:335
 msgid "`!InvalidCursorState`"
 msgstr ""
 
-#: ../../../api/errors.rst:334 ../../../api/errors.rst:337
-#: ../../../api/errors.rst:338 ../../../api/errors.rst:339
-#: ../../../api/errors.rst:340 ../../../api/errors.rst:341
-#: ../../../api/errors.rst:342 ../../../api/errors.rst:343
-#: ../../../api/errors.rst:344 ../../../api/errors.rst:345
-#: ../../../api/errors.rst:346 ../../../api/errors.rst:347
-#: ../../../api/errors.rst:348 ../../../api/errors.rst:349
-#: ../../../api/errors.rst:362 ../../../api/errors.rst:363
-#: ../../../api/errors.rst:366 ../../../api/errors.rst:539
-#: ../../../api/errors.rst:540 ../../../api/errors.rst:541
+#: ../../../api/errors.rst:335 ../../../api/errors.rst:338
+#: ../../../api/errors.rst:339 ../../../api/errors.rst:340
+#: ../../../api/errors.rst:341 ../../../api/errors.rst:342
+#: ../../../api/errors.rst:343 ../../../api/errors.rst:344
+#: ../../../api/errors.rst:345 ../../../api/errors.rst:346
+#: ../../../api/errors.rst:347 ../../../api/errors.rst:348
+#: ../../../api/errors.rst:349 ../../../api/errors.rst:350
+#: ../../../api/errors.rst:363 ../../../api/errors.rst:364
+#: ../../../api/errors.rst:367 ../../../api/errors.rst:540
+#: ../../../api/errors.rst:541 ../../../api/errors.rst:542
 msgid "`!InternalError`"
 msgstr ""
 
-#: ../../../api/errors.rst:335
+#: ../../../api/errors.rst:336
 msgid "**Class 25** - Invalid Transaction State"
 msgstr ""
 
-#: ../../../api/errors.rst:337
+#: ../../../api/errors.rst:338
 msgid "``25000``"
 msgstr ""
 
-#: ../../../api/errors.rst:337
+#: ../../../api/errors.rst:338
 msgid "`!InvalidTransactionState`"
 msgstr ""
 
-#: ../../../api/errors.rst:338
+#: ../../../api/errors.rst:339
 msgid "``25001``"
 msgstr ""
 
-#: ../../../api/errors.rst:338
+#: ../../../api/errors.rst:339
 msgid "`!ActiveSqlTransaction`"
 msgstr ""
 
-#: ../../../api/errors.rst:339
+#: ../../../api/errors.rst:340
 msgid "``25002``"
 msgstr ""
 
-#: ../../../api/errors.rst:339
+#: ../../../api/errors.rst:340
 msgid "`!BranchTransactionAlreadyActive`"
 msgstr ""
 
-#: ../../../api/errors.rst:340
+#: ../../../api/errors.rst:341
 msgid "``25003``"
 msgstr ""
 
-#: ../../../api/errors.rst:340
+#: ../../../api/errors.rst:341
 msgid "`!InappropriateAccessModeForBranchTransaction`"
 msgstr ""
 
-#: ../../../api/errors.rst:341
+#: ../../../api/errors.rst:342
 msgid "``25004``"
 msgstr ""
 
-#: ../../../api/errors.rst:341
+#: ../../../api/errors.rst:342
 msgid "`!InappropriateIsolationLevelForBranchTransaction`"
 msgstr ""
 
-#: ../../../api/errors.rst:342
+#: ../../../api/errors.rst:343
 msgid "``25005``"
 msgstr ""
 
-#: ../../../api/errors.rst:342
+#: ../../../api/errors.rst:343
 msgid "`!NoActiveSqlTransactionForBranchTransaction`"
 msgstr ""
 
-#: ../../../api/errors.rst:343
+#: ../../../api/errors.rst:344
 msgid "``25006``"
 msgstr ""
 
-#: ../../../api/errors.rst:343
+#: ../../../api/errors.rst:344
 msgid "`!ReadOnlySqlTransaction`"
 msgstr ""
 
-#: ../../../api/errors.rst:344
+#: ../../../api/errors.rst:345
 msgid "``25007``"
 msgstr ""
 
-#: ../../../api/errors.rst:344
+#: ../../../api/errors.rst:345
 msgid "`!SchemaAndDataStatementMixingNotSupported`"
 msgstr ""
 
-#: ../../../api/errors.rst:345
+#: ../../../api/errors.rst:346
 msgid "``25008``"
 msgstr ""
 
-#: ../../../api/errors.rst:345
+#: ../../../api/errors.rst:346
 msgid "`!HeldCursorRequiresSameIsolationLevel`"
 msgstr ""
 
-#: ../../../api/errors.rst:346
+#: ../../../api/errors.rst:347
 msgid "``25P01``"
 msgstr ""
 
-#: ../../../api/errors.rst:346
+#: ../../../api/errors.rst:347
 msgid "`!NoActiveSqlTransaction`"
 msgstr ""
 
-#: ../../../api/errors.rst:347
+#: ../../../api/errors.rst:348
 msgid "``25P02``"
 msgstr ""
 
-#: ../../../api/errors.rst:347
+#: ../../../api/errors.rst:348
 msgid "`!InFailedSqlTransaction`"
 msgstr ""
 
-#: ../../../api/errors.rst:348
+#: ../../../api/errors.rst:349
 msgid "``25P03``"
 msgstr ""
 
-#: ../../../api/errors.rst:348
+#: ../../../api/errors.rst:349
 msgid "`!IdleInTransactionSessionTimeout`"
 msgstr ""
 
-#: ../../../api/errors.rst:349
+#: ../../../api/errors.rst:350
 msgid "``25P04``"
 msgstr ""
 
-#: ../../../api/errors.rst:349
+#: ../../../api/errors.rst:350
 msgid "`!TransactionTimeout`"
 msgstr ""
 
-#: ../../../api/errors.rst:350
+#: ../../../api/errors.rst:351
 msgid "**Class 26** - Invalid SQL Statement Name"
 msgstr ""
 
-#: ../../../api/errors.rst:352
+#: ../../../api/errors.rst:353
 msgid "``26000``"
 msgstr ""
 
-#: ../../../api/errors.rst:352
+#: ../../../api/errors.rst:353
 msgid "`!InvalidSqlStatementName`"
 msgstr ""
 
-#: ../../../api/errors.rst:353
+#: ../../../api/errors.rst:354
 msgid "**Class 27** - Triggered Data Change Violation"
 msgstr ""
 
-#: ../../../api/errors.rst:355
+#: ../../../api/errors.rst:356
 msgid "``27000``"
 msgstr ""
 
-#: ../../../api/errors.rst:355
+#: ../../../api/errors.rst:356
 msgid "`!TriggeredDataChangeViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:356
+#: ../../../api/errors.rst:357
 msgid "**Class 28** - Invalid Authorization Specification"
 msgstr ""
 
-#: ../../../api/errors.rst:358
+#: ../../../api/errors.rst:359
 msgid "``28000``"
 msgstr ""
 
-#: ../../../api/errors.rst:358
+#: ../../../api/errors.rst:359
 msgid "`!InvalidAuthorizationSpecification`"
 msgstr ""
 
-#: ../../../api/errors.rst:359
+#: ../../../api/errors.rst:360
 msgid "``28P01``"
 msgstr ""
 
-#: ../../../api/errors.rst:359
+#: ../../../api/errors.rst:360
 msgid "`!InvalidPassword`"
 msgstr ""
 
-#: ../../../api/errors.rst:360
+#: ../../../api/errors.rst:361
 msgid "**Class 2B** - Dependent Privilege Descriptors Still Exist"
 msgstr ""
 
-#: ../../../api/errors.rst:362
+#: ../../../api/errors.rst:363
 msgid "``2B000``"
 msgstr ""
 
-#: ../../../api/errors.rst:362
+#: ../../../api/errors.rst:363
 msgid "`!DependentPrivilegeDescriptorsStillExist`"
 msgstr ""
 
-#: ../../../api/errors.rst:363
+#: ../../../api/errors.rst:364
 msgid "``2BP01``"
 msgstr ""
 
-#: ../../../api/errors.rst:363
+#: ../../../api/errors.rst:364
 msgid "`!DependentObjectsStillExist`"
 msgstr ""
 
-#: ../../../api/errors.rst:364
+#: ../../../api/errors.rst:365
 msgid "**Class 2D** - Invalid Transaction Termination"
 msgstr ""
 
-#: ../../../api/errors.rst:366
+#: ../../../api/errors.rst:367
 msgid "``2D000``"
 msgstr ""
 
-#: ../../../api/errors.rst:366
+#: ../../../api/errors.rst:367
 msgid "`!InvalidTransactionTermination`"
 msgstr ""
 
-#: ../../../api/errors.rst:367
+#: ../../../api/errors.rst:368
 msgid "**Class 2F** - SQL Routine Exception"
 msgstr ""
 
-#: ../../../api/errors.rst:369
+#: ../../../api/errors.rst:370
 msgid "``2F000``"
 msgstr ""
 
-#: ../../../api/errors.rst:369
+#: ../../../api/errors.rst:370
 msgid "`!SqlRoutineException`"
 msgstr ""
 
-#: ../../../api/errors.rst:370
+#: ../../../api/errors.rst:371
 msgid "``2F002``"
 msgstr ""
 
-#: ../../../api/errors.rst:370
+#: ../../../api/errors.rst:371
 msgid "`!ModifyingSqlDataNotPermitted`"
 msgstr ""
 
-#: ../../../api/errors.rst:371
+#: ../../../api/errors.rst:372
 msgid "``2F003``"
 msgstr ""
 
-#: ../../../api/errors.rst:371
+#: ../../../api/errors.rst:372
 msgid "`!ProhibitedSqlStatementAttempted`"
 msgstr ""
 
-#: ../../../api/errors.rst:372
+#: ../../../api/errors.rst:373
 msgid "``2F004``"
 msgstr ""
 
-#: ../../../api/errors.rst:372
+#: ../../../api/errors.rst:373
 msgid "`!ReadingSqlDataNotPermitted`"
 msgstr ""
 
-#: ../../../api/errors.rst:373
+#: ../../../api/errors.rst:374
 msgid "``2F005``"
 msgstr ""
 
-#: ../../../api/errors.rst:373
+#: ../../../api/errors.rst:374
 msgid "`!FunctionExecutedNoReturnStatement`"
 msgstr ""
 
-#: ../../../api/errors.rst:374
+#: ../../../api/errors.rst:375
 msgid "**Class 34** - Invalid Cursor Name"
 msgstr ""
 
-#: ../../../api/errors.rst:376
+#: ../../../api/errors.rst:377
 msgid "``34000``"
 msgstr ""
 
-#: ../../../api/errors.rst:376
+#: ../../../api/errors.rst:377
 msgid "`!InvalidCursorName`"
 msgstr ""
 
-#: ../../../api/errors.rst:377
+#: ../../../api/errors.rst:378
 msgid "**Class 38** - External Routine Exception"
 msgstr ""
 
-#: ../../../api/errors.rst:379
+#: ../../../api/errors.rst:380
 msgid "``38000``"
 msgstr ""
 
-#: ../../../api/errors.rst:379
+#: ../../../api/errors.rst:380
 msgid "`!ExternalRoutineException`"
 msgstr ""
 
-#: ../../../api/errors.rst:380
+#: ../../../api/errors.rst:381
 msgid "``38001``"
 msgstr ""
 
-#: ../../../api/errors.rst:380
+#: ../../../api/errors.rst:381
 msgid "`!ContainingSqlNotPermitted`"
 msgstr ""
 
-#: ../../../api/errors.rst:381
+#: ../../../api/errors.rst:382
 msgid "``38002``"
 msgstr ""
 
-#: ../../../api/errors.rst:381
+#: ../../../api/errors.rst:382
 msgid "`!ModifyingSqlDataNotPermittedExt`"
 msgstr ""
 
-#: ../../../api/errors.rst:382
+#: ../../../api/errors.rst:383
 msgid "``38003``"
 msgstr ""
 
-#: ../../../api/errors.rst:382
+#: ../../../api/errors.rst:383
 msgid "`!ProhibitedSqlStatementAttemptedExt`"
 msgstr ""
 
-#: ../../../api/errors.rst:383
+#: ../../../api/errors.rst:384
 msgid "``38004``"
 msgstr ""
 
-#: ../../../api/errors.rst:383
+#: ../../../api/errors.rst:384
 msgid "`!ReadingSqlDataNotPermittedExt`"
 msgstr ""
 
-#: ../../../api/errors.rst:384
+#: ../../../api/errors.rst:385
 msgid "**Class 39** - External Routine Invocation Exception"
 msgstr ""
 
-#: ../../../api/errors.rst:386
+#: ../../../api/errors.rst:387
 msgid "``39000``"
 msgstr ""
 
-#: ../../../api/errors.rst:386
+#: ../../../api/errors.rst:387
 msgid "`!ExternalRoutineInvocationException`"
 msgstr ""
 
-#: ../../../api/errors.rst:387
+#: ../../../api/errors.rst:388
 msgid "``39001``"
 msgstr ""
 
-#: ../../../api/errors.rst:387
+#: ../../../api/errors.rst:388
 msgid "`!InvalidSqlstateReturned`"
 msgstr ""
 
-#: ../../../api/errors.rst:388
+#: ../../../api/errors.rst:389
 msgid "``39004``"
 msgstr ""
 
-#: ../../../api/errors.rst:388
+#: ../../../api/errors.rst:389
 msgid "`!NullValueNotAllowedExt`"
 msgstr ""
 
-#: ../../../api/errors.rst:389
+#: ../../../api/errors.rst:390
 msgid "``39P01``"
 msgstr ""
 
-#: ../../../api/errors.rst:389
+#: ../../../api/errors.rst:390
 msgid "`!TriggerProtocolViolated`"
 msgstr ""
 
-#: ../../../api/errors.rst:390
+#: ../../../api/errors.rst:391
 msgid "``39P02``"
 msgstr ""
 
-#: ../../../api/errors.rst:390
+#: ../../../api/errors.rst:391
 msgid "`!SrfProtocolViolated`"
 msgstr ""
 
-#: ../../../api/errors.rst:391
+#: ../../../api/errors.rst:392
 msgid "``39P03``"
 msgstr ""
 
-#: ../../../api/errors.rst:391
+#: ../../../api/errors.rst:392
 msgid "`!EventTriggerProtocolViolated`"
 msgstr ""
 
-#: ../../../api/errors.rst:392
+#: ../../../api/errors.rst:393
 msgid "**Class 3B** - Savepoint Exception"
 msgstr ""
 
-#: ../../../api/errors.rst:394
+#: ../../../api/errors.rst:395
 msgid "``3B000``"
 msgstr ""
 
-#: ../../../api/errors.rst:394
+#: ../../../api/errors.rst:395
 msgid "`!SavepointException`"
 msgstr ""
 
-#: ../../../api/errors.rst:395
+#: ../../../api/errors.rst:396
 msgid "``3B001``"
 msgstr ""
 
-#: ../../../api/errors.rst:395
+#: ../../../api/errors.rst:396
 msgid "`!InvalidSavepointSpecification`"
 msgstr ""
 
-#: ../../../api/errors.rst:396
+#: ../../../api/errors.rst:397
 msgid "**Class 3D** - Invalid Catalog Name"
 msgstr ""
 
-#: ../../../api/errors.rst:398
+#: ../../../api/errors.rst:399
 msgid "``3D000``"
 msgstr ""
 
-#: ../../../api/errors.rst:398
+#: ../../../api/errors.rst:399
 msgid "`!InvalidCatalogName`"
 msgstr ""
 
-#: ../../../api/errors.rst:399
+#: ../../../api/errors.rst:400
 msgid "**Class 3F** - Invalid Schema Name"
 msgstr ""
 
-#: ../../../api/errors.rst:401
+#: ../../../api/errors.rst:402
 msgid "``3F000``"
 msgstr ""
 
-#: ../../../api/errors.rst:401
+#: ../../../api/errors.rst:402
 msgid "`!InvalidSchemaName`"
 msgstr ""
 
-#: ../../../api/errors.rst:402
+#: ../../../api/errors.rst:403
 msgid "**Class 40** - Transaction Rollback"
 msgstr ""
 
-#: ../../../api/errors.rst:404
+#: ../../../api/errors.rst:405
 msgid "``40000``"
 msgstr ""
 
-#: ../../../api/errors.rst:404
+#: ../../../api/errors.rst:405
 msgid "`!TransactionRollback`"
 msgstr ""
 
-#: ../../../api/errors.rst:405
+#: ../../../api/errors.rst:406
 msgid "``40001``"
 msgstr ""
 
-#: ../../../api/errors.rst:405
+#: ../../../api/errors.rst:406
 msgid "`!SerializationFailure`"
 msgstr ""
 
-#: ../../../api/errors.rst:406
+#: ../../../api/errors.rst:407
 msgid "``40002``"
 msgstr ""
 
-#: ../../../api/errors.rst:406
+#: ../../../api/errors.rst:407
 msgid "`!TransactionIntegrityConstraintViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:407
+#: ../../../api/errors.rst:408
 msgid "``40003``"
 msgstr ""
 
-#: ../../../api/errors.rst:407
+#: ../../../api/errors.rst:408
 msgid "`!StatementCompletionUnknown`"
 msgstr ""
 
-#: ../../../api/errors.rst:408
+#: ../../../api/errors.rst:409
 msgid "``40P01``"
 msgstr ""
 
-#: ../../../api/errors.rst:408
+#: ../../../api/errors.rst:409
 msgid "`!DeadlockDetected`"
 msgstr ""
 
-#: ../../../api/errors.rst:409
+#: ../../../api/errors.rst:410
 msgid "**Class 42** - Syntax Error or Access Rule Violation"
 msgstr ""
 
-#: ../../../api/errors.rst:411
+#: ../../../api/errors.rst:412
 msgid "``42000``"
 msgstr ""
 
-#: ../../../api/errors.rst:411
+#: ../../../api/errors.rst:412
 msgid "`!SyntaxErrorOrAccessRuleViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:412
+#: ../../../api/errors.rst:413
 msgid "``42501``"
 msgstr ""
 
-#: ../../../api/errors.rst:412
+#: ../../../api/errors.rst:413
 msgid "`!InsufficientPrivilege`"
 msgstr ""
 
-#: ../../../api/errors.rst:413
+#: ../../../api/errors.rst:414
 msgid "``42601``"
 msgstr ""
 
-#: ../../../api/errors.rst:413
+#: ../../../api/errors.rst:414
 msgid "`!SyntaxError`"
 msgstr ""
 
-#: ../../../api/errors.rst:414
+#: ../../../api/errors.rst:415
 msgid "``42602``"
 msgstr ""
 
-#: ../../../api/errors.rst:414
+#: ../../../api/errors.rst:415
 msgid "`!InvalidName`"
 msgstr ""
 
-#: ../../../api/errors.rst:415
+#: ../../../api/errors.rst:416
 msgid "``42611``"
 msgstr ""
 
-#: ../../../api/errors.rst:415
+#: ../../../api/errors.rst:416
 msgid "`!InvalidColumnDefinition`"
 msgstr ""
 
-#: ../../../api/errors.rst:416
+#: ../../../api/errors.rst:417
 msgid "``42622``"
 msgstr ""
 
-#: ../../../api/errors.rst:416
+#: ../../../api/errors.rst:417
 msgid "`!NameTooLong`"
 msgstr ""
 
-#: ../../../api/errors.rst:417
+#: ../../../api/errors.rst:418
 msgid "``42701``"
 msgstr ""
 
-#: ../../../api/errors.rst:417
+#: ../../../api/errors.rst:418
 msgid "`!DuplicateColumn`"
 msgstr ""
 
-#: ../../../api/errors.rst:418
+#: ../../../api/errors.rst:419
 msgid "``42702``"
 msgstr ""
 
-#: ../../../api/errors.rst:418
+#: ../../../api/errors.rst:419
 msgid "`!AmbiguousColumn`"
 msgstr ""
 
-#: ../../../api/errors.rst:419
+#: ../../../api/errors.rst:420
 msgid "``42703``"
 msgstr ""
 
-#: ../../../api/errors.rst:419
+#: ../../../api/errors.rst:420
 msgid "`!UndefinedColumn`"
 msgstr ""
 
-#: ../../../api/errors.rst:420
+#: ../../../api/errors.rst:421
 msgid "``42704``"
 msgstr ""
 
-#: ../../../api/errors.rst:420
+#: ../../../api/errors.rst:421
 msgid "`!UndefinedObject`"
 msgstr ""
 
-#: ../../../api/errors.rst:421
+#: ../../../api/errors.rst:422
 msgid "``42710``"
 msgstr ""
 
-#: ../../../api/errors.rst:421
+#: ../../../api/errors.rst:422
 msgid "`!DuplicateObject`"
 msgstr ""
 
-#: ../../../api/errors.rst:422
+#: ../../../api/errors.rst:423
 msgid "``42712``"
 msgstr ""
 
-#: ../../../api/errors.rst:422
+#: ../../../api/errors.rst:423
 msgid "`!DuplicateAlias`"
 msgstr ""
 
-#: ../../../api/errors.rst:423
+#: ../../../api/errors.rst:424
 msgid "``42723``"
 msgstr ""
 
-#: ../../../api/errors.rst:423
+#: ../../../api/errors.rst:424
 msgid "`!DuplicateFunction`"
 msgstr ""
 
-#: ../../../api/errors.rst:424
+#: ../../../api/errors.rst:425
 msgid "``42725``"
 msgstr ""
 
-#: ../../../api/errors.rst:424
+#: ../../../api/errors.rst:425
 msgid "`!AmbiguousFunction`"
 msgstr ""
 
-#: ../../../api/errors.rst:425
+#: ../../../api/errors.rst:426
 msgid "``42803``"
 msgstr ""
 
-#: ../../../api/errors.rst:425
+#: ../../../api/errors.rst:426
 msgid "`!GroupingError`"
 msgstr ""
 
-#: ../../../api/errors.rst:426
+#: ../../../api/errors.rst:427
 msgid "``42804``"
 msgstr ""
 
-#: ../../../api/errors.rst:426
+#: ../../../api/errors.rst:427
 msgid "`!DatatypeMismatch`"
 msgstr ""
 
-#: ../../../api/errors.rst:427
+#: ../../../api/errors.rst:428
 msgid "``42809``"
 msgstr ""
 
-#: ../../../api/errors.rst:427
+#: ../../../api/errors.rst:428
 msgid "`!WrongObjectType`"
 msgstr ""
 
-#: ../../../api/errors.rst:428
+#: ../../../api/errors.rst:429
 msgid "``42830``"
 msgstr ""
 
-#: ../../../api/errors.rst:428
+#: ../../../api/errors.rst:429
 msgid "`!InvalidForeignKey`"
 msgstr ""
 
-#: ../../../api/errors.rst:429
+#: ../../../api/errors.rst:430
 msgid "``42846``"
 msgstr ""
 
-#: ../../../api/errors.rst:429
+#: ../../../api/errors.rst:430
 msgid "`!CannotCoerce`"
 msgstr ""
 
-#: ../../../api/errors.rst:430
+#: ../../../api/errors.rst:431
 msgid "``42883``"
 msgstr ""
 
-#: ../../../api/errors.rst:430
+#: ../../../api/errors.rst:431
 msgid "`!UndefinedFunction`"
 msgstr ""
 
-#: ../../../api/errors.rst:431
+#: ../../../api/errors.rst:432
 msgid "``428C9``"
 msgstr ""
 
-#: ../../../api/errors.rst:431
+#: ../../../api/errors.rst:432
 msgid "`!GeneratedAlways`"
 msgstr ""
 
-#: ../../../api/errors.rst:432
+#: ../../../api/errors.rst:433
 msgid "``42939``"
 msgstr ""
 
-#: ../../../api/errors.rst:432
+#: ../../../api/errors.rst:433
 msgid "`!ReservedName`"
 msgstr ""
 
-#: ../../../api/errors.rst:433
+#: ../../../api/errors.rst:434
 msgid "``42P01``"
 msgstr ""
 
-#: ../../../api/errors.rst:433
+#: ../../../api/errors.rst:434
 msgid "`!UndefinedTable`"
 msgstr ""
 
-#: ../../../api/errors.rst:434
+#: ../../../api/errors.rst:435
 msgid "``42P02``"
 msgstr ""
 
-#: ../../../api/errors.rst:434
+#: ../../../api/errors.rst:435
 msgid "`!UndefinedParameter`"
 msgstr ""
 
-#: ../../../api/errors.rst:435
+#: ../../../api/errors.rst:436
 msgid "``42P03``"
 msgstr ""
 
-#: ../../../api/errors.rst:435
+#: ../../../api/errors.rst:436
 msgid "`!DuplicateCursor`"
 msgstr ""
 
-#: ../../../api/errors.rst:436
+#: ../../../api/errors.rst:437
 msgid "``42P04``"
 msgstr ""
 
-#: ../../../api/errors.rst:436
+#: ../../../api/errors.rst:437
 msgid "`!DuplicateDatabase`"
 msgstr ""
 
-#: ../../../api/errors.rst:437
+#: ../../../api/errors.rst:438
 msgid "``42P05``"
 msgstr ""
 
-#: ../../../api/errors.rst:437
+#: ../../../api/errors.rst:438
 msgid "`!DuplicatePreparedStatement`"
 msgstr ""
 
-#: ../../../api/errors.rst:438
+#: ../../../api/errors.rst:439
 msgid "``42P06``"
 msgstr ""
 
-#: ../../../api/errors.rst:438
+#: ../../../api/errors.rst:439
 msgid "`!DuplicateSchema`"
 msgstr ""
 
-#: ../../../api/errors.rst:439
+#: ../../../api/errors.rst:440
 msgid "``42P07``"
 msgstr ""
 
-#: ../../../api/errors.rst:439
+#: ../../../api/errors.rst:440
 msgid "`!DuplicateTable`"
 msgstr ""
 
-#: ../../../api/errors.rst:440
+#: ../../../api/errors.rst:441
 msgid "``42P08``"
 msgstr ""
 
-#: ../../../api/errors.rst:440
+#: ../../../api/errors.rst:441
 msgid "`!AmbiguousParameter`"
 msgstr ""
 
-#: ../../../api/errors.rst:441
+#: ../../../api/errors.rst:442
 msgid "``42P09``"
 msgstr ""
 
-#: ../../../api/errors.rst:441
+#: ../../../api/errors.rst:442
 msgid "`!AmbiguousAlias`"
 msgstr ""
 
-#: ../../../api/errors.rst:442
+#: ../../../api/errors.rst:443
 msgid "``42P10``"
 msgstr ""
 
-#: ../../../api/errors.rst:442
+#: ../../../api/errors.rst:443
 msgid "`!InvalidColumnReference`"
 msgstr ""
 
-#: ../../../api/errors.rst:443
+#: ../../../api/errors.rst:444
 msgid "``42P11``"
 msgstr ""
 
-#: ../../../api/errors.rst:443
+#: ../../../api/errors.rst:444
 msgid "`!InvalidCursorDefinition`"
 msgstr ""
 
-#: ../../../api/errors.rst:444
+#: ../../../api/errors.rst:445
 msgid "``42P12``"
 msgstr ""
 
-#: ../../../api/errors.rst:444
+#: ../../../api/errors.rst:445
 msgid "`!InvalidDatabaseDefinition`"
 msgstr ""
 
-#: ../../../api/errors.rst:445
+#: ../../../api/errors.rst:446
 msgid "``42P13``"
 msgstr ""
 
-#: ../../../api/errors.rst:445
+#: ../../../api/errors.rst:446
 msgid "`!InvalidFunctionDefinition`"
 msgstr ""
 
-#: ../../../api/errors.rst:446
+#: ../../../api/errors.rst:447
 msgid "``42P14``"
 msgstr ""
 
-#: ../../../api/errors.rst:446
+#: ../../../api/errors.rst:447
 msgid "`!InvalidPreparedStatementDefinition`"
 msgstr ""
 
-#: ../../../api/errors.rst:447
+#: ../../../api/errors.rst:448
 msgid "``42P15``"
 msgstr ""
 
-#: ../../../api/errors.rst:447
+#: ../../../api/errors.rst:448
 msgid "`!InvalidSchemaDefinition`"
 msgstr ""
 
-#: ../../../api/errors.rst:448
+#: ../../../api/errors.rst:449
 msgid "``42P16``"
 msgstr ""
 
-#: ../../../api/errors.rst:448
+#: ../../../api/errors.rst:449
 msgid "`!InvalidTableDefinition`"
 msgstr ""
 
-#: ../../../api/errors.rst:449
+#: ../../../api/errors.rst:450
 msgid "``42P17``"
 msgstr ""
 
-#: ../../../api/errors.rst:449
+#: ../../../api/errors.rst:450
 msgid "`!InvalidObjectDefinition`"
 msgstr ""
 
-#: ../../../api/errors.rst:450
+#: ../../../api/errors.rst:451
 msgid "``42P18``"
 msgstr ""
 
-#: ../../../api/errors.rst:450
+#: ../../../api/errors.rst:451
 msgid "`!IndeterminateDatatype`"
 msgstr ""
 
-#: ../../../api/errors.rst:451
+#: ../../../api/errors.rst:452
 msgid "``42P19``"
 msgstr ""
 
-#: ../../../api/errors.rst:451
+#: ../../../api/errors.rst:452
 msgid "`!InvalidRecursion`"
 msgstr ""
 
-#: ../../../api/errors.rst:452
+#: ../../../api/errors.rst:453
 msgid "``42P20``"
 msgstr ""
 
-#: ../../../api/errors.rst:452
+#: ../../../api/errors.rst:453
 msgid "`!WindowingError`"
 msgstr ""
 
-#: ../../../api/errors.rst:453
+#: ../../../api/errors.rst:454
 msgid "``42P21``"
 msgstr ""
 
-#: ../../../api/errors.rst:453
+#: ../../../api/errors.rst:454
 msgid "`!CollationMismatch`"
 msgstr ""
 
-#: ../../../api/errors.rst:454
+#: ../../../api/errors.rst:455
 msgid "``42P22``"
 msgstr ""
 
-#: ../../../api/errors.rst:454
+#: ../../../api/errors.rst:455
 msgid "`!IndeterminateCollation`"
 msgstr ""
 
-#: ../../../api/errors.rst:455
+#: ../../../api/errors.rst:456
 msgid "**Class 44** - WITH CHECK OPTION Violation"
 msgstr ""
 
-#: ../../../api/errors.rst:457
+#: ../../../api/errors.rst:458
 msgid "``44000``"
 msgstr ""
 
-#: ../../../api/errors.rst:457
+#: ../../../api/errors.rst:458
 msgid "`!WithCheckOptionViolation`"
 msgstr ""
 
-#: ../../../api/errors.rst:458
+#: ../../../api/errors.rst:459
 msgid "**Class 53** - Insufficient Resources"
 msgstr ""
 
-#: ../../../api/errors.rst:460
+#: ../../../api/errors.rst:461
 msgid "``53000``"
 msgstr ""
 
-#: ../../../api/errors.rst:460
+#: ../../../api/errors.rst:461
 msgid "`!InsufficientResources`"
 msgstr ""
 
-#: ../../../api/errors.rst:461
+#: ../../../api/errors.rst:462
 msgid "``53100``"
 msgstr ""
 
-#: ../../../api/errors.rst:461
+#: ../../../api/errors.rst:462
 msgid "`!DiskFull`"
 msgstr ""
 
-#: ../../../api/errors.rst:462
+#: ../../../api/errors.rst:463
 msgid "``53200``"
 msgstr ""
 
-#: ../../../api/errors.rst:462
+#: ../../../api/errors.rst:463
 msgid "`!OutOfMemory`"
 msgstr ""
 
-#: ../../../api/errors.rst:463
+#: ../../../api/errors.rst:464
 msgid "``53300``"
 msgstr ""
 
-#: ../../../api/errors.rst:463
+#: ../../../api/errors.rst:464
 msgid "`!TooManyConnections`"
 msgstr ""
 
-#: ../../../api/errors.rst:464
+#: ../../../api/errors.rst:465
 msgid "``53400``"
 msgstr ""
 
-#: ../../../api/errors.rst:464
+#: ../../../api/errors.rst:465
 msgid "`!ConfigurationLimitExceeded`"
 msgstr ""
 
-#: ../../../api/errors.rst:465
+#: ../../../api/errors.rst:466
 msgid "**Class 54** - Program Limit Exceeded"
 msgstr ""
 
-#: ../../../api/errors.rst:467
+#: ../../../api/errors.rst:468
 msgid "``54000``"
 msgstr ""
 
-#: ../../../api/errors.rst:467
+#: ../../../api/errors.rst:468
 msgid "`!ProgramLimitExceeded`"
 msgstr ""
 
-#: ../../../api/errors.rst:468
+#: ../../../api/errors.rst:469
 msgid "``54001``"
 msgstr ""
 
-#: ../../../api/errors.rst:468
+#: ../../../api/errors.rst:469
 msgid "`!StatementTooComplex`"
 msgstr ""
 
-#: ../../../api/errors.rst:469
+#: ../../../api/errors.rst:470
 msgid "``54011``"
 msgstr ""
 
-#: ../../../api/errors.rst:469
+#: ../../../api/errors.rst:470
 msgid "`!TooManyColumns`"
 msgstr ""
 
-#: ../../../api/errors.rst:470
+#: ../../../api/errors.rst:471
 msgid "``54023``"
 msgstr ""
 
-#: ../../../api/errors.rst:470
+#: ../../../api/errors.rst:471
 msgid "`!TooManyArguments`"
 msgstr ""
 
-#: ../../../api/errors.rst:471
+#: ../../../api/errors.rst:472
 msgid "**Class 55** - Object Not In Prerequisite State"
 msgstr ""
 
-#: ../../../api/errors.rst:473
+#: ../../../api/errors.rst:474
 msgid "``55000``"
 msgstr ""
 
-#: ../../../api/errors.rst:473
+#: ../../../api/errors.rst:474
 msgid "`!ObjectNotInPrerequisiteState`"
 msgstr ""
 
-#: ../../../api/errors.rst:474
+#: ../../../api/errors.rst:475
 msgid "``55006``"
 msgstr ""
 
-#: ../../../api/errors.rst:474
+#: ../../../api/errors.rst:475
 msgid "`!ObjectInUse`"
 msgstr ""
 
-#: ../../../api/errors.rst:475
+#: ../../../api/errors.rst:476
 msgid "``55P02``"
 msgstr ""
 
-#: ../../../api/errors.rst:475
+#: ../../../api/errors.rst:476
 msgid "`!CantChangeRuntimeParam`"
 msgstr ""
 
-#: ../../../api/errors.rst:476
+#: ../../../api/errors.rst:477
 msgid "``55P03``"
 msgstr ""
 
-#: ../../../api/errors.rst:476
+#: ../../../api/errors.rst:477
 msgid "`!LockNotAvailable`"
 msgstr ""
 
-#: ../../../api/errors.rst:477
+#: ../../../api/errors.rst:478
 msgid "``55P04``"
 msgstr ""
 
-#: ../../../api/errors.rst:477
+#: ../../../api/errors.rst:478
 msgid "`!UnsafeNewEnumValueUsage`"
 msgstr ""
 
-#: ../../../api/errors.rst:478
+#: ../../../api/errors.rst:479
 msgid "**Class 57** - Operator Intervention"
 msgstr ""
 
-#: ../../../api/errors.rst:480
+#: ../../../api/errors.rst:481
 msgid "``57000``"
 msgstr ""
 
-#: ../../../api/errors.rst:480
+#: ../../../api/errors.rst:481
 msgid "`!OperatorIntervention`"
 msgstr ""
 
-#: ../../../api/errors.rst:481
+#: ../../../api/errors.rst:482
 msgid "``57014``"
 msgstr ""
 
-#: ../../../api/errors.rst:481
+#: ../../../api/errors.rst:482
 msgid "`!QueryCanceled`"
 msgstr ""
 
-#: ../../../api/errors.rst:482
+#: ../../../api/errors.rst:483
 msgid "``57P01``"
 msgstr ""
 
-#: ../../../api/errors.rst:482
+#: ../../../api/errors.rst:483
 msgid "`!AdminShutdown`"
 msgstr ""
 
-#: ../../../api/errors.rst:483
+#: ../../../api/errors.rst:484
 msgid "``57P02``"
 msgstr ""
 
-#: ../../../api/errors.rst:483
+#: ../../../api/errors.rst:484
 msgid "`!CrashShutdown`"
 msgstr ""
 
-#: ../../../api/errors.rst:484
+#: ../../../api/errors.rst:485
 msgid "``57P03``"
 msgstr ""
 
-#: ../../../api/errors.rst:484
+#: ../../../api/errors.rst:485
 msgid "`!CannotConnectNow`"
 msgstr ""
 
-#: ../../../api/errors.rst:485
+#: ../../../api/errors.rst:486
 msgid "``57P04``"
 msgstr ""
 
-#: ../../../api/errors.rst:485
+#: ../../../api/errors.rst:486
 msgid "`!DatabaseDropped`"
 msgstr ""
 
-#: ../../../api/errors.rst:486
+#: ../../../api/errors.rst:487
 msgid "``57P05``"
 msgstr ""
 
-#: ../../../api/errors.rst:486
+#: ../../../api/errors.rst:487
 msgid "`!IdleSessionTimeout`"
 msgstr ""
 
-#: ../../../api/errors.rst:487
+#: ../../../api/errors.rst:488
 msgid "**Class 58** - System Error (errors external to PostgreSQL itself)"
 msgstr ""
 
-#: ../../../api/errors.rst:489
+#: ../../../api/errors.rst:490
 msgid "``58000``"
 msgstr ""
 
-#: ../../../api/errors.rst:489
+#: ../../../api/errors.rst:490
 msgid "`!SystemError`"
 msgstr ""
 
-#: ../../../api/errors.rst:490
+#: ../../../api/errors.rst:491
 msgid "``58030``"
 msgstr ""
 
-#: ../../../api/errors.rst:490
+#: ../../../api/errors.rst:491
 msgid "`!IoError`"
 msgstr ""
 
-#: ../../../api/errors.rst:491
+#: ../../../api/errors.rst:492
 msgid "``58P01``"
 msgstr ""
 
-#: ../../../api/errors.rst:491
+#: ../../../api/errors.rst:492
 msgid "`!UndefinedFile`"
 msgstr ""
 
-#: ../../../api/errors.rst:492
+#: ../../../api/errors.rst:493
 msgid "``58P02``"
 msgstr ""
 
-#: ../../../api/errors.rst:492
+#: ../../../api/errors.rst:493
 msgid "`!DuplicateFile`"
 msgstr ""
 
-#: ../../../api/errors.rst:493
+#: ../../../api/errors.rst:494
 msgid "``58P03``"
 msgstr ""
 
-#: ../../../api/errors.rst:493
+#: ../../../api/errors.rst:494
 msgid "`!FileNameTooLong`"
 msgstr ""
 
-#: ../../../api/errors.rst:494
+#: ../../../api/errors.rst:495
 msgid "**Class 72** - Snapshot Failure"
 msgstr ""
 
-#: ../../../api/errors.rst:496
+#: ../../../api/errors.rst:497
 msgid "``72000``"
 msgstr ""
 
-#: ../../../api/errors.rst:496
+#: ../../../api/errors.rst:497
 msgid "`!SnapshotTooOld`"
 msgstr ""
 
-#: ../../../api/errors.rst:497
+#: ../../../api/errors.rst:498
 msgid "**Class F0** - Configuration File Error"
 msgstr ""
 
-#: ../../../api/errors.rst:499
+#: ../../../api/errors.rst:500
 msgid "``F0000``"
 msgstr ""
 
-#: ../../../api/errors.rst:499
+#: ../../../api/errors.rst:500
 msgid "`!ConfigFileError`"
 msgstr ""
 
-#: ../../../api/errors.rst:500
+#: ../../../api/errors.rst:501
 msgid "``F0001``"
 msgstr ""
 
-#: ../../../api/errors.rst:500
+#: ../../../api/errors.rst:501
 msgid "`!LockFileExists`"
 msgstr ""
 
-#: ../../../api/errors.rst:501
+#: ../../../api/errors.rst:502
 msgid "**Class HV** - Foreign Data Wrapper Error (SQL/MED)"
 msgstr ""
 
-#: ../../../api/errors.rst:503
+#: ../../../api/errors.rst:504
 msgid "``HV000``"
 msgstr ""
 
-#: ../../../api/errors.rst:503
+#: ../../../api/errors.rst:504
 msgid "`!FdwError`"
 msgstr ""
 
-#: ../../../api/errors.rst:504
+#: ../../../api/errors.rst:505
 msgid "``HV001``"
 msgstr ""
 
-#: ../../../api/errors.rst:504
+#: ../../../api/errors.rst:505
 msgid "`!FdwOutOfMemory`"
 msgstr ""
 
-#: ../../../api/errors.rst:505
+#: ../../../api/errors.rst:506
 msgid "``HV002``"
 msgstr ""
 
-#: ../../../api/errors.rst:505
+#: ../../../api/errors.rst:506
 msgid "`!FdwDynamicParameterValueNeeded`"
 msgstr ""
 
-#: ../../../api/errors.rst:506
+#: ../../../api/errors.rst:507
 msgid "``HV004``"
 msgstr ""
 
-#: ../../../api/errors.rst:506
+#: ../../../api/errors.rst:507
 msgid "`!FdwInvalidDataType`"
 msgstr ""
 
-#: ../../../api/errors.rst:507
+#: ../../../api/errors.rst:508
 msgid "``HV005``"
 msgstr ""
 
-#: ../../../api/errors.rst:507
+#: ../../../api/errors.rst:508
 msgid "`!FdwColumnNameNotFound`"
 msgstr ""
 
-#: ../../../api/errors.rst:508
+#: ../../../api/errors.rst:509
 msgid "``HV006``"
 msgstr ""
 
-#: ../../../api/errors.rst:508
+#: ../../../api/errors.rst:509
 msgid "`!FdwInvalidDataTypeDescriptors`"
 msgstr ""
 
-#: ../../../api/errors.rst:509
+#: ../../../api/errors.rst:510
 msgid "``HV007``"
 msgstr ""
 
-#: ../../../api/errors.rst:509
+#: ../../../api/errors.rst:510
 msgid "`!FdwInvalidColumnName`"
 msgstr ""
 
-#: ../../../api/errors.rst:510
+#: ../../../api/errors.rst:511
 msgid "``HV008``"
 msgstr ""
 
-#: ../../../api/errors.rst:510
+#: ../../../api/errors.rst:511
 msgid "`!FdwInvalidColumnNumber`"
 msgstr ""
 
-#: ../../../api/errors.rst:511
+#: ../../../api/errors.rst:512
 msgid "``HV009``"
 msgstr ""
 
-#: ../../../api/errors.rst:511
+#: ../../../api/errors.rst:512
 msgid "`!FdwInvalidUseOfNullPointer`"
 msgstr ""
 
-#: ../../../api/errors.rst:512
+#: ../../../api/errors.rst:513
 msgid "``HV00A``"
 msgstr ""
 
-#: ../../../api/errors.rst:512
+#: ../../../api/errors.rst:513
 msgid "`!FdwInvalidStringFormat`"
 msgstr ""
 
-#: ../../../api/errors.rst:513
+#: ../../../api/errors.rst:514
 msgid "``HV00B``"
 msgstr ""
 
-#: ../../../api/errors.rst:513
+#: ../../../api/errors.rst:514
 msgid "`!FdwInvalidHandle`"
 msgstr ""
 
-#: ../../../api/errors.rst:514
+#: ../../../api/errors.rst:515
 msgid "``HV00C``"
 msgstr ""
 
-#: ../../../api/errors.rst:514
+#: ../../../api/errors.rst:515
 msgid "`!FdwInvalidOptionIndex`"
 msgstr ""
 
-#: ../../../api/errors.rst:515
+#: ../../../api/errors.rst:516
 msgid "``HV00D``"
 msgstr ""
 
-#: ../../../api/errors.rst:515
+#: ../../../api/errors.rst:516
 msgid "`!FdwInvalidOptionName`"
 msgstr ""
 
-#: ../../../api/errors.rst:516
+#: ../../../api/errors.rst:517
 msgid "``HV00J``"
 msgstr ""
 
-#: ../../../api/errors.rst:516
+#: ../../../api/errors.rst:517
 msgid "`!FdwOptionNameNotFound`"
 msgstr ""
 
-#: ../../../api/errors.rst:517
+#: ../../../api/errors.rst:518
 msgid "``HV00K``"
 msgstr ""
 
-#: ../../../api/errors.rst:517
+#: ../../../api/errors.rst:518
 msgid "`!FdwReplyHandle`"
 msgstr ""
 
-#: ../../../api/errors.rst:518
+#: ../../../api/errors.rst:519
 msgid "``HV00L``"
 msgstr ""
 
-#: ../../../api/errors.rst:518
+#: ../../../api/errors.rst:519
 msgid "`!FdwUnableToCreateExecution`"
 msgstr ""
 
-#: ../../../api/errors.rst:519
+#: ../../../api/errors.rst:520
 msgid "``HV00M``"
 msgstr ""
 
-#: ../../../api/errors.rst:519
+#: ../../../api/errors.rst:520
 msgid "`!FdwUnableToCreateReply`"
 msgstr ""
 
-#: ../../../api/errors.rst:520
+#: ../../../api/errors.rst:521
 msgid "``HV00N``"
 msgstr ""
 
-#: ../../../api/errors.rst:520
+#: ../../../api/errors.rst:521
 msgid "`!FdwUnableToEstablishConnection`"
 msgstr ""
 
-#: ../../../api/errors.rst:521
+#: ../../../api/errors.rst:522
 msgid "``HV00P``"
 msgstr ""
 
-#: ../../../api/errors.rst:521
+#: ../../../api/errors.rst:522
 msgid "`!FdwNoSchemas`"
 msgstr ""
 
-#: ../../../api/errors.rst:522
+#: ../../../api/errors.rst:523
 msgid "``HV00Q``"
 msgstr ""
 
-#: ../../../api/errors.rst:522
+#: ../../../api/errors.rst:523
 msgid "`!FdwSchemaNotFound`"
 msgstr ""
 
-#: ../../../api/errors.rst:523
+#: ../../../api/errors.rst:524
 msgid "``HV00R``"
 msgstr ""
 
-#: ../../../api/errors.rst:523
+#: ../../../api/errors.rst:524
 msgid "`!FdwTableNotFound`"
 msgstr ""
 
-#: ../../../api/errors.rst:524
+#: ../../../api/errors.rst:525
 msgid "``HV010``"
 msgstr ""
 
-#: ../../../api/errors.rst:524
+#: ../../../api/errors.rst:525
 msgid "`!FdwFunctionSequenceError`"
 msgstr ""
 
-#: ../../../api/errors.rst:525
+#: ../../../api/errors.rst:526
 msgid "``HV014``"
 msgstr ""
 
-#: ../../../api/errors.rst:525
+#: ../../../api/errors.rst:526
 msgid "`!FdwTooManyHandles`"
 msgstr ""
 
-#: ../../../api/errors.rst:526
+#: ../../../api/errors.rst:527
 msgid "``HV021``"
 msgstr ""
 
-#: ../../../api/errors.rst:526
+#: ../../../api/errors.rst:527
 msgid "`!FdwInconsistentDescriptorInformation`"
 msgstr ""
 
-#: ../../../api/errors.rst:527
+#: ../../../api/errors.rst:528
 msgid "``HV024``"
 msgstr ""
 
-#: ../../../api/errors.rst:527
+#: ../../../api/errors.rst:528
 msgid "`!FdwInvalidAttributeValue`"
 msgstr ""
 
-#: ../../../api/errors.rst:528
+#: ../../../api/errors.rst:529
 msgid "``HV090``"
 msgstr ""
 
-#: ../../../api/errors.rst:528
+#: ../../../api/errors.rst:529
 msgid "`!FdwInvalidStringLengthOrBufferLength`"
 msgstr ""
 
-#: ../../../api/errors.rst:529
+#: ../../../api/errors.rst:530
 msgid "``HV091``"
 msgstr ""
 
-#: ../../../api/errors.rst:529
+#: ../../../api/errors.rst:530
 msgid "`!FdwInvalidDescriptorFieldIdentifier`"
 msgstr ""
 
-#: ../../../api/errors.rst:530
+#: ../../../api/errors.rst:531
 msgid "**Class P0** - PL/pgSQL Error"
 msgstr ""
 
-#: ../../../api/errors.rst:532
+#: ../../../api/errors.rst:533
 msgid "``P0000``"
 msgstr ""
 
-#: ../../../api/errors.rst:532
+#: ../../../api/errors.rst:533
 msgid "`!PlpgsqlError`"
 msgstr ""
 
-#: ../../../api/errors.rst:533
+#: ../../../api/errors.rst:534
 msgid "``P0001``"
 msgstr ""
 
-#: ../../../api/errors.rst:533
+#: ../../../api/errors.rst:534
 msgid "`!RaiseException`"
 msgstr ""
 
-#: ../../../api/errors.rst:534
+#: ../../../api/errors.rst:535
 msgid "``P0002``"
 msgstr ""
 
-#: ../../../api/errors.rst:534
+#: ../../../api/errors.rst:535
 msgid "`!NoDataFound`"
 msgstr ""
 
-#: ../../../api/errors.rst:535
+#: ../../../api/errors.rst:536
 msgid "``P0003``"
 msgstr ""
 
-#: ../../../api/errors.rst:535
+#: ../../../api/errors.rst:536
 msgid "`!TooManyRows`"
 msgstr ""
 
-#: ../../../api/errors.rst:536
+#: ../../../api/errors.rst:537
 msgid "``P0004``"
 msgstr ""
 
-#: ../../../api/errors.rst:536
+#: ../../../api/errors.rst:537
 msgid "`!AssertFailure`"
 msgstr ""
 
-#: ../../../api/errors.rst:537
+#: ../../../api/errors.rst:538
 msgid "**Class XX** - Internal Error"
 msgstr ""
 
-#: ../../../api/errors.rst:539
+#: ../../../api/errors.rst:540
 msgid "``XX000``"
 msgstr ""
 
-#: ../../../api/errors.rst:539
+#: ../../../api/errors.rst:540
 msgid "`!InternalError_`"
 msgstr ""
 
-#: ../../../api/errors.rst:540
+#: ../../../api/errors.rst:541
 msgid "``XX001``"
 msgstr ""
 
-#: ../../../api/errors.rst:540
+#: ../../../api/errors.rst:541
 msgid "`!DataCorrupted`"
 msgstr ""
 
-#: ../../../api/errors.rst:541
+#: ../../../api/errors.rst:542
 msgid "``XX002``"
 msgstr ""
 
-#: ../../../api/errors.rst:541
+#: ../../../api/errors.rst:542
 msgid "`!IndexCorrupted`"
 msgstr ""
 
-#: ../../../api/errors.rst:546
+#: ../../../api/errors.rst:547
 msgid ""
 "Exception `!SqlJsonItemCannotBeCastToTargetType`, introduced in PostgreSQL "
 "15."
 msgstr ""
 
-#: ../../../api/errors.rst:549
+#: ../../../api/errors.rst:550
 msgid "Exception `!TransactionTimeout`, introduced in PostgreSQL 17."
 msgstr ""
 
-#: ../../../api/errors.rst:552
+#: ../../../api/errors.rst:553
 msgid ""
-"Exception `!InvalidArgumentForXquery`, `FileNameTooLong`, introduced in "
+"Exceptions `!InvalidArgumentForXquery`, `FileNameTooLong`, introduced in "
 "PostgreSQL 18."
+msgstr ""
+
+#: ../../../api/errors.rst:557
+msgid "Exception `!DatumVersionMismatch`, introduced in PostgreSQL 19."
 msgstr ""
 
 #: ../../../api/errors.rst:6

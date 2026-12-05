@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 17:18+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../../../api/sql.rst:2
-msgid "`sql` -- SQL string composition"
+msgid "`!sql` -- SQL string composition"
 msgstr ""
 
 #: ../../../api/sql.rst:9
@@ -55,7 +55,7 @@ msgstr ""
 msgid ""
 "This sort of works, but it is an accident waiting to happen: the table name "
 "may be an invalid SQL literal and need quoting; even more serious is the "
-"security problem in case the table name comes from an untrusted source."
+"security problem if the table name comes from an untrusted source."
 msgstr ""
 
 #: ../../../api/sql.rst:33
@@ -69,7 +69,7 @@ msgstr ""
 #: ../../../api/sql.rst:38
 msgid ""
 "The objects exposed by the `!psycopg.sql` module allow generating SQL "
-"statements on the fly, separating clearly the variable parts of the "
+"statements on the fly, clearly separating the variable parts of the "
 "statement from the query parameters::"
 msgstr ""
 
@@ -210,7 +210,7 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
 #: of psycopg.sql.Composable.as_string:3
-msgid "the context to evaluate the string into."
+msgid "the context in which to evaluate the string."
 msgstr ""
 
 #: ../../../api/sql.rst:105
@@ -231,11 +231,11 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
 #: of psycopg.sql.Composable.as_bytes:3
-msgid "the context to evaluate the object into."
+msgid "the context in which to evaluate the object."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.Composable.as_bytes:6
+#: of psycopg.sql.Composable.as_bytes:5
 msgid ""
 "The method is automatically invoked by `~psycopg.Cursor.execute()`, "
 "`~psycopg.Cursor.executemany()`, `~psycopg.Cursor.copy()` if a `!Composable` "
@@ -255,7 +255,8 @@ msgstr ""
 #: of psycopg.sql.SQL:3
 msgid ""
 "`!SQL` exposes `join()` and `format()` methods useful to create a template "
-"where to merge variable parts of a query (for instance field or table names)."
+"in which to merge variable parts of a query (for instance field or table "
+"names)."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
@@ -279,7 +280,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
 #: of psycopg.sql.Composed:12 psycopg.sql.Composed.join:6
 #: psycopg.sql.Identifier:9 psycopg.sql.Identifier:20 psycopg.sql.Literal:10
-#: psycopg.sql.SQL:17 psycopg.sql.SQL.format:21 psycopg.sql.SQL.join:15
+#: psycopg.sql.SQL:17 psycopg.sql.SQL.format:20 psycopg.sql.SQL.join:15
 msgid "Example::"
 msgstr ""
 
@@ -307,13 +308,13 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
 #: of psycopg.sql.SQL.format:3
 msgid ""
-"parameters to replace to numbered (``{0}``, ``{1}``) or auto-numbered (``{}"
-"``) placeholders"
+"parameters to replace numbered (``{0}``, ``{1}``) or auto-numbered (``{}``) "
+"placeholders"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
 #: of psycopg.sql.SQL.format:5
-msgid "parameters to replace to named (``{name}``) placeholders"
+msgid "parameters to replace named (``{name}``) placeholders"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
@@ -327,17 +328,7 @@ msgid "the union of the `!SQL` string with placeholders replaced"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.SQL.format:0
-msgid "Return type"
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.SQL.format:7
-msgid "`Composed`"
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.SQL.format:9
+#: of psycopg.sql.SQL.format:8
 msgid ""
 "The method is similar to the Python `str.format()` method: the string "
 "template supports auto-numbered (``{}``), numbered (``{0}``, ``{1}``...), "
@@ -347,16 +338,16 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.SQL.format:16
+#: of psycopg.sql.SQL.format:15
 msgid ""
-"If a `!Composable` objects is passed to the template it will be merged "
+"If a `!Composable` object is passed to the template it will be merged "
 "according to its `as_string()` method. If any other Python object is passed, "
 "it will be wrapped in a `Literal` object and so escaped according to SQL "
 "rules."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.SQL.format:23
+#: of psycopg.sql.SQL.format:22
 msgid ""
 ">>> print(sql.SQL(\"SELECT * FROM {} WHERE {} = %s\")\n"
 "...     .format(sql.Identifier('people'), sql.Identifier('id'))\n"
@@ -389,7 +380,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
 #: of psycopg.sql.SQL.join:8
 msgid ""
-"If the arguments are `Template` instance, return a `Template` joining all "
+"If the arguments are `Template` instances, return a `Template` joining all "
 "the items. Note that arguments must either be all templates or none should "
 "be."
 msgstr ""
@@ -397,7 +388,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
 #: of psycopg.sql.SQL.join:12
 msgid ""
-"Note that `Composed` objects are iterable too, so they can be used as "
+"Note that `Composed` objects are iterable too, so they can be used as an "
 "argument for this method."
 msgstr ""
 
@@ -466,8 +457,8 @@ msgstr ""
 #: of psycopg.sql.Literal:3
 msgid ""
 "Usually you will want to include placeholders in the query and pass values "
-"as `~cursor.execute()` arguments. If however you really really need to "
-"include a literal value in the query you can use this object."
+"as `~psycopg.Cursor.execute()` arguments. If however you really really need "
+"to include a literal value in the query you can use this object."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
@@ -489,7 +480,7 @@ msgstr ""
 
 #: ../../../api/sql.rst:142
 msgid ""
-"Add a type cast to the representation if useful in ambiguous context (e.g. "
+"Add a type cast to the representation if useful in ambiguous contexts (e.g. "
 "``'2000-01-01'::date``)"
 msgstr ""
 
@@ -554,9 +545,9 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
 #: of psycopg.sql.Composed:8
 msgid ""
-"It is also possible to create a `!Composed` directly specifying a sequence "
-"of objects as arguments: if they are not `!Composable` they will be wrapped "
-"in a `Literal`."
+"It is also possible to create a `!Composed` directly by specifying a "
+"sequence of objects as arguments: if they are not `!Composable` they will be "
+"wrapped in a `Literal`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
@@ -617,36 +608,36 @@ msgid "the context in which to convert the object"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.as_string:7
+#: of psycopg.sql.as_string:6
 msgid "Adaptation happens according to the type of `!obj`:"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.as_string:9
+#: of psycopg.sql.as_string:8
 msgid ""
 "`Composable` objects are converted according to their "
 "`~Composable.as_string()` method;"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.as_string:11
+#: of psycopg.sql.as_string:10
 msgid ""
 "`~string.templatelib.Template` strings are converted according to the rules "
 "documented in :ref:`template-strings`;"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.as_string:13
+#: of psycopg.sql.as_string:12
 msgid ""
-"every other object is converted as it was :ref:`a parameter passed to a "
+"every other object is converted as if it were :ref:`a parameter passed to a "
 "query <types-adaptation>`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.as_string:16
+#: of psycopg.sql.as_string:15
 msgid ""
-"If `!context` is specified then it is be used to customize the conversion. "
-"for example using the encoding of a connection or the dumpers registered."
+"If `!context` is specified then it is used to customize the conversion, for "
+"example using the encoding of a connection or the dumpers registered."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
@@ -655,12 +646,12 @@ msgid "Convert an object to a bytes string according to SQL rules."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
-#: of psycopg.sql.as_bytes:7
+#: of psycopg.sql.as_bytes:6
 msgid "See `as_string()` for details."
 msgstr ""
 
 #: ../../../api/sql.rst:168
-msgid "`sql.SQL` objects often useful in queries."
+msgid "`SQL` objects often useful in queries."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring
@@ -673,7 +664,7 @@ msgstr ""
 msgid ""
 "Use this function only if you absolutely want to convert a Python string to "
 "an SQL quoted literal to use e.g. to generate batch SQL and you won't have a "
-"connection available when you will need to use it."
+"connection available when you need to use it."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/sql.py:docstring

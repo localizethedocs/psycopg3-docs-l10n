@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,9 +24,9 @@ msgstr ""
 #: ../../../advanced/prepare.rst:11
 msgid ""
 "Psycopg uses an automatic system to manage *prepared statements*. When a "
-"query is prepared, its parsing and planning is stored in the server session, "
-"so that further executions of the same query on the same connection (even "
-"with different parameters) are optimised."
+"query is prepared, its parsing and planning are stored in the server "
+"session, so that further executions of the same query on the same connection "
+"(even with different parameters) are optimised."
 msgstr ""
 
 #: ../../../advanced/prepare.rst:16
@@ -51,7 +51,7 @@ msgstr ""
 
 #: ../../../advanced/prepare.rst:28
 msgid ""
-"Conversely, passing `!prepare=False` to `!execute()` will avoid to prepare "
+"Conversely, passing `!prepare=False` to `!execute()` will avoid preparing "
 "the query, regardless of the number of times it is executed. The default for "
 "the parameter is `!None`, meaning that the query is prepared if the "
 "conditions described above are met."
@@ -88,21 +88,21 @@ msgstr ""
 
 #: ../../../advanced/prepare.rst:59
 msgid ""
-"Unless a connection pooling middleware explicitly declares otherwise, they "
-"are not compatible with prepared statements, because the same client "
-"connection may change the server session it refers to. If such middleware is "
-"used you should disable prepared statements, by setting the "
+"Unless a connection pooling middleware explicitly declares otherwise, it is "
+"not compatible with prepared statements, because the same client connection "
+"may change the server session it refers to. If such middleware is used you "
+"should disable prepared statements, by setting the "
 "`Connection.prepare_threshold` attribute to `!None`."
 msgstr ""
 
 #: ../../../advanced/prepare.rst:65
 msgid ""
 "Starting from 3.2, Psycopg supports prepared statements when using the "
-"PgBouncer__ middleware, using the following caveats:"
+"PgBouncer__ middleware, with the following caveats:"
 msgstr ""
 
 #: ../../../advanced/prepare.rst:68
-msgid "PgBouncer version must be version `1.22`__ or newer."
+msgid "PgBouncer must be version `1.22`__ or newer."
 msgstr ""
 
 #: ../../../advanced/prepare.rst:69

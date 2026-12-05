@@ -16,9 +16,9 @@
       "branch" : "master",
       "commit" : 
       {
-        "date" : "2026-10-12 17:59:55 +0200",
-        "hash" : "99356800e90aa0e7b604f652d714ef0f33422b47",
-        "title" : "fix: don't poll the cancel connection if the socket is not ready"
+        "date" : "2026-11-29 22:36:40 +0100",
+        "hash" : "422d40e9e99b5db5c1709e4cbc3eedfb1581ef2d",
+        "title" : "fix: add pgconn_ptr to the pq.abc.PGconn protocol"
       }
     },
     "zh_TW" : 
@@ -26,9 +26,9 @@
       "branch" : "master",
       "commit" : 
       {
-        "date" : "2026-10-12 17:59:55 +0200",
-        "hash" : "99356800e90aa0e7b604f652d714ef0f33422b47",
-        "title" : "fix: don't poll the cancel connection if the socket is not ready"
+        "date" : "2026-11-29 22:36:40 +0100",
+        "hash" : "422d40e9e99b5db5c1709e4cbc3eedfb1581ef2d",
+        "title" : "fix: add pgconn_ptr to the pq.abc.PGconn protocol"
       }
     }
   },

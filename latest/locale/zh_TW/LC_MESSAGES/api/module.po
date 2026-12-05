@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,7 +24,7 @@ msgstr "`!psycopg` 模組"
 #: ../../../api/module.rst:4
 msgid ""
 "Psycopg implements the `Python Database DB API 2.0 specification`__. As such "
-"it also exposes the `module-level objects`__ required by the specifications."
+"it also exposes the `module-level objects`__ required by the specification."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/connection.py:docstring
@@ -45,13 +45,13 @@ msgstr ""
 
 #: ../../../api/module.rst:22
 msgid ""
-"An object that can be used to verify that the client library used by psycopg "
+"An object that can be used to verify that the client library used by Psycopg "
 "implements a certain feature. For instance::"
 msgstr ""
 
 #: ../../../api/module.rst:25
 msgid ""
-"# Fail at import time if encrypted passwords is not available\n"
+"# Fail at import time if encrypted passwords are not available\n"
 "import psycopg\n"
 "psycopg.capabilities.has_encrypt_password(check=True)\n"
 "\n"
@@ -59,15 +59,7 @@ msgid ""
 "if psycopg.capabilities.has_hostaddr():\n"
 "    print(conn.info.hostaddr)\n"
 "else:\n"
-"    print(\"unknown connection hostadd\")"
-msgstr ""
-
-#: ../../../api/module.rst:0
-msgid "type"
-msgstr ""
-
-#: ../../../api/module.rst:35
-msgid "`Capabilities`"
+"    print(\"unknown connection hostaddr\")"
 msgstr ""
 
 #: ../../../api/module.rst:41
@@ -115,8 +107,4 @@ msgstr ""
 msgid ""
 ">>> psycopg.adapters.types[\"int4\"]\n"
 "<TypeInfo: int4 (oid: 23, array oid: 1007)>"
-msgstr ""
-
-#: ../../../api/module.rst:78
-msgid "`~psycopg.adapt.AdaptersMap`"
 msgstr ""

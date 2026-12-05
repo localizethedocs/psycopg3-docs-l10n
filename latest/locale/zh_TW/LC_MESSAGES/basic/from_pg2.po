@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,15 +24,15 @@ msgstr ""
 #: ../../../basic/from_pg2.rst:12
 msgid ""
 "Psycopg 3 uses the common DBAPI structure of many other database adapters "
-"and tries to behave as close as possible to `!psycopg2`. There are however a "
-"few differences to be aware of."
+"and tries to behave as closely as possible to `!psycopg2`. There are however "
+"a few differences to be aware of."
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:17
 msgid ""
-"Most of the times, the workarounds suggested here will work with both "
-"Psycopg 2 and 3, which could be useful if you are porting a program or "
-"writing a program that should work with both Psycopg 2 and 3."
+"Most of the time, the workarounds suggested here will work with both Psycopg "
+"2 and 3, which could be useful if you are porting a program or writing a "
+"program that should work with both Psycopg 2 and 3."
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:25
@@ -47,7 +47,7 @@ msgstr ""
 
 #: ../../../basic/from_pg2.rst:32
 msgid ""
-"If you were installing ``psycopg2``, therefore your client has the "
+"If you were installing ``psycopg2``, which means your client has the "
 "prerequisites to build the C extension yourself, you can install "
 "``psycopg[c]`` instead."
 msgstr ""
@@ -62,8 +62,8 @@ msgstr ""
 msgid ""
 "Rationale: both the ``psycopg2`` and the ``psycopg2-binary`` distribution "
 "packages install the ``psycopg2`` Python package. This scenario is not well "
-"covered by Python packaging metadata, resulting in complex dependencies "
-"management and problems if both the packages are installed."
+"covered by Python packaging metadata, resulting in complex dependency "
+"management and problems if both packages are installed."
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:43
@@ -123,7 +123,7 @@ msgstr ""
 msgid ""
 "Sometimes, PostgreSQL offers an alternative: for instance the "
 "`set_config()`__ function can be used instead of the :sql:`SET` statement, "
-"the `pg_notify()`__ function can be used instead of :sql:`NOTIFY`::"
+"and the `pg_notify()`__ function can be used instead of :sql:`NOTIFY`::"
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:87
@@ -135,7 +135,7 @@ msgstr ""
 
 #: ../../../basic/from_pg2.rst:97
 msgid ""
-"If this is not possible, you must merge the query and the parameter on the "
+"If this is not possible, you must merge the query and the parameters on the "
 "client side. You can do so using the `psycopg.sql` objects::"
 msgstr ""
 
@@ -163,7 +163,7 @@ msgid ""
 "If you need `!ClientCursor` often, you can set the "
 "`Connection.cursor_factory` to have them created by default by "
 "`Connection.cursor()`. This way, Psycopg 3 will behave largely the same way "
-"of Psycopg 2."
+"as Psycopg 2."
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:114
@@ -186,18 +186,18 @@ msgid ""
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:135
-msgid "Extended query Protocol"
+msgid "Extended query protocol"
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:137
 msgid ""
-"In order to use :ref:`server-side-binding`, psycopg normally uses the "
+"In order to use :ref:`server-side-binding`, Psycopg normally uses the "
 "`extended query protocol`__ to communicate with the backend."
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:140
 msgid ""
-"In certain context outside pure PostgreSQL, the extended query protocol is "
+"In certain contexts outside pure PostgreSQL, the extended query protocol is "
 "not supported, for instance to query the `PgBouncer admin console`__. In "
 "this case you should probably use a `ClientCursor`. See :ref:`simple-query-"
 "protocol` for details."
@@ -211,7 +211,7 @@ msgstr ""
 msgid ""
 "As a consequence of using :ref:`server-side bindings <server-side-binding>`, "
 "when parameters are used, it is not possible to execute several statements "
-"in the same `!execute()` call, separating them by semicolon::"
+"in the same `!execute()` call, separating them with semicolons::"
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:158
@@ -234,7 +234,7 @@ msgstr ""
 #: ../../../basic/from_pg2.rst:168
 msgid ""
 "**There is no such limitation if no parameters are used**. As a consequence, "
-"you can compose a multiple query on the client side and run them all in the "
+"you can compose multiple queries on the client side and run them all in the "
 "same `!execute()` call, using the `psycopg.sql` objects::"
 msgstr ""
 
@@ -266,7 +266,7 @@ msgstr ""
 #: ../../../basic/from_pg2.rst:188
 msgid ""
 "when retrieving a :ref:`binary result <binary-data>` (such as using "
-"``.execute(..., binary=True)``;"
+"``.execute(..., binary=True)``);"
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:190
@@ -276,7 +276,7 @@ msgstr ""
 #: ../../../basic/from_pg2.rst:194
 msgid ""
 "If a statement must be executed outside a transaction (such as :sql:`CREATE "
-"DATABASE`), it cannot be executed in batch with other statements, even if "
+"DATABASE`), it cannot be executed in a batch with other statements, even if "
 "the connection is in autocommit mode::"
 msgstr ""
 
@@ -367,27 +367,27 @@ msgstr ""
 
 #: ../../../basic/from_pg2.rst:255
 msgid ""
-"This can be worked around specifying the argument types explicitly via a "
+"This can be worked around by specifying the argument types explicitly via a "
 "cast::"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:257
+#: ../../../basic/from_pg2.rst:258
 msgid ""
 ">>> conn.execute(\"SELECT json_build_array(%s::text, %s::text)\", [\"foo\", "
 "\"bar\"])"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:263
+#: ../../../basic/from_pg2.rst:264
 msgid "You cannot use ``IN %s`` with a tuple"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:265
+#: ../../../basic/from_pg2.rst:266
 msgid ""
-"``IN`` cannot be used with a tuple as single parameter, as was possible with "
-"``psycopg2``::"
+"``IN`` cannot be used with a tuple as a single parameter, as was possible "
+"with ``psycopg2``::"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:268
+#: ../../../basic/from_pg2.rst:269
 msgid ""
 ">>> conn.execute(\"SELECT * FROM foo WHERE id IN %s\", [(10,20,30)])\n"
 "Traceback (most recent call last):\n"
@@ -397,34 +397,34 @@ msgid ""
 "                                      ^"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:275
+#: ../../../basic/from_pg2.rst:276
 msgid ""
 "What you can do is to use the `= ANY()`__ construct and pass the candidate "
 "values as a list instead of a tuple, which will be adapted to a PostgreSQL "
 "array::"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:279
+#: ../../../basic/from_pg2.rst:280
 msgid ""
 ">>> conn.execute(\"SELECT * FROM foo WHERE id = ANY(%s)\", [[10,20,30]])"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:281
+#: ../../../basic/from_pg2.rst:282
 msgid ""
 "Note that `ANY()` can be used with `!psycopg2` too, and has the advantage of "
-"accepting an empty list of values too as argument, which is not supported by "
-"the :sql:`IN` operator instead."
+"accepting an empty list of values as argument too, which is not supported by "
+"the :sql:`IN` operator."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:292
+#: ../../../basic/from_pg2.rst:293
 msgid "You cannot use ``IS %s``"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:294
+#: ../../../basic/from_pg2.rst:295
 msgid "You cannot use :sql:`IS %s` or :sql:`IS NOT %s`::"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:296
+#: ../../../basic/from_pg2.rst:297
 msgid ""
 ">>> conn.execute(\"SELECT * FROM foo WHERE field IS %s\", [None])\n"
 "Traceback (most recent call last):\n"
@@ -434,7 +434,7 @@ msgid ""
 "                                     ^"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:303
+#: ../../../basic/from_pg2.rst:304
 msgid ""
 "This is probably caused by the fact that :sql:`IS` is not a binary predicate "
 "in PostgreSQL; rather, :sql:`IS NULL` and :sql:`IS NOT NULL` are unary "
@@ -442,7 +442,7 @@ msgid ""
 "side. Testing in psql:"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:308
+#: ../../../basic/from_pg2.rst:309
 msgid ""
 "=# SELECT 10 IS 10;\n"
 "ERROR:  syntax error at or near \"10\"\n"
@@ -450,56 +450,56 @@ msgid ""
 "                     ^"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:315
+#: ../../../basic/from_pg2.rst:316
 msgid ""
-"What you can do is to use `IS [NOT] DISTINCT FROM`__ predicate "
+"What you can do is to use the `IS [NOT] DISTINCT FROM`__ predicate "
 "instead: :sql:`IS NOT DISTINCT FROM %s` can be used in place of :sql:`IS %s` "
 "(please pay attention to the awkwardly reversed :sql:`NOT`)::"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:319
+#: ../../../basic/from_pg2.rst:320
 msgid ""
 ">>> conn.execute(\"SELECT * FROM foo WHERE field IS NOT DISTINCT FROM %s\", "
 "[None])"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:323
+#: ../../../basic/from_pg2.rst:324
 msgid ""
 "Analogously you can use :sql:`IS DISTINCT FROM %s` as a parametric version "
 "of :sql:`IS NOT %s`."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:330
-msgid "Cursors subclasses"
+#: ../../../basic/from_pg2.rst:331
+msgid "Cursor subclasses"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:332
+#: ../../../basic/from_pg2.rst:333
 msgid ""
-"In `!psycopg2`, a few cursor subclasses allowed to return data in different "
-"form than tuples. In Psycopg 3 the same can be achieved by setting "
+"In `!psycopg2`, a few cursor subclasses allowed returning data in forms "
+"other than tuples. In Psycopg 3 the same can be achieved by setting "
 "a :ref:`row factory <row-factories>`:"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:336
+#: ../../../basic/from_pg2.rst:337
 msgid ""
 "instead of `~psycopg2.extras.RealDictCursor` you can use "
 "`~psycopg.rows.dict_row`;"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:339
+#: ../../../basic/from_pg2.rst:340
 msgid ""
 "instead of `~psycopg2.extras.NamedTupleCursor` you can use "
 "`~psycopg.rows.namedtuple_row`."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:342
+#: ../../../basic/from_pg2.rst:343
 msgid ""
 "Other row factories are available in the `psycopg.rows` module. There isn't "
 "an object behaving like `~psycopg2.extras.DictCursor` (whose results are "
 "indexable both by column position and by column name)."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:346
+#: ../../../basic/from_pg2.rst:347
 msgid ""
 "from psycopg.rows import dict_row, namedtuple_row\n"
 "\n"
@@ -510,18 +510,18 @@ msgid ""
 "cur = conn.cursor(row_factory=namedtuple_row)"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:360
+#: ../../../basic/from_pg2.rst:361
 msgid "Different adaptation system"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:362
+#: ../../../basic/from_pg2.rst:363
 msgid ""
 "The adaptation system has been completely rewritten, in order to address "
-"server-side parameters adaptation, but also to consider performance, "
-"flexibility, ease of customization."
+"server-side parameter adaptation, but also to consider performance, "
+"flexibility and ease of customization."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:366
+#: ../../../basic/from_pg2.rst:367
 msgid ""
 "The default behaviour with builtin data should be :ref:`what you would "
 "expect <types-adaptation>`. If you have customised the way to adapt data, or "
@@ -529,43 +529,43 @@ msgid ""
 "the :ref:`new adaptation system <adaptation>`."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:373
+#: ../../../basic/from_pg2.rst:374
 msgid ":ref:`types-adaptation` for the basic behaviour."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:374
+#: ../../../basic/from_pg2.rst:375
 msgid ":ref:`adaptation` for more advanced use."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:380
+#: ../../../basic/from_pg2.rst:381
 msgid "Copy is no longer file-based"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:382
+#: ../../../basic/from_pg2.rst:383
 msgid ""
 "`!psycopg2` exposes :ref:`a few copy methods <pg2:copy>` to interact with "
 "PostgreSQL :sql:`COPY`. Their file-based interface doesn't make it easy to "
 "load dynamically-generated data into a database."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:386
+#: ../../../basic/from_pg2.rst:387
 msgid ""
 "There is now a single `~Cursor.copy()` method, which is similar to `!"
 "psycopg2` `!copy_expert()` in accepting a free-form :sql:`COPY` command and "
-"returns an object to read/write data, block-wise or record-wise. The "
+"returning an object to read/write data, block-wise or record-wise. The "
 "different usage pattern also enables :sql:`COPY` to be used in async "
 "interactions."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:391
+#: ../../../basic/from_pg2.rst:394
 msgid "See :ref:`copy` for the details."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:397
+#: ../../../basic/from_pg2.rst:400
 msgid "`!with` connection"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:399
+#: ../../../basic/from_pg2.rst:402
 msgid ""
 "In `!psycopg2`, using the syntax :ref:`with connection <pg2:with>`, only the "
 "transaction is closed, not the connection. This behaviour is surprising for "
@@ -573,41 +573,41 @@ msgid ""
 "files."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:404
+#: ../../../basic/from_pg2.rst:407
 msgid ""
 "In Psycopg 3, using :ref:`with connection <with-connection>` will close the "
 "connection at the end of the `!with` block, making handling the connection "
 "resources more familiar."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:408
+#: ../../../basic/from_pg2.rst:411
 msgid ""
 "In order to manage transactions as blocks you can use the "
 "`Connection.transaction()` method, which allows for finer control, for "
 "instance to use nested transactions."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:412
+#: ../../../basic/from_pg2.rst:415
 msgid "See :ref:`transaction-context` for details."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:418
+#: ../../../basic/from_pg2.rst:421
 msgid "`!callproc()` is gone"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:420
+#: ../../../basic/from_pg2.rst:423
 msgid ""
-"`cursor.callproc()` is not implemented. The method has a simplistic semantic "
+"`cursor.callproc()` is not implemented. The method has simplistic semantics "
 "which doesn't account for PostgreSQL positional parameters, procedures, set-"
 "returning functions... Use a normal `~Cursor.execute()` with :sql:`SELECT "
 "function_name(...)` or :sql:`CALL procedure_name(...)` instead."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:429
+#: ../../../basic/from_pg2.rst:432
 msgid "`!client_encoding` is gone"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:431
+#: ../../../basic/from_pg2.rst:434
 msgid ""
 "Psycopg automatically uses the database client encoding to decode data to "
 "Unicode strings. Use `ConnectionInfo.encoding` if you need to read the "
@@ -617,93 +617,93 @@ msgid ""
 "would you?"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:442
+#: ../../../basic/from_pg2.rst:445
 msgid "Transaction characteristics attributes don't affect autocommit sessions"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:444
+#: ../../../basic/from_pg2.rst:447
 msgid ""
-":ref:`Transactions characteristics attributes <transaction-characteristics>` "
-"such as `~Connection.read_only` don't affect automatically autocommit "
+":ref:`Transaction characteristics attributes <transaction-characteristics>` "
+"such as `~Connection.read_only` don't automatically affect autocommit "
 "sessions: they only affect the implicit transactions started by non-"
 "autocommit sessions and the transactions created by the "
 "`~Connection.transaction()` block (for both autocommit and non-autocommit "
 "connections)."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:450
+#: ../../../basic/from_pg2.rst:453
 msgid ""
 "If you want to put an autocommit transaction in read-only mode, please use "
-"the default_transaction_read_only__ GUC, for instance executing the "
+"the default_transaction_read_only__ GUC, for instance by executing the "
 "statement :sql:`SET default_transaction_read_only TO true`."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:461
+#: ../../../basic/from_pg2.rst:464
 msgid "No default infinity dates handling"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:463
+#: ../../../basic/from_pg2.rst:466
 msgid ""
 "PostgreSQL can represent a much wider range of dates and timestamps than "
 "Python. While Python dates are limited to the years between 1 and 9999 "
 "(represented by constants such as `datetime.date.min` and "
 "`~datetime.date.max`), PostgreSQL dates extend to BC dates and past the year "
-"10K. Furthermore PostgreSQL can also represent symbolic dates \"infinity\", "
-"in both directions."
+"10K. Furthermore PostgreSQL can also represent the symbolic date "
+"\"infinity\", in both directions."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:470
+#: ../../../basic/from_pg2.rst:473
 msgid ""
 "In psycopg2, by default, `infinity dates and timestamps map to 'date.max'`__ "
 "and similar constants. This has the problem of creating a non-bijective "
 "mapping (two Postgres dates, infinity and 9999-12-31, both map to the same "
 "Python date). There is also the perversity that valid Postgres dates, "
-"greater than Python `!date.max` but arguably lesser than infinity, will "
-"still overflow."
+"greater than Python `!date.max` but arguably less than infinity, will still "
+"overflow."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:477
+#: ../../../basic/from_pg2.rst:480
 msgid ""
 "In Psycopg 3, every date greater than year 9999 will overflow, including "
 "infinity. If you would like to customize this mapping (for instance "
-"flattening every date past Y10K on `!date.max`) you can subclass and adapt "
+"flattening every date past Y10K to `!date.max`) you can subclass and adapt "
 "the appropriate loaders: take a look at :ref:`this example <adapt-example-"
 "inf-date>` to see how."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:489
+#: ../../../basic/from_pg2.rst:492
 msgid "What's new in Psycopg 3"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:491
+#: ../../../basic/from_pg2.rst:494
 msgid ":ref:`Asynchronous support <async>`"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:492
-msgid ":ref:`Server-side parameters binding <server-side-binding>`"
-msgstr ":ref:`伺服端參數綁定 <server-side-binding>`"
-
-#: ../../../basic/from_pg2.rst:493
-msgid ":ref:`Prepared statements <prepared-statements>`"
-msgstr ":ref:`預備陳述句 <prepared-statements>`"
-
-#: ../../../basic/from_pg2.rst:494
-msgid ":ref:`Binary communication <binary-data>`"
-msgstr ""
-
 #: ../../../basic/from_pg2.rst:495
-msgid ":ref:`Python-based COPY support <copy>`"
+msgid ":ref:`Server-side parameter binding <server-side-binding>`"
 msgstr ""
 
 #: ../../../basic/from_pg2.rst:496
+msgid ":ref:`Prepared statements <prepared-statements>`"
+msgstr ":ref:`預備陳述句 <prepared-statements>`"
+
+#: ../../../basic/from_pg2.rst:497
+msgid ":ref:`Binary communication <binary-data>`"
+msgstr ""
+
+#: ../../../basic/from_pg2.rst:498
+msgid ":ref:`Python-based COPY support <copy>`"
+msgstr ""
+
+#: ../../../basic/from_pg2.rst:499
 msgid ":ref:`Support for static typing <static-typing>`"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:497
+#: ../../../basic/from_pg2.rst:500
 msgid ":ref:`A redesigned connection pool <connection-pools>`"
 msgstr ":ref:`重新設計的連接池 <connection-pools>`"
 
-#: ../../../basic/from_pg2.rst:498
+#: ../../../basic/from_pg2.rst:501
 msgid ":ref:`Direct access to the libpq functionalities <psycopg.pq>`"
 msgstr ""
 
@@ -726,3 +726,6 @@ msgstr ""
 #: ../../../basic/from_pg2.rst:128
 msgid "advanced"
 msgstr ""
+
+#~ msgid ":ref:`Server-side parameters binding <server-side-binding>`"
+#~ msgstr ":ref:`伺服端參數綁定 <server-side-binding>`"

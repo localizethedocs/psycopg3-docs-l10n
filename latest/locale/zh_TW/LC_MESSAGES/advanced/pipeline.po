@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,8 +34,8 @@ msgstr ""
 #: ../../../advanced/pipeline.rst:16
 msgid ""
 "Pipeline mode is most useful when the server is distant, i.e., network "
-"latency (“ping time”) is high, and also when many small operations are being "
-"performed in rapid succession. There is usually less benefit in using "
+"latency (\"ping time\") is high, and also when many small operations are "
+"being performed in rapid succession. There is usually less benefit in using "
 "pipelined commands when each query takes many multiples of the client/server "
 "round-trip time to execute. A 100-statement operation run on a server 300 ms "
 "round-trip-time away would take 30 seconds in network latency alone without "
@@ -66,7 +66,7 @@ msgstr ""
 
 #: ../../../advanced/pipeline.rst:38
 msgid ""
-"contains many details around when it is most useful to use the pipeline mode "
+"contains many details about when it is most useful to use the pipeline mode "
 "and about errors management and interaction with transactions."
 msgstr ""
 
@@ -260,18 +260,18 @@ msgstr ""
 msgid ""
 "Psycopg supports the pipeline mode via the `Connection.pipeline()` method. "
 "The method is a context manager: entering the ``with`` block yields a "
-"`Pipeline` object. At the end of block, the connection resumes the normal "
-"operation mode."
+"`Pipeline` object. At the end of the block, the connection resumes the "
+"normal operation mode."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:172
+#: ../../../advanced/pipeline.rst:173
 msgid ""
-"Within the pipeline block, you can use normally one or more cursors to "
+"Within the pipeline block, you can normally use one or more cursors to "
 "execute several operations, using `Connection.execute()`, `Cursor.execute()` "
 "and `~Cursor.executemany()`."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:176
+#: ../../../advanced/pipeline.rst:177
 msgid ""
 ">>> with conn.pipeline():\n"
 "...     conn.execute(\"INSERT INTO mytable VALUES (%s)\", [\"hello\"])\n"
@@ -283,15 +283,15 @@ msgid ""
 "...             [(\"one\",), (\"two\",), (\"four\",)])"
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:186
+#: ../../../advanced/pipeline.rst:187
 msgid ""
-"Unlike in normal mode, Psycopg will not wait for the server to receive the "
-"result of each query; the client will receive results in batches when the "
-"server flushes it output buffer. You can receive more than a single result "
+"Unlike in normal mode, Psycopg will not wait to receive the result of each "
+"query from the server; the client will receive results in batches when the "
+"server flushes its output buffer. You can receive more than a single result "
 "by using more than one cursor in the same pipeline."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:191
+#: ../../../advanced/pipeline.rst:192
 msgid ""
 "If any statement encounters an error, the server aborts the current "
 "transaction and will not execute any subsequent command in the queue until "
@@ -300,89 +300,89 @@ msgid ""
 "processing resumes after the synchronization point."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:199
+#: ../../../advanced/pipeline.rst:200
 msgid "Certain features are not available in pipeline mode, including:"
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:201
+#: ../../../advanced/pipeline.rst:202
 msgid "COPY is not supported in pipeline mode by PostgreSQL."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:202
+#: ../../../advanced/pipeline.rst:203
 msgid ""
 "`Cursor.stream()` doesn't make sense in pipeline mode (its job is the "
 "opposite of batching!)."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:204
+#: ../../../advanced/pipeline.rst:205
 msgid "`ServerCursor` are currently not implemented in pipeline mode."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:205
+#: ../../../advanced/pipeline.rst:206
 msgid ""
 "You cannot execute :ref:`multiple statements in the same query <multi-"
 "statements>`."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:210
+#: ../../../advanced/pipeline.rst:211
 msgid ""
-"Starting from Psycopg 3.1, `~Cursor.executemany()` makes use internally of "
+"Starting from Psycopg 3.1, `~Cursor.executemany()` internally makes use of "
 "the pipeline mode; as a consequence there is no need to handle a pipeline "
 "block just to call `!executemany()` once."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:218
+#: ../../../advanced/pipeline.rst:219
 msgid "Synchronization points"
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:220
+#: ../../../advanced/pipeline.rst:221
 msgid ""
-"Flushing query results to the client can happen either when a "
-"synchronization point is established by Psycopg:"
-msgstr ""
-
-#: ../../../advanced/pipeline.rst:223
-msgid "using the `Pipeline.sync()` method;"
+"Flushing query results to the client can happen when a synchronization point "
+"is established by Psycopg:"
 msgstr ""
 
 #: ../../../advanced/pipeline.rst:224
-msgid "on `Connection.commit()` or `~Connection.rollback()`;"
+msgid "using the `Pipeline.sync()` method;"
 msgstr ""
 
 #: ../../../advanced/pipeline.rst:225
-msgid "at the end of a `!Pipeline` block;"
+msgid "on `Connection.commit()` or `~Connection.rollback()`;"
 msgstr ""
 
 #: ../../../advanced/pipeline.rst:226
-msgid "possibly when opening a nested `!Pipeline` block;"
+msgid "at the end of a `!Pipeline` block;"
 msgstr ""
 
 #: ../../../advanced/pipeline.rst:227
+msgid "possibly when opening a nested `!Pipeline` block;"
+msgstr ""
+
+#: ../../../advanced/pipeline.rst:228
 msgid ""
 "using a fetch method such as `Cursor.fetchone()` (which only flushes the "
 "query but doesn't issue a Sync and doesn't reset a pipeline state error)."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:230
+#: ../../../advanced/pipeline.rst:231
 msgid ""
-"The server might perform a flush on its own initiative, for instance when "
-"the output buffer is full."
+"The server might also perform a flush on its own initiative, for instance "
+"when the output buffer is full."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:233
+#: ../../../advanced/pipeline.rst:234
 msgid ""
 "Note that, even in :ref:`autocommit <autocommit>`, the server wraps the "
-"statements sent in pipeline mode in an implicit transaction, which will be "
-"only committed when the Sync is received. As such, a failure in a group of "
+"statements sent in pipeline mode in an implicit transaction, which will only "
+"be committed when the Sync is received. As such, a failure in a group of "
 "statements will probably invalidate the effect of statements executed after "
 "the previous Sync, and will propagate to the following Sync."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:239
+#: ../../../advanced/pipeline.rst:240
 msgid "For example, in the following block:"
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:241
+#: ../../../advanced/pipeline.rst:242
 msgid ""
 ">>> with psycopg.connect(autocommit=True) as conn:\n"
 "...     with conn.pipeline() as p, conn.cursor() as cur:\n"
@@ -414,14 +414,14 @@ msgstr ""
 "...         cur.execute(\"INSERT INTO mytable (data) VALUES (%s)\", "
 "[\"four\"])"
 
-#: ../../../advanced/pipeline.rst:254
+#: ../../../advanced/pipeline.rst:255
 msgid ""
 "there will be an error in the block, ``relation \"no_such_table\" does not "
 "exist`` caused by the insert ``two``, but probably raised by the `!sync()` "
-"call. At at the end of the block, the table will contain:"
+"call. At the end of the block, the table will contain:"
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:258
+#: ../../../advanced/pipeline.rst:259
 msgid ""
 "=# SELECT * FROM mytable;\n"
 "+----+------+\n"
@@ -432,36 +432,36 @@ msgid ""
 "(1 row)"
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:268
+#: ../../../advanced/pipeline.rst:269
 msgid "because:"
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:270
+#: ../../../advanced/pipeline.rst:271
 msgid ""
 "the value 1 of the sequence is consumed by the statement ``one``, but the "
-"record discarded because of the error in the same implicit transaction;"
+"record is discarded because of the error in the same implicit transaction;"
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:272
+#: ../../../advanced/pipeline.rst:274
 msgid ""
 "the statement ``three`` is not executed because the pipeline is aborted (so "
 "it doesn't consume a sequence item);"
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:274
+#: ../../../advanced/pipeline.rst:276
 msgid ""
 "the statement ``four`` is executed with success after the Sync has "
 "terminated the failed transaction."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:279
+#: ../../../advanced/pipeline.rst:281
 msgid ""
 "The exact Python statement where an exception caused by a server error is "
 "raised is somewhat arbitrary: it depends on when the server flushes its "
 "buffered result."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:283
+#: ../../../advanced/pipeline.rst:285
 msgid ""
 "If you want to make sure that a group of statements is applied atomically by "
 "the server, do make use of transaction methods such as "
@@ -470,29 +470,29 @@ msgid ""
 "commands executed so far."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:291
-msgid "The fine prints"
-msgstr ""
-
-#: ../../../advanced/pipeline.rst:295
-msgid "The Pipeline mode is an experimental feature."
+#: ../../../advanced/pipeline.rst:293
+msgid "The fine print"
 msgstr ""
 
 #: ../../../advanced/pipeline.rst:297
+msgid "The Pipeline mode is an experimental feature."
+msgstr ""
+
+#: ../../../advanced/pipeline.rst:299
 msgid ""
 "Its behaviour, especially around error conditions and concurrency, hasn't "
 "been explored as much as the normal request-response messages pattern, and "
 "its async nature makes it inherently more complex."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:301
+#: ../../../advanced/pipeline.rst:303
 msgid ""
 "As we gain more experience and feedback (which is welcome), we might find "
 "bugs and shortcomings forcing us to change the current interface or "
 "behaviour."
 msgstr ""
 
-#: ../../../advanced/pipeline.rst:305
+#: ../../../advanced/pipeline.rst:307
 msgid ""
 "The pipeline mode is available on any currently supported PostgreSQL "
 "version, but, in order to make use of it, the client must use a libpq from "

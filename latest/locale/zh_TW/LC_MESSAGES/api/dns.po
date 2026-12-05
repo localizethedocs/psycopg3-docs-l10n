@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -53,7 +53,7 @@ msgstr ""
 msgid "Parameters"
 msgstr "參數"
 
-#: ../../../api/dns.rst:30 ../../../api/dns.rst:106
+#: ../../../api/dns.rst:30 ../../../api/dns.rst:105
 msgid ""
 "The input parameters, for instance as returned by "
 "`~psycopg.conninfo.conninfo_to_dict()`."
@@ -63,11 +63,11 @@ msgstr ""
 msgid "Returns"
 msgstr ""
 
-#: ../../../api/dns.rst:33
-msgid "An updated list of connection parameters."
+#: ../../../api/dns.rst:32
+msgid "The updated connection parameters."
 msgstr ""
 
-#: ../../../api/dns.rst:35
+#: ../../../api/dns.rst:34
 msgid ""
 "For every host defined in the ``params[\"host\"]`` list (comma-separated), "
 "perform SRV lookup if the host is in the form ``_Service._Proto.Target``. If "
@@ -75,31 +75,30 @@ msgid ""
 "with the looked-up entries."
 msgstr ""
 
-#: ../../../api/dns.rst:40
+#: ../../../api/dns.rst:39
 msgid ""
 "Raise `~psycopg.OperationalError` if no lookup is successful and no host "
 "(looked up or unchanged) could be returned."
 msgstr ""
 
-#: ../../../api/dns.rst:43
+#: ../../../api/dns.rst:42
 msgid ""
 "In addition to the rules defined by RFC 2782 about the host name pattern, "
-"perform SRV lookup also if the the port is the string ``SRV`` (case "
-"insensitive)."
+"also perform SRV lookup if the port is the string ``SRV`` (case insensitive)."
 msgstr ""
 
-#: ../../../api/dns.rst:48
+#: ../../../api/dns.rst:47
 msgid "This is an experimental functionality."
 msgstr ""
 
-#: ../../../api/dns.rst:51
+#: ../../../api/dns.rst:50
 msgid ""
 "One possible way to use this function automatically is to subclass "
 "`~psycopg.Connection`, extending the "
 "`~psycopg.Connection._get_connection_params()` method::"
 msgstr ""
 
-#: ../../../api/dns.rst:55
+#: ../../../api/dns.rst:54
 msgid ""
 "import psycopg._dns  # not imported automatically\n"
 "\n"
@@ -114,7 +113,7 @@ msgid ""
 "cnn = SrvCognizantConnection.connect(\"host=_postgres._tcp.db.psycopg.org\")"
 msgstr ""
 
-#: ../../../api/dns.rst:71
+#: ../../../api/dns.rst:70
 msgid "Async equivalent of `resolve_srv()`."
 msgstr ""
 
@@ -125,18 +124,18 @@ msgstr ""
 msgid "Manipulate connection parameters before connecting."
 msgstr ""
 
-#: ../../../api/dns.rst:77 ../../../api/dns.rst:93
+#: ../../../api/dns.rst:76 ../../../api/dns.rst:92
 msgid "This is an experimental method."
 msgstr ""
 
-#: ../../../api/dns.rst:79
+#: ../../../api/dns.rst:78
 msgid ""
-"This method is a subclass hook allowing to manipulate the connection "
+"This method is a subclass hook allowing you to manipulate the connection "
 "parameters before performing the connection. Make sure to call the `!"
 "super()` implementation before further manipulation of the arguments::"
 msgstr ""
 
-#: ../../../api/dns.rst:83
+#: ../../../api/dns.rst:82
 msgid ""
 "@classmethod\n"
 "def _get_connection_params(cls, conninfo, **kwargs):\n"
@@ -145,61 +144,61 @@ msgid ""
 "    return params"
 msgstr ""
 
-#: ../../../api/dns.rst:99
+#: ../../../api/dns.rst:98
 msgid "Perform async DNS lookup of the hosts and return a new params dict."
 msgstr ""
 
-#: ../../../api/dns.rst:101
+#: ../../../api/dns.rst:100
 msgid ""
 "The use of this function is not necessary anymore, because "
 "`psycopg.AsyncConnection.connect()` performs non-blocking name resolution "
 "automatically."
 msgstr ""
 
-#: ../../../api/dns.rst:110
+#: ../../../api/dns.rst:108
 msgid ""
 "If a ``host`` param is present but not ``hostname``, resolve the host "
 "addresses dynamically."
 msgstr ""
 
-#: ../../../api/dns.rst:113
+#: ../../../api/dns.rst:111
 msgid ""
 "The function may change the input ``host``, ``hostname``, ``port`` to allow "
-"connecting without further DNS lookups, eventually removing hosts that are "
-"not resolved, keeping the lists of hosts and ports consistent."
+"connecting without further DNS lookups, possibly removing hosts that are not "
+"resolved, keeping the lists of hosts and ports consistent."
 msgstr ""
 
-#: ../../../api/dns.rst:117
+#: ../../../api/dns.rst:115
 msgid ""
 "Raise `~psycopg.OperationalError` if connection is not possible (e.g. no "
-"host resolve, inconsistent lists length)."
+"host resolved, inconsistent list lengths)."
 msgstr ""
 
-#: ../../../api/dns.rst:120
+#: ../../../api/dns.rst:118
 msgid ""
-"See `the PostgreSQL docs`__ for explanation of how these params are used, "
+"See `the PostgreSQL docs`__ for an explanation of how these params are used, "
 "and how they support multiple entries."
 msgstr ""
 
-#: ../../../api/dns.rst:127
+#: ../../../api/dns.rst:125
 msgid ""
-"Before psycopg 3.1, this function doesn't handle the ``/etc/hosts`` file."
+"Before Psycopg 3.1, this function didn't handle the ``/etc/hosts`` file."
 msgstr ""
 
-#: ../../../api/dns.rst:130
+#: ../../../api/dns.rst:128
 msgid ""
-"Starting from psycopg 3.1, a similar operation is performed automatically by "
+"Starting from Psycopg 3.1, a similar operation is performed automatically by "
 "`!AsyncConnection._get_connection_params()`, so this function is unneeded."
 msgstr ""
 
-#: ../../../api/dns.rst:134
+#: ../../../api/dns.rst:132
 msgid ""
-"In psycopg 3.0, one possible way to use this function automatically is to "
+"In Psycopg 3.0, one possible way to use this function automatically is to "
 "subclass `~psycopg.AsyncConnection`, extending the "
 "`~psycopg.AsyncConnection._get_connection_params()` method::"
 msgstr ""
 
-#: ../../../api/dns.rst:138
+#: ../../../api/dns.rst:136
 msgid ""
 "import psycopg._dns  # not imported automatically\n"
 "\n"

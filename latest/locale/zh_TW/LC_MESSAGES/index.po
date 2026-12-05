@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,12 +30,9 @@ msgstr "Psycopg 3 是為 Python_ 程式語言新設計的 PostgreSQL_ 資料庫�
 #: ../../../index.rst:8
 msgid ""
 "Psycopg 3 presents a familiar interface for everyone who has used `Psycopg "
-"2`_ or any other `DB-API 2.0`_ database adapter, but allows to use more "
+"2`_ or any other `DB-API 2.0`_ database adapter, but allows you to use more "
 "modern PostgreSQL and Python features, such as:"
 msgstr ""
-"Psycopg 3 為所有使用過 `Psycopg 2`_ 或其他任何符合 `DB-API 2.0`_ 的資料庫驅動"
-"程式的人提供了熟悉的介面，同時允許使用更現代的 PostgreSQL 與 Python 功能，例"
-"如："
 
 #: ../../../index.rst:12
 msgid ":ref:`Asynchronous support <async>`"
@@ -54,8 +51,8 @@ msgid ":ref:`Support for static typing <static-typing>`"
 msgstr ":ref:`支援靜態型別 <static-typing>`"
 
 #: ../../../index.rst:16
-msgid ":ref:`Server-side parameters binding <server-side-binding>`"
-msgstr ":ref:`伺服端參數綁定 <server-side-binding>`"
+msgid ":ref:`Server-side parameter binding <server-side-binding>`"
+msgstr ""
 
 #: ../../../index.rst:17
 msgid ":ref:`Prepared statements <prepared-statements>`"
@@ -92,3 +89,15 @@ msgstr ""
 #: ../../../index.rst:52
 msgid ":ref:`modindex`"
 msgstr ""
+
+#~ msgid ""
+#~ "Psycopg 3 presents a familiar interface for everyone who has used "
+#~ "`Psycopg 2`_ or any other `DB-API 2.0`_ database adapter, but allows to "
+#~ "use more modern PostgreSQL and Python features, such as:"
+#~ msgstr ""
+#~ "Psycopg 3 為所有使用過 `Psycopg 2`_ 或其他任何符合 `DB-API 2.0`_ 的資料庫"
+#~ "驅動程式的人提供了熟悉的介面，同時允許使用更現代的 PostgreSQL 與 Python 功"
+#~ "能，例如："
+
+#~ msgid ":ref:`Server-side parameters binding <server-side-binding>`"
+#~ msgstr ":ref:`伺服端參數綁定 <server-side-binding>`"

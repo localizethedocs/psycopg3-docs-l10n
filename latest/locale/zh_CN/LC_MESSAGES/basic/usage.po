@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,7 +95,8 @@ msgid ""
 msgstr ""
 
 #: ../../../basic/usage.rst:77
-msgid "The `~Connection` class encapsulates a database session. It allows to:"
+msgid ""
+"The `~Connection` class encapsulates a database session. It allows you to:"
 msgstr ""
 
 #: ../../../basic/usage.rst:79
@@ -161,7 +162,7 @@ msgstr ""
 
 #: ../../../basic/usage.rst:113
 msgid ""
-"the `Connection` objects exposes an `~Connection.execute()` method, "
+"the `Connection` object exposes an `~Connection.execute()` method, "
 "equivalent to creating a cursor, calling its `~Cursor.execute()` method, and "
 "returning it."
 msgstr ""
@@ -216,7 +217,7 @@ msgid "Connection context"
 msgstr ""
 
 #: ../../../basic/usage.rst:162
-msgid "Psycopg 3 `Connection` can be used as a context manager:"
+msgid "A Psycopg 3 `Connection` can be used as a context manager:"
 msgstr ""
 
 #: ../../../basic/usage.rst:164
@@ -288,9 +289,9 @@ msgstr ""
 #: ../../../basic/usage.rst:211
 msgid ""
 "You should use a `!with` block when your intention is just to execute a set "
-"of operations and then committing the result, which is the most usual thing "
-"to do with a connection. If your connection life cycle and transaction "
-"pattern is different, and want more control on it, the use without `!with` "
+"of operations and then commit the result, which is the most usual thing to "
+"do with a connection. If your connection life cycle and transaction pattern "
+"is different, and you want more control over it, the use without `!with` "
 "might be more convenient."
 msgstr ""
 
@@ -300,15 +301,16 @@ msgstr ""
 
 #: ../../../basic/usage.rst:219
 msgid ""
-"`AsyncConnection` can be also used as context manager, using ``async with``, "
-"but be careful about its quirkiness: see :ref:`async-with` for details."
+"`AsyncConnection` can also be used as a context manager, using ``async "
+"with``, but be careful about its quirkiness: see :ref:`async-with` for "
+"details."
 msgstr ""
 
-#: ../../../basic/usage.rst:224
-msgid "Adapting psycopg to your program"
+#: ../../../basic/usage.rst:225
+msgid "Adapting Psycopg to your program"
 msgstr ""
 
-#: ../../../basic/usage.rst:226
+#: ../../../basic/usage.rst:227
 msgid ""
 "The above :ref:`pattern of use <usage>` only shows the default behaviour of "
 "the adapter. Psycopg can be customised in several ways, to allow the "
@@ -316,30 +318,30 @@ msgid ""
 "database:"
 msgstr ""
 
-#: ../../../basic/usage.rst:230
+#: ../../../basic/usage.rst:231
 msgid ""
 "If your program is concurrent and based on `asyncio` instead of on threads/"
 "processes, you can use :ref:`async connections and cursors <async>`."
 msgstr ""
 
-#: ../../../basic/usage.rst:233
+#: ../../../basic/usage.rst:234
 msgid ""
 "If you want to customise the objects that the cursor returns, instead of "
 "receiving tuples, you can specify your :ref:`row factories <row-factories>`."
 msgstr ""
 
-#: ../../../basic/usage.rst:236
+#: ../../../basic/usage.rst:237
 msgid ""
 "If you want to customise how Python values and PostgreSQL types are mapped "
-"into each other, beside the :ref:`basic type mapping <types-adaptation>`, "
+"into each other, besides the :ref:`basic type mapping <types-adaptation>`, "
 "you can :ref:`configure your types <adaptation>`."
 msgstr ""
 
-#: ../../../basic/usage.rst:244
+#: ../../../basic/usage.rst:245
 msgid "Connection logging"
 msgstr ""
 
-#: ../../../basic/usage.rst:246
+#: ../../../basic/usage.rst:247
 msgid ""
 "Psycopg uses the stdlib `logging` module to report the operations happening "
 "at connection time. If you experience slowness or random failures on "
@@ -347,11 +349,11 @@ msgid ""
 "operations performed."
 msgstr ""
 
-#: ../../../basic/usage.rst:251
+#: ../../../basic/usage.rst:252
 msgid "A very simple example of logging configuration may be the following:"
 msgstr ""
 
-#: ../../../basic/usage.rst:253
+#: ../../../basic/usage.rst:254
 msgid ""
 "import logging\n"
 "import psycopg\n"
@@ -364,14 +366,14 @@ msgid ""
 "psycopg.connect(\"host=192.0.2.1,localhost connect_timeout=10\")"
 msgstr ""
 
-#: ../../../basic/usage.rst:264
+#: ../../../basic/usage.rst:265
 msgid ""
-"In this example Psycopg will first try to connect to a non responsive "
+"In this example Psycopg will first try to connect to a non-responsive "
 "server, only stopping after hitting the timeout, and will move on to a "
 "working server. The resulting log might look like:"
 msgstr ""
 
-#: ../../../basic/usage.rst:268
+#: ../../../basic/usage.rst:269
 msgid ""
 "2045-05-10 11:45:54,364 DEBUG connection attempt: host: '192.0.2.1', port: "
 "None, hostaddr: '192.0.2.1'\n"
@@ -403,7 +405,7 @@ msgid ""
 "None, hostaddr: '127.0.0.1'"
 msgstr ""
 
-#: ../../../basic/usage.rst:285
+#: ../../../basic/usage.rst:286
 msgid ""
 "Please note that a connection attempt might try to reach different servers: "
 "either explicitly because the connection string specifies `multiple "

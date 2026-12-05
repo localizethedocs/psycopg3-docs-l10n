@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,8 +32,8 @@ msgstr ""
 msgid ""
 "These objects are useful if you need to configure data adaptation, i.e. if "
 "you need to change the default way that Psycopg converts between types or if "
-"you want to adapt custom data types and objects. You don't need this object "
-"in the normal use of Psycopg."
+"you want to adapt custom data types and objects. You don't need these "
+"objects in the normal use of Psycopg."
 msgstr ""
 
 #: ../../../api/adapt.rst:15
@@ -46,7 +46,7 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
 #: of psycopg.adapt.Dumper:1
-msgid "Convert Python object of the type `!cls` to PostgreSQL representation."
+msgid "Convert Python objects of type `!cls` to PostgreSQL representation."
 msgstr ""
 
 #: ../../../api/adapt.rst:25
@@ -78,10 +78,10 @@ msgid ""
 "database."
 msgstr ""
 
-#: ../../../api/adapt.rst:40
+#: ../../../api/adapt.rst:39
 msgid ""
 "Class attribute. Set it to `~psycopg.pq.Format.BINARY` if the class `dump()` "
-"methods converts the object to binary format."
+"method converts the object to binary format."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
@@ -89,7 +89,7 @@ msgstr ""
 msgid ""
 "By default return the `dump()` value quoted and sanitised, so that the "
 "result can be used to build a SQL string. This works well for most types and "
-"you won't likely have to implement this method in a subclass."
+"you likely won't have to implement this method in a subclass."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
@@ -104,7 +104,7 @@ msgstr ""
 msgid ""
 "This implementation returns the `!cls` passed in the constructor. Subclasses "
 "needing to specialise the PostgreSQL type according to the *value* of the "
-"object dumped (not only according to to its type) should override this class."
+"object dumped (not only according to its type) should override this method."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
@@ -126,7 +126,7 @@ msgstr ""
 msgid "Convert PostgreSQL values with type OID `!oid` to Python objects."
 msgstr ""
 
-#: ../../../api/adapt.rst:52
+#: ../../../api/adapt.rst:51
 msgid ""
 "This is an `abstract base class`_, partially implementing the "
 "`~psycopg.abc.Loader` protocol. Subclasses *must* at least implement the "
@@ -138,13 +138,13 @@ msgstr ""
 msgid "Convert a PostgreSQL value to a Python object."
 msgstr ""
 
-#: ../../../api/adapt.rst:62
+#: ../../../api/adapt.rst:60
 msgid ""
 "Class attribute. Set it to `~psycopg.pq.Format.BINARY` if the class `load()` "
-"methods converts the object from binary format."
+"method converts the object from binary format."
 msgstr ""
 
-#: ../../../api/adapt.rst:67
+#: ../../../api/adapt.rst:65
 msgid "Other objects used in adaptations"
 msgstr ""
 
@@ -156,8 +156,23 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
 #: of psycopg.adapt.PyFormat:3
 msgid ""
-"The value `AUTO` allows psycopg to choose the best format for a certain "
+"The value `AUTO` allows Psycopg to choose the best format for a certain "
 "parameter."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
+#: of psycopg.adapt.PyFormat.AUTO:1
+msgid "Automatically chosen (``%s`` placeholder)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
+#: of psycopg.adapt.PyFormat.TEXT:1
+msgid "Text parameter (``%t`` placeholder)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
+#: of psycopg.adapt.PyFormat.BINARY:1
+msgid "Binary parameter (``%b`` placeholder)."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
@@ -181,8 +196,8 @@ msgstr ""
 msgid ""
 "Every `!AdaptContext` object has an underlying `!AdaptersMap` defining how "
 "types are converted in that context, exposed as the "
-"`~psycopg.abc.AdaptContext.adapters` attribute: changing such map allows to "
-"customise adaptation in a context without changing separated contexts."
+"`~psycopg.abc.AdaptContext.adapters` attribute: changing such map allows you "
+"to customise adaptation in a context without changing separate contexts."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
@@ -190,8 +205,8 @@ msgstr ""
 msgid ""
 "When a context is created from another context (for instance when a "
 "`~psycopg.Cursor` is created from a `~psycopg.Connection`), the parent's `!"
-"adapters` are used as template for the child's `!adapters`, so that every "
-"cursor created from the same connection use the connection's types "
+"adapters` are used as a template for the child's `!adapters`, so that every "
+"cursor created from the same connection uses the connection's types "
 "configuration, but separate connections have independent mappings."
 msgstr ""
 
@@ -206,9 +221,9 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
 #: of psycopg.adapt.AdaptersMap:24
 msgid ""
-"The connections adapters are initialised using a global `!AdaptersMap` "
-"template, exposed as `psycopg.adapters`: changing such mapping allows to "
-"customise the type mapping for every connections created afterwards."
+"The connections' adapters are initialised using a global `!AdaptersMap` "
+"template, exposed as `psycopg.adapters`: changing such mapping allows you to "
+"customise the type mapping for every connection created afterwards."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/adapt.py:docstring
@@ -216,11 +231,11 @@ msgstr ""
 msgid ""
 "The object can start empty or copy from another object of the same class. "
 "Copies are copy-on-write: if the maps are updated make a copy. This way "
-"extending e.g. global map by a connection or a connection map from a cursor "
-"is cheap: a copy is only made on customisation."
+"extending e.g. the global map by a connection or a connection map from a "
+"cursor is cheap: a copy is only made on customisation."
 msgstr ""
 
-#: ../../../api/adapt.rst:75
+#: ../../../api/adapt.rst:73
 msgid ":ref:`adaptation` for an explanation about how contexts are connected."
 msgstr ""
 
@@ -252,9 +267,9 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_adapters_map.py:docstring
 #: of psycopg._adapters_map.AdaptersMap.register_dumper:11
 msgid ""
-"If `!cls` is specified as string it will be lazy-loaded, so that it will be "
-"possible to register it without importing it before. In this case it should "
-"be the fully qualified name of the object (e.g. ``\"uuid.UUID\"``)."
+"If `!cls` is specified as a string it will be lazy-loaded, so that it will "
+"be possible to register it without importing it first. In this case it "
+"should be the fully qualified name of the object (e.g. ``\"uuid.UUID\"``)."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_adapters_map.py:docstring
@@ -278,28 +293,20 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_adapters_map.py:docstring
 #: of psycopg._adapters_map.AdaptersMap.register_loader:4
-msgid "The loar to register for `!oid`."
+msgid "The loader to register for `!oid`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_adapters_map.py:docstring
 #: of psycopg._adapters_map.AdaptersMap.register_loader:6
 msgid ""
-"If `oid` is specified as string, it refers to a type name, which is looked "
+"If `oid` is specified as a string, it refers to a type name, which is looked "
 "up in the `types` registry."
 msgstr ""
 
-#: ../../../api/adapt.rst:83
+#: ../../../api/adapt.rst:81
 msgid ""
-"The object where to look up for types information (such as the mapping "
-"between type names and oids in the specified context)."
-msgstr ""
-
-#: ../../../api/adapt.rst:0
-msgid "type"
-msgstr ""
-
-#: ../../../api/adapt.rst:86
-msgid "`~psycopg.types.TypesRegistry`"
+"The object in which to look up type information (such as the mapping between "
+"type names and oids in the specified context)."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_adapters_map.py:docstring
@@ -370,10 +377,10 @@ msgstr ""
 msgid ""
 "The life cycle of the object is the query, so it is assumed that attributes "
 "such as the server version or the connection encoding will not change. The "
-"object have its state so adapting several values of the same type can be "
+"object has its state so adapting several values of the same type can be "
 "optimised."
 msgstr ""
 
-#: ../../../api/adapt.rst:95
+#: ../../../api/adapt.rst:91
 msgid "The context where the transformer should operate."
 msgstr ""

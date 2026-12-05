@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-20 10:46+0000\n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -47,24 +47,23 @@ msgstr ""
 #: ../../../api/pq.rst:29
 msgid ""
 "``python``: a pure-python implementation, implemented using the `ctypes` "
-"module. It is less performing than the others, but it doesn't need a C "
-"compiler to install. It requires the libpq installed in the system."
+"module. It is slower than the others, but it doesn't need a C compiler to "
+"install. It requires the libpq installed in the system."
 msgstr ""
 
 #: ../../../api/pq.rst:33
 msgid ""
 "``c``: a C implementation of the libpq wrapper (more precisely, implemented "
-"in Cython_). It is much better performing than the ``python`` "
-"implementation, however it requires development packages installed on the "
-"client machine. It can be installed using the ``c`` extra, i.e. running "
-"``pip install \"psycopg[c]\"``."
+"in Cython_). It is much faster than the ``python`` implementation, however "
+"it requires development packages installed on the client machine. It can be "
+"installed using the ``c`` extra, i.e. running ``pip install \"psycopg[c]\"``."
 msgstr ""
 
 #: ../../../api/pq.rst:39
 msgid ""
 "``binary``: a pre-compiled C implementation, bundled with all the required "
 "libraries. It is the easiest option to deal with, fast to install and it "
-"should require no development tool or client library, however it may be not "
+"should require no development tool or client library, however it may not be "
 "available for every platform. You can install it using the ``binary`` extra, "
 "i.e. running ``pip install \"psycopg[binary]\"``."
 msgstr ""
@@ -93,6 +92,12 @@ msgid ""
 msgstr ""
 
 #: ../../../api/pq.rst:62
+msgid ""
+"If set, force the use of a specific implementation of the libpq wrapper: "
+"``python``, ``c``, or ``binary``."
+msgstr ""
+
+#: ../../../api/pq.rst:67
 msgid "Module content"
 msgstr ""
 
@@ -106,9 +111,9 @@ msgstr ""
 msgid "Possible values include ``python``, ``c``, ``binary``."
 msgstr ""
 
-#: ../../../api/pq.rst:66
+#: ../../../api/pq.rst:71
 msgid ""
-"The choice of implementation is automatic but can be forced setting "
+"The choice of implementation is automatic but can be forced by setting "
 "the :envvar:`PSYCOPG_IMPL` env var."
 msgstr ""
 
@@ -117,10 +122,12 @@ msgstr ""
 msgid "Return the version number of the libpq currently loaded."
 msgstr ""
 
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.server_version:3
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
-#: of psycopg.pq.pq_ctypes.version:3
+#: psycopg.pq.pq_ctypes.version:3
 msgid ""
-"The number is in the same format of `~psycopg.ConnectionInfo.server_version`."
+"The number is in the same format as `~psycopg.ConnectionInfo.server_version`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
@@ -129,7 +136,7 @@ msgid ""
 "Certain features might not be available if the libpq library used is too old."
 msgstr ""
 
-#: ../../../api/pq.rst:72
+#: ../../../api/pq.rst:77
 msgid "the :pq:`PQlibVersion()` function"
 msgstr ""
 
@@ -141,7 +148,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
 #: of psycopg.pq.__build_version__:3
 msgid ""
-"A number in the same format of `~psycopg.ConnectionInfo.server_version` "
+"A number in the same format as `~psycopg.ConnectionInfo.server_version` "
 "representing the libpq used to build the speedup module (``c``, ``binary``) "
 "if available."
 msgstr ""
@@ -152,16 +159,24 @@ msgid ""
 "Certain features might not be available if the built version is too old."
 msgstr ""
 
-#: ../../../api/pq.rst:79
+#: ../../../api/pq.rst:84
 msgid "Objects wrapping libpq structures and functions"
 msgstr ""
 
-#: ../../../api/pq.rst:81
-msgid "TODO"
+#: ../../../api/pq.rst:86
+msgid ""
+"The objects expose the libpq functions with minimal changes. Their names are "
+"the libpq names in snake case, without the ``PQ`` prefix: for instance "
+"`PGconn.exec_params()` wraps :pq:`PQexecParams()`. Strings are passed and "
+"returned as `!bytes`, numbers and enum values as `!int`."
 msgstr ""
 
-#: ../../../api/pq.rst:83
-msgid "finish documentation"
+#: ../../../api/pq.rst:91
+msgid ""
+"Unlike the libpq functions, the methods raise an exception if the libpq "
+"returns an error code, or if the connection is closed. They also raise "
+"`~psycopg.NotSupportedError` if the function requires a libpq version newer "
+"than the one loaded (see `version()`)."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
@@ -171,7 +186,7 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
 #: of psycopg.pq.PGconn.pgconn_ptr:1
-msgid "The pointer to the underlying `!PGconn` structure, as integer."
+msgid "The pointer to the underlying `!PGconn` structure, as an integer."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -182,29 +197,523 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
 #: of psycopg.pq.PGconn.pgconn_ptr:5 psycopg.pq.PGresult.pgresult_ptr:5
 msgid ""
-"The value can be used to pass the structure to libpq functions which psycopg "
+"The value can be used to pass the structure to libpq functions which Psycopg "
 "doesn't (currently) wrap, either in C or in Python using FFI libraries such "
 "as `ctypes`."
 msgstr ""
 
-#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
-#: of psycopg.pq.pq_ctypes.PGconn.cancel_conn:1
-msgid "Create a connection over which a cancel request can be sent."
+#: ../../../api/pq.rst:101
+msgid "Connecting to the database"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
-#: of psycopg.pq.pq_ctypes.PGconn.cancel_conn:3
-msgid "See :pq:`PQcancelCreate` for details."
+#: of psycopg.pq.pq_ctypes.PGconn.connect:1
+msgid "Open a new connection to the database, in a blocking way."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
-#: of psycopg.pq.pq_ctypes.PGconn.get_cancel:1
-msgid "Create an object with the information needed to cancel a command."
+#: of psycopg.pq.pq_ctypes.Conninfo.parse:0
+#: psycopg.pq.pq_ctypes.PGconn.close_portal:0
+#: psycopg.pq.pq_ctypes.PGconn.close_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.connect:0
+#: psycopg.pq.pq_ctypes.PGconn.connect_start:0
+#: psycopg.pq.pq_ctypes.PGconn.describe_portal:0
+#: psycopg.pq.pq_ctypes.PGconn.describe_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.exec_:0
+#: psycopg.pq.pq_ctypes.PGconn.exec_params:0
+#: psycopg.pq.pq_ctypes.PGconn.exec_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.get_copy_data:0
+#: psycopg.pq.pq_ctypes.PGconn.make_empty_result:0
+#: psycopg.pq.pq_ctypes.PGconn.parameter_status:0
+#: psycopg.pq.pq_ctypes.PGconn.ping:0 psycopg.pq.pq_ctypes.PGconn.prepare:0
+#: psycopg.pq.pq_ctypes.PGconn.put_copy_data:0
+#: psycopg.pq.pq_ctypes.PGconn.put_copy_end:0
+#: psycopg.pq.pq_ctypes.PGconn.send_query:0
+#: psycopg.pq.pq_ctypes.PGconn.send_query_params:0
+#: psycopg.pq.pq_ctypes.PGconn.send_query_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.set_chunked_rows_mode:0
+#: psycopg.pq.pq_ctypes.PGconn.set_trace_flags:0
+#: psycopg.pq.pq_ctypes.PGresult.error_field:0
+#: psycopg.pq.pq_ctypes.PGresult.fformat:0 psycopg.pq.pq_ctypes.PGresult.fmod:0
+#: psycopg.pq.pq_ctypes.PGresult.fname:0 psycopg.pq.pq_ctypes.PGresult.fsize:0
+#: psycopg.pq.pq_ctypes.PGresult.ftable:0
+#: psycopg.pq.pq_ctypes.PGresult.ftablecol:0
+#: psycopg.pq.pq_ctypes.PGresult.ftype:0
+#: psycopg.pq.pq_ctypes.PGresult.get_value:0
+#: psycopg.pq.pq_ctypes.PGresult.param_type:0
+#: psycopg.pq.pq_ctypes.PGresult.set_attributes:0 ../../../api/pq.rst:0
+msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
-#: of psycopg.pq.pq_ctypes.PGconn.get_cancel:3
-msgid "See :pq:`PQgetCancel` for details."
+#: of psycopg.pq.pq_ctypes.PGconn.connect:3
+#: psycopg.pq.pq_ctypes.PGconn.connect_start:3
+#: psycopg.pq.pq_ctypes.PGconn.ping:3
+msgid "the connection string."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Conninfo.parse:0
+#: psycopg.pq.pq_ctypes.PGcancelConn.poll:0
+#: psycopg.pq.pq_ctypes.PGconn.close_portal:0
+#: psycopg.pq.pq_ctypes.PGconn.close_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.connect:0
+#: psycopg.pq.pq_ctypes.PGconn.connect_poll:0
+#: psycopg.pq.pq_ctypes.PGconn.connect_start:0
+#: psycopg.pq.pq_ctypes.PGconn.describe_portal:0
+#: psycopg.pq.pq_ctypes.PGconn.describe_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.exec_:0
+#: psycopg.pq.pq_ctypes.PGconn.exec_params:0
+#: psycopg.pq.pq_ctypes.PGconn.exec_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.flush:0
+#: psycopg.pq.pq_ctypes.PGconn.get_copy_data:0
+#: psycopg.pq.pq_ctypes.PGconn.get_result:0
+#: psycopg.pq.pq_ctypes.PGconn.notifies:0
+#: psycopg.pq.pq_ctypes.PGconn.parameter_status:0
+#: psycopg.pq.pq_ctypes.PGconn.ping:0 psycopg.pq.pq_ctypes.PGconn.prepare:0
+#: psycopg.pq.pq_ctypes.PGconn.put_copy_data:0
+#: psycopg.pq.pq_ctypes.PGconn.put_copy_end:0
+#: psycopg.pq.pq_ctypes.PGconn.reset_poll:0
+#: psycopg.pq.pq_ctypes.PGresult.error_field:0
+#: psycopg.pq.pq_ctypes.PGresult.fmod:0 psycopg.pq.pq_ctypes.PGresult.fname:0
+#: psycopg.pq.pq_ctypes.PGresult.fsize:0 psycopg.pq.pq_ctypes.PGresult.ftable:0
+#: psycopg.pq.pq_ctypes.PGresult.ftablecol:0
+#: psycopg.pq.pq_ctypes.PGresult.get_value:0
+msgid "Returns"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.connect:4
+msgid ""
+"the new connection object. It is returned even if the connection failed: "
+"check its `status` to verify that it succeeded."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.connect:7
+msgid "See :pq:`PQconnectdb()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.connect_start:1
+msgid "Start a non-blocking connection to the database."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.connect_start:4
+msgid ""
+"the new connection object. Call `connect_poll()` on it, waiting on its "
+"`socket`, until the connection is established or failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.connect_start:7
+msgid "See :pq:`PQconnectStart()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.connect_poll:1
+msgid "Advance a non-blocking connection started by `connect_start()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.connect_poll:3
+msgid ""
+"a `PollingStatus` value, telling whether to wait for the `socket` to be "
+"ready to read or write, or if the connection is established or failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.connect_poll:7
+msgid "See :pq:`PQconnectPoll()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.finish:1
+msgid "Close the connection to the server and free the libpq object."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.finish:3
+#: psycopg.pq.pq_ctypes.PGresult.clear:3
+msgid ""
+"The method can be called more than once. It is invoked automatically when "
+"the object is deleted."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.finish:6
+msgid "See :pq:`PQfinish()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.reset:1
+msgid "Reset the communication channel to the server, in a blocking way."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.reset:3
+msgid "The connection is closed and opened again, using the same parameters."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.reset:5
+msgid "See :pq:`PQreset()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.reset_start:1
+msgid "Start a non-blocking reset of the connection to the server."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.reset_start:3
+msgid ""
+"Call `reset_poll()` to complete the operation, as for `connect_start()` and "
+"`connect_poll()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGcancelConn.socket:0 psycopg.pq.PGconn.hostaddr:0
+#: psycopg.pq.PGconn.nonblocking:0 psycopg.pq.PGconn.socket:0
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: psycopg.pq.pq_ctypes.Conninfo.parse:0
+#: psycopg.pq.pq_ctypes.Escaping.escape_identifier:0
+#: psycopg.pq.pq_ctypes.Escaping.escape_literal:0
+#: psycopg.pq.pq_ctypes.Escaping.escape_string:0
+#: psycopg.pq.pq_ctypes.PGconn.change_password:0
+#: psycopg.pq.pq_ctypes.PGconn.close_portal:0
+#: psycopg.pq.pq_ctypes.PGconn.close_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.consume_input:0
+#: psycopg.pq.pq_ctypes.PGconn.describe_portal:0
+#: psycopg.pq.pq_ctypes.PGconn.describe_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.exec_:0
+#: psycopg.pq.pq_ctypes.PGconn.exec_params:0
+#: psycopg.pq.pq_ctypes.PGconn.exec_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.flush:0
+#: psycopg.pq.pq_ctypes.PGconn.get_copy_data:0
+#: psycopg.pq.pq_ctypes.PGconn.prepare:0
+#: psycopg.pq.pq_ctypes.PGconn.put_copy_data:0
+#: psycopg.pq.pq_ctypes.PGconn.put_copy_end:0
+#: psycopg.pq.pq_ctypes.PGconn.reset_start:0
+#: psycopg.pq.pq_ctypes.PGconn.send_close_portal:0
+#: psycopg.pq.pq_ctypes.PGconn.send_close_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.send_describe_portal:0
+#: psycopg.pq.pq_ctypes.PGconn.send_describe_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.send_prepare:0
+#: psycopg.pq.pq_ctypes.PGconn.send_query:0
+#: psycopg.pq.pq_ctypes.PGconn.send_query_params:0
+#: psycopg.pq.pq_ctypes.PGconn.send_query_prepared:0
+#: psycopg.pq.pq_ctypes.PGconn.set_chunked_rows_mode:0
+#: psycopg.pq.pq_ctypes.PGconn.set_single_row_mode:0
+#: psycopg.pq.pq_ctypes.PGresult.set_attributes:0 ../../../api/pq.rst:0
+msgid "Raises"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.reset_start:6
+msgid "if the reset could not start."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.reset_start:8
+msgid "See :pq:`PQresetStart()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.reset_poll:1
+msgid "Advance a non-blocking reset started by `reset_start()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGcancelConn.poll:3
+#: psycopg.pq.pq_ctypes.PGconn.reset_poll:3
+msgid "a `PollingStatus` value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.reset_poll:5
+msgid "See :pq:`PQresetPoll()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.ping:1
+msgid "Report the status of the server, without opening a connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.ping:4
+msgid "a `Ping` value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.ping:6
+msgid "See :pq:`PQping()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.info:1
+msgid ""
+"The connection options used by the connection, as `ConninfoOption` objects."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.info:4
+msgid "See :pq:`PQconninfo()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:113
+msgid "Connection status"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.status:1
+msgid "The status of the connection, as a `ConnStatus` value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.status:3
+msgid "See :pq:`PQstatus()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.transaction_status:1
+msgid ""
+"The current in-transaction status of the server, as a `TransactionStatus` "
+"value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.transaction_status:4
+msgid "See :pq:`PQtransactionStatus()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.parameter_status:1
+msgid "Look up a current parameter setting of the server."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.parameter_status:3
+msgid ""
+"the name of the parameter, for instance ``b\"server_version\"`` or "
+"``b\"client_encoding\"``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.parameter_status:5
+msgid "the value of the parameter, or `!None` if the server didn't report it."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.parameter_status:8
+msgid "See :pq:`PQparameterStatus()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.db:1
+msgid "The database name of the connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.db:3
+msgid "See :pq:`PQdb()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.user:1
+msgid "The user name of the connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.user:3
+msgid "See :pq:`PQuser()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.password:1
+msgid "The password of the connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.password:3
+msgid "See :pq:`PQpass()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.host:1
+msgid "The server host name of the active connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.host:3
+msgid ""
+"It can be a host name, an IP address, or a directory path, if the connection "
+"is through a Unix socket."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.host:6
+msgid "See :pq:`PQhost()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.hostaddr:1
+msgid "The server IP address of the active connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.hostaddr:3
+msgid "It is empty if the connection is through a Unix socket."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.hostaddr:5
+msgid "if the libpq version is older than 12."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.hostaddr:8
+msgid "See :pq:`PQhostaddr()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.port:1
+msgid "The port of the active connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.port:3
+msgid "See :pq:`PQport()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.tty:1
+msgid "The debug TTY of the connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.tty:3
+msgid "The server no longer uses this setting, so the value is always empty."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.tty:5
+msgid "See :pq:`PQtty()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.options:1
+msgid "The command-line options passed in the connection request."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.options:3
+msgid "See :pq:`PQoptions()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.error_message:1
+msgid ""
+"The error message most recently generated by an operation on the connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.error_message:4
+msgid ""
+"The message is empty if there is no error. It can be multi-line, and usually "
+"has a trailing newline."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.error_message:7
+msgid "See :pq:`PQerrorMessage()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGcancelConn.get_error_message:1
+#: psycopg.pq.pq_ctypes.PGconn.get_error_message:1
+#: psycopg.pq.pq_ctypes.PGresult.get_error_message:1
+msgid "Return the `error_message` as a string, cleaned up for display."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_error_message:3
+msgid ""
+"the encoding to decode the message with. By default, the connection client "
+"encoding."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.protocol_version:1
+msgid "The frontend/backend protocol major version, as an integer."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.protocol_version:3
+msgid "It is currently always 3."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.protocol_version:5
+msgid "See :pq:`PQprotocolVersion()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.full_protocol_version:1
+msgid "The frontend/backend protocol version, including the minor version."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.full_protocol_version:3
+msgid ""
+"The number is the major version multiplied by 10000, plus the minor version. "
+"For instance, protocol 3.2 is returned as 30002."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.full_protocol_version:6
+msgid "if the libpq version is older than 18."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.full_protocol_version:9
+msgid "See :pq:`PQfullProtocolVersion()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.server_version:1
+msgid "The version of the server, as an integer."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.server_version:6
+msgid "See :pq:`PQserverVersion()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.socket:1
+msgid "The file descriptor number of the socket connected to the server."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.socket:3
+msgid "if the connection is lost."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.socket:5
+msgid "See :pq:`PQsocket()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.backend_pid:1
+msgid "The process ID of the server process handling the connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.backend_pid:3
+msgid "See :pq:`PQbackendPID()` for details."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -239,6 +748,257 @@ msgstr ""
 msgid "See :pq:`PQconnectionUsedGSSAPI` for details."
 msgstr ""
 
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.ssl_in_use:1
+msgid "True if the connection uses SSL."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.ssl_in_use:3
+msgid "See :pq:`PQsslInUse()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:144
+msgid "Executing commands"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_:1
+msgid "Submit a command to the server and wait for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_:3
+msgid ""
+"the command to execute. It can contain more than one statement, separated by "
+"semicolons."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.close_portal:4
+#: psycopg.pq.pq_ctypes.PGconn.close_prepared:5
+#: psycopg.pq.pq_ctypes.PGconn.exec_:5
+#: psycopg.pq.pq_ctypes.PGconn.exec_params:13
+#: psycopg.pq.pq_ctypes.PGconn.exec_prepared:9
+#: psycopg.pq.pq_ctypes.PGconn.prepare:9
+msgid ""
+"the result of the command. A command that failed on the server still returns "
+"a result: check its `~PGresult.status`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_:7
+msgid "if the command could not be sent to the server."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_:10
+msgid "See :pq:`PQexec()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_params:1
+msgid ""
+"Submit a command to the server, with separate parameters, and wait for the "
+"result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_params:4
+msgid ""
+"the command to execute, with placeholders ``$1``, ``$2``... for the "
+"parameters. Only one statement is allowed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_params:6
+#: psycopg.pq.pq_ctypes.PGconn.exec_prepared:4
+#: psycopg.pq.pq_ctypes.PGconn.send_query_params:8
+#: psycopg.pq.pq_ctypes.PGconn.send_query_prepared:6
+msgid ""
+"the values of the parameters, as `!bytes` or other buffer objects. Use `!"
+"None` for a :sql:`NULL` value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_params:8
+#: psycopg.pq.pq_ctypes.PGconn.prepare:7
+#: psycopg.pq.pq_ctypes.PGconn.send_query_params:10
+msgid ""
+"the OIDs of the types of the parameters. If omitted, or if an OID is 0, the "
+"server infers the type."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_params:10
+#: psycopg.pq.pq_ctypes.PGconn.exec_prepared:6
+#: psycopg.pq.pq_ctypes.PGconn.send_query_params:12
+#: psycopg.pq.pq_ctypes.PGconn.send_query_prepared:8
+msgid ""
+"the `Format` of each parameter. If omitted, all the parameters are in text "
+"format."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_params:12
+#: psycopg.pq.pq_ctypes.PGconn.exec_prepared:8
+#: psycopg.pq.pq_ctypes.PGconn.send_query_params:14
+#: psycopg.pq.pq_ctypes.PGconn.send_query_prepared:10
+msgid "the `Format` requested for the results."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.close_portal:6
+#: psycopg.pq.pq_ctypes.PGconn.close_prepared:7
+#: psycopg.pq.pq_ctypes.PGconn.describe_portal:6
+#: psycopg.pq.pq_ctypes.PGconn.describe_prepared:7
+#: psycopg.pq.pq_ctypes.PGconn.exec_params:15
+#: psycopg.pq.pq_ctypes.PGconn.exec_prepared:11
+#: psycopg.pq.pq_ctypes.PGconn.prepare:11
+#: psycopg.pq.pq_ctypes.PGconn.send_close_portal:5
+#: psycopg.pq.pq_ctypes.PGconn.send_close_prepared:5
+#: psycopg.pq.pq_ctypes.PGconn.send_describe_portal:5
+#: psycopg.pq.pq_ctypes.PGconn.send_describe_prepared:6
+#: psycopg.pq.pq_ctypes.PGconn.send_prepare:6
+#: psycopg.pq.pq_ctypes.PGconn.send_query:6
+#: psycopg.pq.pq_ctypes.PGconn.send_query_params:15
+#: psycopg.pq.pq_ctypes.PGconn.send_query_prepared:11
+msgid "if the command could not be sent."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_params:17
+msgid "See :pq:`PQexecParams()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.prepare:1
+msgid "Create a prepared statement and wait for completion."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.close_prepared:3
+#: psycopg.pq.pq_ctypes.PGconn.describe_prepared:3
+#: psycopg.pq.pq_ctypes.PGconn.prepare:3
+msgid "the name of the statement. ``b\"\"`` is the unnamed statement."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.prepare:5
+msgid ""
+"the command to prepare, with placeholders ``$1``, ``$2``... for the "
+"parameters."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.prepare:13
+msgid "See :pq:`PQprepare()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_prepared:1
+msgid "Execute a prepared statement and wait for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_prepared:3
+#: psycopg.pq.pq_ctypes.PGconn.send_query_prepared:5
+msgid "the name of the prepared statement."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exec_prepared:13
+msgid "See :pq:`PQexecPrepared()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.describe_prepared:1
+msgid "Obtain information about a prepared statement and wait for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.describe_prepared:5
+msgid ""
+"a result with no rows, describing the parameters (see `~PGresult.nparams`) "
+"and the columns of the statement."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.describe_prepared:9
+msgid "See :pq:`PQdescribePrepared()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.describe_portal:1
+msgid "Obtain information about a portal and wait for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.describe_portal:3
+msgid ""
+"the name of the portal, for instance the name of a cursor declared "
+"with :sql:`DECLARE`. ``b\"\"`` is the unnamed portal."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.describe_portal:5
+msgid "a result with no rows, describing the columns of the portal."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.describe_portal:8
+msgid "See :pq:`PQdescribePortal()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.close_prepared:1
+msgid "Close a prepared statement and wait for completion."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.close_portal:7
+#: psycopg.pq.pq_ctypes.PGconn.close_prepared:8
+#: psycopg.pq.pq_ctypes.PGconn.send_close_portal:6
+#: psycopg.pq.pq_ctypes.PGconn.send_close_prepared:6
+#: psycopg.pq.pq_ctypes.PGconn.set_chunked_rows_mode:8
+msgid "if the libpq version is older than 17."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.close_prepared:11
+msgid "See :pq:`PQclosePrepared()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.close_portal:1
+msgid "Close a portal and wait for completion."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.close_portal:3
+msgid "the name of the portal. ``b\"\"`` is the unnamed portal."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.close_portal:10
+msgid "See :pq:`PQclosePortal()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.make_empty_result:1
+msgid "Create an empty result, with the given status."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.make_empty_result:3
+msgid "the `ExecStatus` of the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.make_empty_result:5
+msgid "See :pq:`PQmakeEmptyPGresult()` for details."
+msgstr ""
+
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.PGconn.encrypt_password:1
 msgid "Return the encrypted form of a PostgreSQL password."
@@ -249,7 +1009,7 @@ msgstr ""
 msgid "See :pq:`PQencryptPasswordConn` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:98
+#: ../../../api/pq.rst:157
 msgid ""
 ">>> enc = conn.info.encoding\n"
 ">>> encrypted = conn.pgconn.encrypt_password(password.encode(enc), "
@@ -263,18 +1023,500 @@ msgid "Change a PostgreSQL password."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
-#: of psycopg.pq.pq_ctypes.PGconn.change_password:0
-msgid "Raises"
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.PGconn.change_password:3
-msgid "if the command to change password failed."
+msgid "if the command to change the password failed."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.PGconn.change_password:5
 msgid "See :pq:`PQchangePassword` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:166
+msgid "Asynchronous command processing"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_query:1
+msgid "Submit a command to the server without waiting for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_close_portal:3
+#: psycopg.pq.pq_ctypes.PGconn.send_close_prepared:3
+#: psycopg.pq.pq_ctypes.PGconn.send_describe_portal:3
+#: psycopg.pq.pq_ctypes.PGconn.send_describe_prepared:4
+#: psycopg.pq.pq_ctypes.PGconn.send_query:3
+#: psycopg.pq.pq_ctypes.PGconn.send_query_params:4
+#: psycopg.pq.pq_ctypes.PGconn.send_query_prepared:3
+msgid "Call `get_result()` to retrieve the results."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_query:5
+msgid "the command to execute."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_query:8
+msgid "See :pq:`PQsendQuery()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_query_params:1
+msgid ""
+"Submit a command to the server, with separate parameters, without waiting "
+"for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_query_params:6
+msgid ""
+"the command to execute, with placeholders ``$1``, ``$2``... for the "
+"parameters."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_query_params:17
+msgid "See :pq:`PQsendQueryParams()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_prepare:1
+msgid "Create a prepared statement without waiting for completion."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_prepare:3
+msgid ""
+"Call `get_result()` to retrieve the results. The parameters are the same as "
+"`prepare()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_prepare:8
+msgid "See :pq:`PQsendPrepare()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_query_prepared:1
+msgid "Execute a prepared statement without waiting for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_query_prepared:13
+msgid "See :pq:`PQsendQueryPrepared()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_describe_prepared:1
+msgid ""
+"Obtain information about a prepared statement without waiting for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_describe_prepared:8
+msgid "See :pq:`PQsendDescribePrepared()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_describe_portal:1
+msgid "Obtain information about a portal without waiting for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_describe_portal:7
+msgid "See :pq:`PQsendDescribePortal()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_close_prepared:1
+msgid "Close a prepared statement without waiting for completion."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_close_prepared:9
+msgid "See :pq:`PQsendClosePrepared()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_close_portal:1
+msgid "Close a portal without waiting for completion."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_close_portal:9
+msgid "See :pq:`PQsendClosePortal()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_result:1
+msgid "Return the next result of a command sent without waiting."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_result:3
+msgid ""
+"The method blocks if the result is not available yet: call `consume_input()` "
+"and check `is_busy()` to avoid blocking."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_result:6
+msgid ""
+"the next result, or `!None` when the command is complete and there are no "
+"more results."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_result:9
+msgid "See :pq:`PQgetResult()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.consume_input:1
+msgid "Read the data available from the server, if any."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.consume_input:3
+msgid ""
+"Call it when the `socket` is ready to read, then check `is_busy()` and "
+"`notifies()` to process what was received."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.consume_input:6
+msgid "if reading failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.consume_input:8
+msgid "See :pq:`PQconsumeInput()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.is_busy:1
+msgid "Return 1 if a command is busy, meaning that `get_result()` would block."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.is_busy:3
+msgid "Return 0 if `get_result()` can be called without blocking."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.is_busy:5
+msgid "See :pq:`PQisBusy()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.nonblocking:1
+msgid "The non-blocking status of the connection, as an integer."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.nonblocking:3
+msgid ""
+"1 if the connection is in non-blocking mode, 0 if it is blocking. Set it to "
+"change the mode. In non-blocking mode, sending a command doesn't wait until "
+"all the data is sent: call `flush()` to complete it."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.nonblocking:7
+msgid "if setting the mode failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.nonblocking:9
+msgid "See :pq:`PQsetnonblocking()` and :pq:`PQisnonblocking()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.flush:1
+msgid "Try to send the data queued for the server."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.flush:3
+msgid ""
+"0 if all the data was sent, or there was no data to send. 1 if not all the "
+"data could be sent yet: wait for the `socket` to be ready to write and call "
+"`!flush()` again."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.flush:6
+msgid "if sending failed, or the connection is closed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.flush:9
+msgid "See :pq:`PQflush()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_single_row_mode:1
+msgid "Return the results of the command just sent one row at a time."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_chunked_rows_mode:3
+#: psycopg.pq.pq_ctypes.PGconn.set_single_row_mode:3
+msgid ""
+"Call it right after `send_query()` or a similar method, before any call to "
+"`get_result()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_chunked_rows_mode:7
+#: psycopg.pq.pq_ctypes.PGconn.set_single_row_mode:6
+msgid "if the mode could not be set."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_single_row_mode:8
+msgid "See :pq:`PQsetSingleRowMode()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_chunked_rows_mode:1
+msgid "Return the results of the command just sent in chunks of rows."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_chunked_rows_mode:6
+msgid "the maximum number of rows in each result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_chunked_rows_mode:11
+msgid "See :pq:`PQsetChunkedRowsMode()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:184
+msgid "Pipeline mode"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.pipeline_status:1
+msgid "The current pipeline mode status, as a `PipelineStatus` value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.pipeline_status:3
+msgid ""
+"It is always `~PipelineStatus.OFF` if the libpq version is older than 14."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.pipeline_status:6
+msgid "See :pq:`PQpipelineStatus()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.enter_pipeline_mode:1
+msgid "Enter pipeline mode."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.enter_pipeline_mode:3
+msgid "if entering pipeline mode failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exit_pipeline_mode:1
+msgid "Exit pipeline mode."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.exit_pipeline_mode:3
+msgid "if exiting pipeline mode failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.pipeline_sync:1
+msgid "Mark a synchronization point in a pipeline."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.pipeline_sync:3
+msgid "if the connection is not in pipeline mode or if sync failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_flush_request:1
+msgid "Send a request for the server to flush its output buffer."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_flush_request:3
+msgid "if the flush request failed."
+msgstr ""
+
+#: ../../../api/pq.rst:192
+msgid "Canceling commands"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.cancel_conn:1
+msgid "Create a connection over which a cancel request can be sent."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.cancel_conn:3
+msgid "See :pq:`PQcancelCreate` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_cancel:1
+msgid "Create an object with the information needed to cancel a command."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_cancel:3
+msgid "See :pq:`PQgetCancel` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:197
+msgid "Notices and notifications"
+msgstr ""
+
+#: ../../../api/pq.rst:201
+msgid "A function called when the server sends a notice or warning."
+msgstr ""
+
+#: ../../../api/pq.rst:203
+msgid ""
+"The function receives a `PGresult` with the notice, whose fields can be read "
+"with `~PGresult.error_field()`."
+msgstr ""
+
+#: ../../../api/pq.rst:206
+msgid ":pq:`PQsetNoticeReceiver()`"
+msgstr ""
+
+#: ../../../api/pq.rst:211
+msgid "A function called when a notification is received."
+msgstr ""
+
+#: ../../../api/pq.rst:213
+msgid ""
+"The `!PGconn` methods don't call it: Psycopg calls it for each notification "
+"received while it waits for the results of a command. Otherwise, use "
+"`notifies()` to retrieve the notifications."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.notifies:1
+msgid "Return the next notification received from the server, if any."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.notifies:3
+msgid ""
+"Notifications are read by `consume_input()` or by the methods waiting for a "
+"result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.notifies:6
+msgid "the next notification, or `!None` if there are no more."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.notifies:8
+msgid "See :pq:`PQnotifies()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:220
+msgid "COPY operations"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.put_copy_data:1
+msgid "Send data to the server during :sql:`COPY FROM STDIN`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.put_copy_data:3
+msgid "the data to send."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.put_copy_data:4
+msgid ""
+"1 if the data was queued. 0 if it was not queued because the connection is "
+"non-blocking and its buffers are full: wait for the `socket` to be ready to "
+"write and try again."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.put_copy_data:7
+#: psycopg.pq.pq_ctypes.PGconn.put_copy_end:8
+msgid "if sending failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.put_copy_data:9
+msgid "See :pq:`PQputCopyData()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.put_copy_end:1
+msgid "Notify the server that :sql:`COPY FROM STDIN` is finished."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.put_copy_end:3
+msgid "if not `!None`, the :sql:`COPY` fails, with this error message."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.put_copy_end:5
+msgid ""
+"1 if the termination message was queued. 0 if it was not queued because the "
+"connection is non-blocking and its buffers are full: try again later."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.put_copy_end:10
+msgid "See :pq:`PQputCopyEnd()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_copy_data:1
+msgid "Receive data from the server during :sql:`COPY TO STDOUT`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_copy_data:3
+msgid ""
+"if 0, wait until a row is available. If 1, return immediately if no data is "
+"available."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_copy_data:5
+msgid ""
+"a tuple with the number of bytes received and the data. The number is 0 if "
+"no data is available yet (only if `!async_` is 1), and -1 when "
+"the :sql:`COPY` is finished: call `get_result()` to receive its result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_copy_data:9
+msgid "if receiving failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.get_copy_data:11
+msgid "See :pq:`PQgetCopyData()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:226
+msgid "Tracing"
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
@@ -289,12 +1531,7 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.PGconn.set_trace_flags:1
-msgid "Configure tracing behavior of client/server communication."
-msgstr ""
-
-#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
-#: of psycopg.pq.pq_ctypes.PGconn.set_trace_flags:0
-msgid "Parameters"
+msgid "Configure the tracing behavior of the client/server communication."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
@@ -317,7 +1554,7 @@ msgstr ""
 msgid "See :pq:`PQuntrace` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:110
+#: ../../../api/pq.rst:231
 msgid ""
 ">>> conn.pgconn.trace(sys.stderr.fileno())\n"
 ">>> conn.pgconn.set_trace_flags(pq.Trace.SUPPRESS_TIMESTAMPS | "
@@ -350,7 +1587,7 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
 #: of psycopg.pq.PGresult.pgresult_ptr:1
-msgid "The pointer to the underlying `!PGresult` structure, as integer."
+msgid "The pointer to the underlying `!PGresult` structure, as an integer."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -359,13 +1596,503 @@ msgid "`!None` if the result was cleared."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.clear:1
+msgid "Free the storage associated with the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.clear:6
+msgid "See :pq:`PQclear()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:261
+msgid "Result status"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.status:1
+msgid "The status of the result, as an `ExecStatus` value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.status:3
+msgid "See :pq:`PQresultStatus()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.error_message:1
+msgid "The error message associated with the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.error_message:3
+msgid "The message is empty if there is no error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.error_message:5
+msgid "See :pq:`PQresultErrorMessage()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGcancelConn.get_error_message:3
+#: psycopg.pq.pq_ctypes.PGresult.get_error_message:3
+msgid "the encoding to decode the message with."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.error_field:1
+msgid "Return a field of the error report."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.error_field:3
+msgid "the field to return, as a `DiagnosticField` value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.error_field:4
+msgid ""
+"the value of the field, or `!None` if the result is not an error or doesn't "
+"include the field."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.error_field:7
+msgid ""
+"The values are also available, decoded, as the attributes of "
+"`psycopg.errors.Diagnostic`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.error_field:10
+msgid "See :pq:`PQresultErrorField()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:268
+msgid "Retrieving query results"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.ntuples:1
+msgid "The number of rows in the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.ntuples:3
+msgid "See :pq:`PQntuples()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.nfields:1
+msgid "The number of columns in the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.nfields:3
+msgid "See :pq:`PQnfields()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fname:1
+msgid "Return the name of a column."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fformat:3
+#: psycopg.pq.pq_ctypes.PGresult.fmod:3 psycopg.pq.pq_ctypes.PGresult.fname:3
+#: psycopg.pq.pq_ctypes.PGresult.fsize:3 psycopg.pq.pq_ctypes.PGresult.ftable:3
+#: psycopg.pq.pq_ctypes.PGresult.ftablecol:3
+#: psycopg.pq.pq_ctypes.PGresult.ftype:3
+#: psycopg.pq.pq_ctypes.PGresult.get_value:4
+msgid "the column number, starting from 0."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fname:4
+msgid "the name, or `!None` if the column number is out of range."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fname:6
+msgid "See :pq:`PQfname()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.ftable:1
+msgid "Return the OID of the table a column was fetched from."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.ftable:4
+msgid ""
+"the OID, or 0 if the column is not a simple reference to a table column."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.ftable:7
+msgid "See :pq:`PQftable()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.ftablecol:1
+msgid "Return the number of the table column a column was fetched from."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.ftablecol:4
+msgid ""
+"the table column number, starting from 1, or 0 if the column is not a simple "
+"reference to a table column."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.ftablecol:7
+msgid "See :pq:`PQftablecol()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fformat:1
+msgid "Return the format of a column, as a `Format` value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fformat:5
+msgid "See :pq:`PQfformat()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.ftype:1
+msgid "Return the OID of the data type of a column."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.ftype:5
+msgid "See :pq:`PQftype()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fmod:1
+msgid "Return the type modifier of a column."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fmod:4
+msgid ""
+"the modifier, for instance the length of a :sql:`varchar(n)` column, as "
+"encoded by the type. -1 if there is no modifier."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fmod:7
+msgid "See :pq:`PQfmod()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fsize:1
+msgid "Return the size of the server internal representation of a column type."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fsize:4
+msgid ""
+"the size in bytes. A negative value means that the type has variable length."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.fsize:7
+msgid "See :pq:`PQfsize()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.binary_tuples:1
+msgid "1 if all the columns of the result are binary, 0 otherwise."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.binary_tuples:3
+msgid "Prefer `fformat()`, which tells the format of each column."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.binary_tuples:5
+msgid "See :pq:`PQbinaryTuples()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.get_value:1
+msgid "Return the value of a field of the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.get_value:3
+msgid "the row number, starting from 0."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.get_value:5
+msgid ""
+"the value, in the format of the column (see `fformat()`), or `!None` if the "
+"value is :sql:`NULL`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.get_value:8
+msgid "See :pq:`PQgetvalue()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.nparams:1
+msgid "The number of parameters of a prepared statement."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.nparams:3
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: psycopg.pq.pq_ctypes.PGresult.param_type:3
+msgid "Only meaningful in a result returned by `PGconn.describe_prepared()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.nparams:5
+msgid "See :pq:`PQnparams()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.param_type:1
+msgid "Return the OID of the data type of a statement parameter."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.param_type:5
+msgid "the parameter number, starting from 0."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.param_type:7
+msgid "See :pq:`PQparamtype()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:284
+msgid "Other command results"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.command_status:1
+msgid "The command status tag of the command that generated the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.command_status:3
+msgid "For instance ``b\"SELECT 10\"`` or ``b\"INSERT 0 1\"``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.command_status:5
+msgid "See :pq:`PQcmdStatus()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.command_tuples:1
+msgid ""
+"The number of rows affected by the command, or `!None` if the command "
+"doesn't report it."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.command_tuples:4
+msgid "See :pq:`PQcmdTuples()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.oid_value:1
+msgid ""
+"The OID of the row inserted, if the command was an :sql:`INSERT` of exactly "
+"one row into a table with OIDs. 0 otherwise."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.oid_value:4
+msgid "See :pq:`PQoidValue()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:290
+msgid "Building results"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_attributes:1
+msgid "Set the description of the columns of the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_attributes:3
+msgid ""
+"Only allowed on a result created by `PGconn.make_empty_result()` and with no "
+"columns yet."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_attributes:6
+msgid "the description of each column."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_attributes:7
+msgid "if setting the description failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_attributes:9
+msgid "See :pq:`PQsetResultAttrs()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.Conninfo:1
 msgid "Utility object to manipulate connection strings."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Conninfo.get_defaults:1
+msgid "Return the default connection options."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Conninfo.get_defaults:3
+msgid ""
+"The defaults take into account the environment variables, such as "
+"``PGHOST``, and the compiled-in defaults."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Conninfo.get_defaults:6
+msgid "See :pq:`PQconndefaults()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Conninfo.parse:1
+msgid "Parse a connection string into its options."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Conninfo.parse:3
+msgid "the connection string, as key/value pairs or URI."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Conninfo.parse:4
+msgid ""
+"all the options. The ones not in the connection string have "
+"`~ConninfoOption.val` `!None`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Conninfo.parse:6
+msgid "if the connection string is not valid."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Conninfo.parse:9
+msgid "See :pq:`PQconninfoParse()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.Escaping:1
 msgid "Utility object to escape strings for SQL interpolation."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_literal:1
+msgid "Escape a string to be used as a literal in a SQL command."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_literal:3
+msgid "The result includes the surrounding quotes."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_identifier:6
+#: psycopg.pq.pq_ctypes.Escaping.escape_literal:5
+msgid ""
+"if the object has no connection or if escaping failed, for instance for an "
+"invalid encoding."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_literal:8
+msgid "See :pq:`PQescapeLiteral()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_identifier:1
+msgid ""
+"Escape a string to be used as an identifier in a SQL command, such as a "
+"table or column name."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_identifier:4
+msgid "The result includes the surrounding double quotes."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_identifier:9
+msgid "See :pq:`PQescapeIdentifier()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_string:1
+msgid "Escape a string to be used in a SQL string literal."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_string:3
+msgid ""
+"Unlike `escape_literal()`, the result doesn't include the quotes. Without a "
+"connection, the escaping can't take into account the encoding and "
+"the :sql:`standard_conforming_strings` setting of the connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_string:7
+msgid "if escaping failed, for instance for an invalid encoding."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_string:10
+msgid "See :pq:`PQescapeStringConn()` and :pq:`PQescapeString()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_bytea:1
+msgid ""
+"Escape binary data to be used as a :sql:`bytea` literal in a SQL command."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_bytea:4
+msgid "Unlike `escape_literal()`, the result doesn't include the quotes."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.escape_bytea:6
+msgid "See :pq:`PQescapeByteaConn()` and :pq:`PQescapeBytea()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.unescape_bytea:1
+msgid "Convert the text representation of a :sql:`bytea` value to binary data."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.unescape_bytea:3
+msgid "Use it to decode a :sql:`bytea` value received in text format."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.Escaping.unescape_bytea:5
+msgid "See :pq:`PQunescapeBytea()` for details."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
@@ -381,7 +2108,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.PGcancelConn.start:1
 msgid ""
-"Requests that the server abandons processing of the current command in a non-"
+"Requests that the server abandon processing of the current command in a non-"
 "blocking manner."
 msgstr ""
 
@@ -393,7 +2120,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.PGcancelConn.blocking:1
 msgid ""
-"Requests that the server abandons processing of the current command in a "
+"Requests that the server abandon processing of the current command in a "
 "blocking manner."
 msgstr ""
 
@@ -403,8 +2130,66 @@ msgid "See :pq:`PQcancelBlocking` for details."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGcancelConn.poll:1
+msgid "Advance a non-blocking cancel request started by `start()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGcancelConn.poll:5
+msgid "See :pq:`PQcancelPoll()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGcancelConn.status:1
+msgid "The status of the cancel connection, as a `ConnStatus` value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGcancelConn.status:3
+msgid "See :pq:`PQcancelStatus()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGcancelConn.socket:1
+msgid "The file descriptor number of the socket of the cancel connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGcancelConn.socket:3
+msgid "if the cancel connection is not open."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGcancelConn.socket:5
+msgid "See :pq:`PQcancelSocket()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGcancelConn.error_message:1
+msgid ""
+"The error message most recently generated by an operation on the cancel "
+"connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGcancelConn.error_message:4
+msgid "See :pq:`PQcancelErrorMessage()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGcancelConn.reset:1
+msgid ""
+"Reset the cancel connection, so that it can be used for a new cancel request."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGcancelConn.reset:4
+msgid "See :pq:`PQcancelReset()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.PGcancelConn.finish:1
-msgid "Free the data structure created by `PQcancelCreate()`."
+msgid "Free the data structure created by :pq:`PQcancelCreate()`."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
@@ -448,7 +2233,130 @@ msgstr ""
 msgid "See :pq:`PQcancel()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:149
+#: ../../../api/pq.rst:317
+msgid "Data structures"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.misc.PGnotify:1
+msgid "A notification received from the server."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.misc.PGnotify:3
+msgid "Returned by `PGconn.notifies()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGnotify.relname:1
+msgid "The name of the notification channel."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGnotify.be_pid:1
+msgid "The process ID of the notifying server process."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGnotify.extra:1
+msgid "The payload of the notification."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.misc.ConninfoOption:1
+msgid "A connection option and its value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.misc.ConninfoOption:3
+msgid ""
+"Returned by `PGconn.info`, `Conninfo.get_defaults()`, and `Conninfo.parse()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.ConninfoOption.keyword:1
+msgid "The keyword of the option, for instance ``b\"dbname\"``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.ConninfoOption.envvar:1
+msgid "The environment variable providing the default value, if any."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.ConninfoOption.compiled:1
+msgid "The compiled-in default value, if any."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.ConninfoOption.val:1
+msgid "The current value of the option, or `!None` if not set."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.ConninfoOption.label:1
+msgid "A label for the option, to use in a connection dialog."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.ConninfoOption.dispchar:1
+msgid ""
+"How to display the option in a connection dialog: ``b\"\"`` to display the "
+"value as it is, ``b\"*\"`` for a password to hide, ``b\"D\"`` for a debug "
+"option not to display by default."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.ConninfoOption.dispsize:1
+msgid "The size of the field in a connection dialog, in characters."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.misc.PGresAttDesc:1
+msgid "The description of a result column."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.misc.PGresAttDesc:3
+msgid "Used by `PGresult.set_attributes()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGresAttDesc.name:1
+msgid "The name of the column. See `PGresult.fname()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGresAttDesc.tableid:1
+msgid "The OID of the table the column comes from. See `PGresult.ftable()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGresAttDesc.columnid:1
+msgid "The number of the column in its table. See `PGresult.ftablecol()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGresAttDesc.format:1
+msgid "The `Format` of the column. See `PGresult.fformat()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGresAttDesc.typid:1
+msgid "The OID of the data type of the column. See `PGresult.ftype()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGresAttDesc.typlen:1
+msgid "The size of the data type of the column. See `PGresult.fsize()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/misc.py:docstring
+#: of psycopg.pq.PGresAttDesc.atttypmod:1
+msgid "The type modifier of the column. See `PGresult.fmod()`."
+msgstr ""
+
+#: ../../../api/pq.rst:330
 msgid "Enumerations"
 msgstr ""
 
@@ -457,7 +2365,7 @@ msgstr ""
 msgid "Current status of the connection."
 msgstr ""
 
-#: ../../../api/pq.rst:154
+#: ../../../api/pq.rst:335
 msgid ""
 "There are other values in this enum, but only `OK` and `BAD` are seen after "
 "a connection has been established. Other statuses might only be seen during "
@@ -465,8 +2373,18 @@ msgid ""
 "expected to be returned by `PGcancelConn.status`."
 msgstr ""
 
-#: ../../../api/pq.rst:159
+#: ../../../api/pq.rst:340
 msgid ":pq:`PQstatus()` and :pq:`PQcancelStatus()` return this value."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ConnStatus.OK:1
+msgid "The connection is in a working state."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ConnStatus.BAD:1
+msgid "The connection is closed."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -476,11 +2394,31 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
 #: of psycopg.pq.PollingStatus:3
-msgid "If ``READING`` or ``WRITING`` you may select before polling again."
+msgid "If ``READING`` or ``WRITING``, you may select before polling again."
 msgstr ""
 
-#: ../../../api/pq.rst:165
+#: ../../../api/pq.rst:346
 msgid ":pq:`PQconnectPoll` for a description of these states."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PollingStatus.FAILED:1
+msgid "Connection attempt failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PollingStatus.READING:1
+msgid "Will have to wait before reading new data."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PollingStatus.WRITING:1
+msgid "Will have to wait before writing new data."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PollingStatus.OK:1
+msgid "Connection completed."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -488,8 +2426,33 @@ msgstr ""
 msgid "The transaction status of a connection."
 msgstr ""
 
-#: ../../../api/pq.rst:171
+#: ../../../api/pq.rst:352
 msgid ":pq:`PQtransactionStatus` for a description of these states."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.TransactionStatus.IDLE:1
+msgid "Connection ready, no transaction active."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.TransactionStatus.ACTIVE:1
+msgid "A command is in progress."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.TransactionStatus.INTRANS:1
+msgid "Connection idle in an open transaction."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.TransactionStatus.INERROR:1
+msgid "An error happened in the current transaction."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.TransactionStatus.UNKNOWN:1
+msgid "Unknown connection state, broken connection."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -497,8 +2460,110 @@ msgstr ""
 msgid "The status of a command."
 msgstr ""
 
-#: ../../../api/pq.rst:177
+#: ../../../api/pq.rst:358
 msgid ":pq:`PQresultStatus` for a description of these states."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.EMPTY_QUERY:1
+msgid "The string sent to the server was empty."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.COMMAND_OK:1
+msgid "Successful completion of a command returning no data."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.TUPLES_OK:1
+msgid ""
+"Successful completion of a command returning data (such as a SELECT or SHOW)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.COPY_OUT:1
+msgid "Copy Out (from server) data transfer started."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.COPY_IN:1
+msgid "Copy In (to server) data transfer started."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.BAD_RESPONSE:1
+msgid "The server's response was not understood."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.NONFATAL_ERROR:1
+msgid "A nonfatal error (a notice or warning) occurred."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.FATAL_ERROR:1
+msgid "A fatal error occurred."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.COPY_BOTH:1
+msgid "Copy In/Out (to and from server) data transfer started."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.COPY_BOTH:3
+msgid ""
+"This feature is currently used only for streaming replication, so this "
+"status should not occur in ordinary applications."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.SINGLE_TUPLE:1
+msgid "The PGresult contains a single result tuple from the current command."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.SINGLE_TUPLE:3
+msgid ""
+"This status occurs only when single-row mode has been selected for the query."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.PIPELINE_SYNC:1
+msgid ""
+"The PGresult represents a synchronization point in pipeline mode, requested "
+"by PQpipelineSync."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.PIPELINE_SYNC:4
+msgid "This status occurs only when pipeline mode has been selected."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.PIPELINE_ABORTED:1
+msgid ""
+"The PGresult represents a pipeline that has received an error from the "
+"server."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.PIPELINE_ABORTED:3
+msgid ""
+"PQgetResult must be called repeatedly, and each time it will return this "
+"status code until the end of the current pipeline, at which point it will "
+"return PGRES_PIPELINE_SYNC and normal processing can resume."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.TUPLES_CHUNK:1
+msgid "The PGresult contains several result tuples from the current command."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ExecStatus.TUPLES_CHUNK:3
+msgid ""
+"This status occurs only when chunked mode has been selected for the query."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -506,8 +2571,26 @@ msgstr ""
 msgid "Pipeline mode status of the libpq connection."
 msgstr ""
 
-#: ../../../api/pq.rst:183
+#: ../../../api/pq.rst:364
 msgid ":pq:`PQpipelineStatus` for a description of these states."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PipelineStatus.OFF:1
+msgid "The libpq connection is *not* in pipeline mode."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PipelineStatus.ON:1
+msgid "The libpq connection is in pipeline mode."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PipelineStatus.ABORTED:1
+msgid ""
+"The libpq connection is in pipeline mode and an error occurred while "
+"processing the current pipeline. The aborted flag is cleared when "
+"PQgetResult returns a result of type PGRES_PIPELINE_SYNC."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -523,16 +2606,117 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.Format.TEXT:1
+msgid "Text parameter."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.Format.BINARY:1
+msgid "Binary parameter."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
 #: of psycopg.pq.DiagnosticField:1
 msgid "Fields in an error report."
 msgstr ""
 
-#: ../../../api/pq.rst:192
-msgid "Available attributes:"
+#: ../../../api/pq.rst:374
+msgid ""
+":pq:`PQresultErrorField` for a description of these values, or the "
+"attributes of `~psycopg.errors.Diagnostic`, which expose them."
 msgstr ""
 
-#: ../../../api/pq.rst:214
-msgid ":pq:`PQresultErrorField` for a description of these values."
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.SEVERITY:1
+msgid "The severity of the notice or error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.SEVERITY_NONLOCALIZED:1
+msgid "The severity of the notice or error, never localized."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.SQLSTATE:1
+msgid "The SQLSTATE code for the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.MESSAGE_PRIMARY:1
+msgid "The primary human-readable error message (typically one line)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.MESSAGE_DETAIL:1
+msgid ""
+"An optional secondary error message carrying more detail about the problem."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.MESSAGE_HINT:1
+msgid "An optional suggestion what to do about the problem."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.STATEMENT_POSITION:1
+msgid ""
+"An error cursor position as an index into the original statement string."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.INTERNAL_POSITION:1
+msgid "An error cursor position into an internally generated command."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.INTERNAL_QUERY:1
+msgid "The text of a failed internally-generated command."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.CONTEXT:1
+msgid "An indication of the context in which the error occurred."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.SCHEMA_NAME:1
+msgid "The name of the schema containing the object associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.TABLE_NAME:1
+msgid "The name of the table associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.COLUMN_NAME:1
+msgid "The name of the table column associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.DATATYPE_NAME:1
+msgid "The name of the data type associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.CONSTRAINT_NAME:1
+msgid "The name of the constraint associated with the error."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.SOURCE_FILE:1
+msgid "The file name of the source-code location where the error was reported."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.SOURCE_LINE:1
+msgid ""
+"The line number of the source-code location where the error was reported."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.DiagnosticField.SOURCE_FUNCTION:1
+msgid "The name of the source-code function reporting the error."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -540,8 +2724,28 @@ msgstr ""
 msgid "Response from a ping attempt."
 msgstr ""
 
-#: ../../../api/pq.rst:220
+#: ../../../api/pq.rst:381
 msgid ":pq:`PQpingParams` for a description of these values."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.Ping.OK:1
+msgid "The server is running and appears to be accepting connections."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.Ping.REJECT:1
+msgid "The server is running but is in a state that disallows connections."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.Ping.NO_RESPONSE:1
+msgid "The server could not be contacted."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.Ping.NO_ATTEMPT:1
+msgid "No attempt was made to contact the server."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -549,8 +2753,18 @@ msgstr ""
 msgid "Enum to control tracing of the client/server communication."
 msgstr ""
 
-#: ../../../api/pq.rst:225
+#: ../../../api/pq.rst:386
 msgid ":pq:`PQsetTraceFlags` for a description of these values."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.Trace.SUPPRESS_TIMESTAMPS:1
+msgid "Do not include timestamps in messages."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.Trace.REGRESS_MODE:1
+msgid "Redact some fields, e.g. OIDs, from messages."
 msgstr ""
 
 #: ../../../api/pq.rst:6
