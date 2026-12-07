@@ -1,0 +1,436 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, Daniele Varrazzo and The Psycopg Team
+# This file is distributed under the same license as the psycopg package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: psycopg latest\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../basic/pgtypes.rst:11
+msgid "Adapting other PostgreSQL types"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:13
+msgid ""
+"PostgreSQL offers other data types which don't map to native Python types. "
+"Psycopg offers wrappers and conversion functions to allow their use."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:25
+msgid "Composite types adaptation"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:27
+msgid ""
+"Psycopg can adapt PostgreSQL composite types (either created with the |"
+"CREATE TYPE|_ command or implicitly defined as a table row type) to and from "
+"Python tuples, `~collections.namedtuple`, or any suitably configured object."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:34
+msgid ""
+"Before using a composite type it is necessary to get information about it "
+"using the `~psycopg.types.composite.CompositeInfo` class and to register it "
+"using `~psycopg.types.composite.register_composite()`."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:41
+msgid "Example: Python sequence"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:43
+msgid ""
+"Registering a composite without `!factory` information will create a type on "
+"the fly, stored in `!CompositeInfo.python_type`. ::"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:46
+msgid ""
+">>> from psycopg.types.composite import CompositeInfo, register_composite\n"
+"\n"
+">>> conn.execute(\"CREATE TYPE card AS (value int, suit text)\")\n"
+"\n"
+">>> info = CompositeInfo.fetch(conn, \"card\")\n"
+">>> register_composite(info, conn)\n"
+"\n"
+">>> my_card = info.python_type(8, \"hearts\")\n"
+">>> my_card\n"
+"card(value=8, suit='hearts')\n"
+"\n"
+">>> conn.execute(\n"
+"...     \"SELECT pg_typeof(%(card)s), (%(card)s).suit\", {\"card\": "
+"my_card}\n"
+"...     ).fetchone()\n"
+"('card', 'hearts')\n"
+"\n"
+">>> conn.execute(\"SELECT (%s, %s)::card\", [1, \"spades\"]).fetchone()[0]\n"
+"card(value=1, suit='spades')"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:66
+msgid ""
+"Nested composite types are handled as expected, provided that the types of "
+"the composite components are registered as well::"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:69
+msgid ""
+">>> conn.execute(\"CREATE TYPE card_back AS (face card, back text)\")\n"
+"\n"
+">>> info2 = CompositeInfo.fetch(conn, \"card_back\")\n"
+">>> register_composite(info2, conn)\n"
+"\n"
+">>> conn.execute(\"SELECT ((8, 'hearts'), 'blue')::card_back\").fetchone()"
+"[0]\n"
+"card_back(face=card(value=8, suit='hearts'), back='blue')"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:81
+msgid "Example: non-sequence Python object"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:85
+msgid ""
+"If your Python type takes keyword arguments, or if the sequence of values "
+"coming from the PostgreSQL type is not suitable for it, it is possible to "
+"specify a :samp:`make_object({values}, {info})` function to adapt the values "
+"from the composite to the Python object to create, possibly making use of "
+"the information in the type `~types.composite.CompositeInfo`, for example::"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:91
+msgid ""
+">>> from dataclasses import dataclass\n"
+">>> from typing import Any, Sequence\n"
+"\n"
+">>> @dataclass\n"
+"... class Card:\n"
+"...     suit: str\n"
+"...     value: int\n"
+"\n"
+">>> def card_from_db(values: Sequence[Any], info: CompositeInfo) -> Card:\n"
+"...     return Card(**dict(zip(info.field_names, values)))\n"
+"\n"
+">>> register_composite(info, conn, make_object=card_from_db)\n"
+">>> conn.execute(\"select '(1,spades)'::card\").fetchone()[0]\n"
+"Card(suit='spades', value=1)"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:106
+msgid ""
+"The previous example only configures loaders to convert data from PostgreSQL "
+"to Python. If we are also interested in dumping Python `!Card` objects we "
+"need to specify `!Card` as the factory (to declare which object we want to "
+"dump) and, because `!Card` is not a sequence, we need to specify "
+"a :samp:`make_sequence({object}, {info})` function to convert object "
+"attributes into a sequence matching the composite fields::"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:113
+msgid ""
+">>> def card_to_db(card: Card, info: CompositeInfo) -> Sequence[Any]:\n"
+"...     return [getattr(card, name) for name in info.field_names]\n"
+"\n"
+">>> register_composite(\n"
+"...     info, conn, factory=Card,\n"
+"...     make_object=card_from_db, make_sequence=card_to_db)\n"
+"\n"
+">>> conn.execute(\n"
+"...     \"select %(card)s.value + 1, %(card)s.suit\",\n"
+"...     {\"card\": Card(suit=\"hearts\", value=8)},\n"
+"...     ).fetchone()\n"
+"(9, 'hearts')"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:133
+msgid "Range adaptation"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:135
+msgid ""
+"PostgreSQL `range types`__ are a family of data types representing a range "
+"of values between two elements. The type of the element is called the range "
+"*subtype*. PostgreSQL offers a few built-in range types and allows the "
+"definition of custom ones."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:142
+msgid ""
+"All the PostgreSQL range types are loaded as the "
+"`~psycopg.types.range.Range` Python type, which is a `~typing.Generic` type "
+"and can hold bounds of different types."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:146
+msgid ""
+"The built-in range objects are adapted automatically: if a `!Range` object "
+"contains `~datetime.date` bounds, it is dumped using the :sql:`daterange` "
+"OID, and of course :sql:`daterange` values are loaded back as `!Range[date]`."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:150
+msgid ""
+"If you create your own range type you can use "
+"`~psycopg.types.range.RangeInfo` and `~psycopg.types.range.register_range()` "
+"to associate the range type with its subtype and make it work like the "
+"builtin ones."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:154 ../../../basic/pgtypes.rst:197
+#: ../../../basic/pgtypes.rst:252 ../../../basic/pgtypes.rst:302
+msgid "Example::"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:156
+msgid ""
+">>> from psycopg.types.range import Range, RangeInfo, register_range\n"
+"\n"
+">>> conn.execute(\"CREATE TYPE strrange AS RANGE (SUBTYPE = text)\")\n"
+">>> info = RangeInfo.fetch(conn, \"strrange\")\n"
+">>> register_range(info, conn)\n"
+"\n"
+">>> conn.execute(\"SELECT pg_typeof(%s)\", [Range(\"a\", \"z\")]).fetchone()"
+"[0]\n"
+"'strrange'\n"
+"\n"
+">>> conn.execute(\"SELECT '[a,z]'::strrange\").fetchone()[0]\n"
+"Range('a', 'z', '[]')"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:175
+msgid "Multirange adaptation"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:177
+msgid ""
+"Since PostgreSQL 14, every range type is associated with a multirange__, a "
+"type representing a disjoint set of ranges. A multirange is automatically "
+"available for every range, built-in and user-defined."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:183
+msgid ""
+"All the PostgreSQL multirange types are loaded as the "
+"`~psycopg.types.multirange.Multirange` Python type, which is a mutable "
+"sequence of `~psycopg.types.range.Range` elements."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:187
+msgid ""
+"As with `~psycopg.types.range.Range`, built-in multirange objects are "
+"adapted automatically: if a `!Multirange` object contains `!Range` objects "
+"with `~datetime.date` bounds, it is dumped using the :sql:`datemultirange` "
+"OID, and :sql:`datemultirange` values are loaded back as `!Multirange[date]`."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:192
+msgid ""
+"If you have created your own range type you can use "
+"`~psycopg.types.multirange.MultirangeInfo` and "
+"`~psycopg.types.multirange.register_multirange()` to associate the resulting "
+"multirange type with its subtype and make it work like the builtin ones."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:199
+msgid ""
+">>> from psycopg.types.multirange import \\\n"
+"...     Multirange, MultirangeInfo, register_multirange\n"
+">>> from psycopg.types.range import Range\n"
+"\n"
+">>> conn.execute(\"CREATE TYPE strrange AS RANGE (SUBTYPE = text)\")\n"
+">>> info = MultirangeInfo.fetch(conn, \"strmultirange\")\n"
+">>> register_multirange(info, conn)\n"
+"\n"
+">>> rec = conn.execute(\n"
+"...     \"SELECT pg_typeof(%(mr)s), %(mr)s\",\n"
+"...     {\"mr\": Multirange([Range(\"a\", \"q\"), Range(\"l\", "
+"\"z\")])}).fetchone()\n"
+"\n"
+">>> rec[0]\n"
+"'strmultirange'\n"
+">>> rec[1]\n"
+"Multirange([Range('a', 'z', '[)')])"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:224
+msgid "Hstore adaptation"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:226
+msgid ""
+"The |hstore|_ data type is a key-value store embedded in PostgreSQL. It "
+"supports GiST or GIN indexes allowing search by keys or key/value pairs as "
+"well as regular BTree indexes for equality, uniqueness etc."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:233
+msgid ""
+"Psycopg can convert Python `!dict` objects to and from |hstore| structures. "
+"Only dictionaries with string keys and values are supported. `!None` is also "
+"allowed as a value but not as a key."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:237
+msgid ""
+"In order to use the |hstore| data type it is necessary to load it into a "
+"database using:"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:240
+msgid "=# CREATE EXTENSION hstore;"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:244
+msgid ""
+"Because |hstore| is distributed as a contrib module, its oid is not well "
+"known, so it is necessary to use `!TypeInfo`\\. "
+"`~psycopg.types.TypeInfo.fetch()` to query the database and get its oid. The "
+"resulting object can be passed to `~psycopg.types.hstore.register_hstore()` "
+"to configure dumping `!dict` to |hstore| and parsing |hstore| back to `!"
+"dict`, in the context where the adapter is registered."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:254
+msgid ""
+">>> from psycopg.types import TypeInfo\n"
+">>> from psycopg.types.hstore import register_hstore\n"
+"\n"
+">>> info = TypeInfo.fetch(conn, \"hstore\")\n"
+">>> register_hstore(info, conn)\n"
+"\n"
+">>> conn.execute(\"SELECT pg_typeof(%s)\", [{\"a\": \"b\"}]).fetchone()[0]\n"
+"'hstore'\n"
+"\n"
+">>> conn.execute(\"SELECT 'foo => bar'::hstore\").fetchone()[0]\n"
+"{'foo': 'bar'}"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:274
+msgid "Geometry adaptation using Shapely"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:276
+msgid ""
+"When using the PostGIS_ extension, it can be useful to retrieve geometry_ "
+"values and have them automatically converted to Shapely_ instances. "
+"Likewise, you may want to store such instances in the database and have the "
+"conversion happen automatically."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:282
+msgid ""
+"Psycopg doesn't have a dependency on the ``shapely`` package: you should "
+"install the library as an additional dependency of your project."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:286
+msgid ""
+"This module is experimental and might be changed in the future according to "
+"users' feedback."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:294
+msgid ""
+"Since PostGIS is an extension, the :sql:`geometry` type oid is not well "
+"known, so it is necessary to use `!TypeInfo`\\. "
+"`~psycopg.types.TypeInfo.fetch()` to query the database and find it. The "
+"resulting object can be passed to "
+"`~psycopg.types.shapely.register_shapely()` to configure dumping `shape`_ "
+"instances to :sql:`geometry` columns and parsing :sql:`geometry` data back "
+"to `!shape` instances, in the context where the adapters are registered."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:304
+msgid ""
+">>> from psycopg.types import TypeInfo\n"
+">>> from psycopg.types.shapely import register_shapely\n"
+">>> from shapely.geometry import Point\n"
+"\n"
+">>> info = TypeInfo.fetch(conn, \"geometry\")\n"
+">>> register_shapely(info, conn)\n"
+"\n"
+">>> conn.execute(\"SELECT pg_typeof(%s)\", [Point(1.2, 3.4)]).fetchone()[0]\n"
+"'geometry'\n"
+"\n"
+">>> conn.execute(\"\"\"\n"
+"... SELECT ST_GeomFromGeoJSON('{\n"
+"...     \"type\":\"Point\",\n"
+"...     \"coordinates\":[-48.23456,20.12345]}')\n"
+"... \"\"\").fetchone()[0]\n"
+"<shapely.geometry.multipolygon.MultiPolygon object at 0x7fb131f3cd90>"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:321
+msgid ""
+"Notice that, if the geometry adapters are registered on a specific object (a "
+"connection or cursor), other connections and cursors will be unaffected::"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:324
+msgid ""
+">>> conn2 = psycopg.connect(CONN_STR)\n"
+">>> conn2.execute(\"\"\"\n"
+"... SELECT ST_GeomFromGeoJSON('{\n"
+"...     \"type\":\"Point\",\n"
+"...     \"coordinates\":[-48.23456,20.12345]}')\n"
+"... \"\"\").fetchone()[0]\n"
+"'0101000020E61000009279E40F061E48C0F2B0506B9A1F3440'"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:3 ../../../basic/pgtypes.rst:17
+#: ../../../basic/pgtypes.rst:217
+msgid "Adaptation"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:3
+msgid "Objects"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:3 ../../../basic/pgtypes.rst:17
+#: ../../../basic/pgtypes.rst:127 ../../../basic/pgtypes.rst:169
+#: ../../../basic/pgtypes.rst:217 ../../../basic/pgtypes.rst:267
+msgid "Data types"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:17
+msgid "Composite types"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:17
+msgid "tuple"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:17
+msgid "namedtuple"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:127 ../../../basic/pgtypes.rst:169
+msgid "range"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:217
+msgid "hstore"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:217
+msgid "dict"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:267
+msgid "geometry"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:267
+msgid "PostGIS"
+msgstr ""
