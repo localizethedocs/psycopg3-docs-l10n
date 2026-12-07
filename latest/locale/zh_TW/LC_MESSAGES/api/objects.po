@@ -788,6 +788,3 @@ msgstr ""
 #: ../../../api/objects.rst:335
 msgid "Name of the database in which the transaction was executed."
 msgstr ""
-
-#~ msgid "`~psycopg.Transaction.Status`"
-#~ msgstr "`~psycopg.Transaction.Status`"

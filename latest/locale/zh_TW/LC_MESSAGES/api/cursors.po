@@ -1103,6 +1103,3 @@ msgid ""
 "This class is the `!async` equivalent of `RawServerCursor`. The differences "
 "w.r.t. the sync counterpart are the same as described in `AsyncServerCursor`."
 msgstr ""
-
-#~ msgid "The `!RawCursor` and `!RawServerCursor` class"
-#~ msgstr "`!RawCursor` 和 `!RawServerCursor` 類別"

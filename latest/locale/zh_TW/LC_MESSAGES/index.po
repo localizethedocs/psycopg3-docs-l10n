@@ -89,15 +89,3 @@ msgstr ""
 #: ../../../index.rst:52
 msgid ":ref:`modindex`"
 msgstr ""
-
-#~ msgid ""
-#~ "Psycopg 3 presents a familiar interface for everyone who has used "
-#~ "`Psycopg 2`_ or any other `DB-API 2.0`_ database adapter, but allows to "
-#~ "use more modern PostgreSQL and Python features, such as:"
-#~ msgstr ""
-#~ "Psycopg 3 為所有使用過 `Psycopg 2`_ 或其他任何符合 `DB-API 2.0`_ 的資料庫"
-#~ "驅動程式的人提供了熟悉的介面，同時允許使用更現代的 PostgreSQL 與 Python 功"
-#~ "能，例如："
-
-#~ msgid ":ref:`Server-side parameters binding <server-side-binding>`"
-#~ msgstr ":ref:`伺服端參數綁定 <server-side-binding>`"

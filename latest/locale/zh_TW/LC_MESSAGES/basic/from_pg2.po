@@ -726,6 +726,3 @@ msgstr ""
 #: ../../../basic/from_pg2.rst:128
 msgid "advanced"
 msgstr ""
-
-#~ msgid ":ref:`Server-side parameters binding <server-side-binding>`"
-#~ msgstr ":ref:`伺服端參數綁定 <server-side-binding>`"

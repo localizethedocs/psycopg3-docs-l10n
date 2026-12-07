@@ -221,11 +221,3 @@ msgstr ""
 #: ../../../api/crdb.rst:120
 msgid "The :sql:`int` type is an alias for :sql:`int8`, not `int4`."
 msgstr ""
-
-#~ msgid ""
-#~ "CockroachDB_ is a distributed database using the same fronted-backend "
-#~ "protocol of PostgreSQL. As such, Psycopg can be used to write Python "
-#~ "programs interacting with CockroachDB."
-#~ msgstr ""
-#~ "CockroachDB_ 是一種分散式資料庫，使用與 PostgreSQL 相同的前後端協定。因"
-#~ "此，Psycopg 可用於撰寫與 CockroachDB 互動的 Python 程式。"

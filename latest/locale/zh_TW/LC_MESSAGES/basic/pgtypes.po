@@ -517,6 +517,3 @@ msgstr ""
 #: ../../../basic/pgtypes.rst:267
 msgid "PostGIS"
 msgstr ""
-
-#~ msgid "Parameters"
-#~ msgstr "參數"

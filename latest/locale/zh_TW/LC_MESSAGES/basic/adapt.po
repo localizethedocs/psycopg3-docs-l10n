@@ -859,6 +859,3 @@ msgstr ""
 #: ../../../basic/adapt.rst:312
 msgid "IntervalStyle"
 msgstr ""
-
-#~ msgid "Parameters"
-#~ msgstr "參數"

@@ -470,6 +470,3 @@ msgid ""
 "cur.execute(\"SELECT '2020-12-31'::date, 'infinity'::date\").fetchone()\n"
 "# (datetime.date(2020, 12, 31), datetime.date(9999, 12, 31))"
 msgstr ""
-
-#~ msgid "Example: handling infinity date"
-#~ msgstr "範例：處理無限日期"

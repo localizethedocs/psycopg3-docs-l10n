@@ -312,6 +312,3 @@ msgid ""
 "The type of the parameters of a query: a sequence, for ``%s`` positional "
 "placeholders, or a mapping, for ``%(name)s`` named placeholders."
 msgstr ""
-
-#~ msgid "`~psycopg.Connection` or `~psycopg.AsyncConnection` or `!None`"
-#~ msgstr "`~psycopg.Connection` 或 `~psycopg.AsyncConnection` 或 `!None`"
