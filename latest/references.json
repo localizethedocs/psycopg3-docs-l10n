@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-29 22:36:40 +0100",
-      "hash" : "422d40e9e99b5db5c1709e4cbc3eedfb1581ef2d",
-      "title" : "fix: add pgconn_ptr to the pq.abc.PGconn protocol"
+      "date" : "2026-12-07 19:10:46 +0000",
+      "hash" : "e81d4474ef809f272d29ddc6b7cfabefc41091f2",
+      "title" : "Merge pull request #1541 from dvarrazzo/pypy-312"
     }
   },
   "type" : "branch",

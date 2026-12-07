@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-07 21:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,350 +46,393 @@ msgid ""
 "Don't grow the pool when calling `~ConnectionPool.check()` (:ticket:`#1434`)."
 msgstr ""
 
+#: ../../../news_pool.rst:21
+msgid ""
+"Remove clients from the waiting queue as soon as they time out or are "
+"cancelled; they could cause spurious `TooManyRequests` errors "
+"(:ticket:`#1452`)."
+msgstr ""
+
 #: ../../../news_pool.rst:24
+msgid ""
+"Don't swallow cancellation in `~ConnectionPool.check()` and don't lose "
+"connections if it is interrupted (:ticket:`#1466`)."
+msgstr ""
+
+#: ../../../news_pool.rst:26
+msgid ""
+"Allow calling `~ConnectionPool.wait()` again after cancellation or "
+"interruption, in both regular and null pools (:ticket:`#1475`)."
+msgstr ""
+
+#: ../../../news_pool.rst:28
+msgid ""
+"Don't create more connections than needed when increasing `!min_size` with "
+"`~ConnectionPool.resize()` (:ticket:`#1488`)."
+msgstr ""
+
+#: ../../../news_pool.rst:30
+msgid ""
+"Don't swallow a cancellation received by a pool worker, which would leave "
+"`asyncio.run()` waiting for it forever (:ticket:`#1502`)."
+msgstr ""
+
+#: ../../../news_pool.rst:32
+msgid ""
+"Fix pool stats losing updates in multithreaded programs, especially on free-"
+"threaded Python (:ticket:`#1512`)."
+msgstr ""
+
+#: ../../../news_pool.rst:34
+msgid ""
+"Don't swallow the cancellation of a task returning to the pool a connection "
+"in a transaction (:ticket:`#1533`)."
+msgstr ""
+
+#: ../../../news_pool.rst:39
 msgid "Current release"
 msgstr ""
 
-#: ../../../news_pool.rst:27
+#: ../../../news_pool.rst:42
 msgid "psycopg_pool 3.3.3"
 msgstr ""
 
-#: ../../../news_pool.rst:29
+#: ../../../news_pool.rst:44
 msgid ""
 "Fix sync pool workers terminating after 24 hours with no task to run "
 "(:ticket:`#1419`)."
 msgstr ""
 
-#: ../../../news_pool.rst:34
+#: ../../../news_pool.rst:49
 msgid "psycopg_pool 3.3.2"
 msgstr ""
 
-#: ../../../news_pool.rst:36
+#: ../../../news_pool.rst:51
 msgid ""
 "Propagate cancellation and other base exceptions raised in connection check "
 "(:ticket:`#1401`)."
 msgstr ""
 
-#: ../../../news_pool.rst:41
+#: ../../../news_pool.rst:56
 msgid "psycopg_pool 3.3.1"
 msgstr ""
 
-#: ../../../news_pool.rst:43
+#: ../../../news_pool.rst:58
 msgid ""
 "Fix residual race condition catching `~asyncio.CancelledError` on connection "
 "(:ticket:`#1275`)."
 msgstr ""
 
-#: ../../../news_pool.rst:45
+#: ../../../news_pool.rst:60
 msgid ""
 "Fix race condition constructing the lock that makes sync "
 "`~ConnectionPool.open()` thread-safe (:ticket:`#1300`)."
 msgstr ""
 
-#: ../../../news_pool.rst:50
+#: ../../../news_pool.rst:65
 msgid "psycopg_pool 3.3.0"
 msgstr ""
 
-#: ../../../news_pool.rst:52
+#: ../../../news_pool.rst:67
 msgid "Add `~ConnectionPool.drain()` method (:ticket:`#1215`)."
 msgstr ""
 
-#: ../../../news_pool.rst:53
+#: ../../../news_pool.rst:68
 msgid ""
 "Allow the `!conninfo` and `!kwargs` `ConnectionPool` parameters to be "
 "callable to allow updating connection parameters (:ticket:`#851`)."
 msgstr ""
 
-#: ../../../news_pool.rst:55
+#: ../../../news_pool.rst:70
 msgid ""
 "Add `!close_returns` `ConnectionPool` parameter for :ref:`integration with "
 "SQLAlchemy <pool-sqlalchemy>` (:ticket:`#1046`)."
 msgstr ""
 
-#: ../../../news_pool.rst:60
+#: ../../../news_pool.rst:75
 msgid "psycopg_pool 3.2.8"
 msgstr ""
 
-#: ../../../news_pool.rst:62
+#: ../../../news_pool.rst:77
 msgid ""
 "Don't lose connections if a `~asyncio.CancelledError` is raised on check, "
 "rollback, or other events (:tickets:`#1123, #1208`)."
 msgstr ""
 
-#: ../../../news_pool.rst:67
+#: ../../../news_pool.rst:82
 msgid "psycopg_pool 3.2.7"
 msgstr ""
 
-#: ../../../news_pool.rst:69
+#: ../../../news_pool.rst:84
 msgid ""
 "Fix infinite loop with connections modified to return on close "
 "(:ticket:`#1124`)."
 msgstr ""
 
-#: ../../../news_pool.rst:71
+#: ../../../news_pool.rst:86
 msgid ""
 "Fix requesting too many connections when closing a connection fails and is "
 "retried (:ticket:`#1176`)."
 msgstr ""
 
-#: ../../../news_pool.rst:76
+#: ../../../news_pool.rst:91
 msgid "psycopg_pool 3.2.6"
 msgstr ""
 
-#: ../../../news_pool.rst:78
+#: ../../../news_pool.rst:93
 msgid ""
 "Reset the transaction status of connections failing the check "
 "(:ticket:`#1014`)."
 msgstr ""
 
-#: ../../../news_pool.rst:83
+#: ../../../news_pool.rst:98
 msgid "psycopg_pool 3.2.5"
 msgstr ""
 
-#: ../../../news_pool.rst:85
+#: ../../../news_pool.rst:100
 msgid "Fix spurious warning logging on pool shrinking (:ticket:`#1001`)."
 msgstr ""
 
-#: ../../../news_pool.rst:89
+#: ../../../news_pool.rst:104
 msgid "psycopg_pool 3.2.4"
 msgstr ""
 
-#: ../../../news_pool.rst:91
+#: ../../../news_pool.rst:106
 msgid ""
 "Add a hint to the warning printed if threads fail to stop during "
 "``__del__``, which has been reported to happen during interpreter shutdown "
 "on Python 3.13 (see :ticket:`#954`)."
 msgstr ""
 
-#: ../../../news_pool.rst:97
+#: ../../../news_pool.rst:112
 msgid "psycopg_pool 3.2.3"
 msgstr ""
 
-#: ../../../news_pool.rst:99
+#: ../../../news_pool.rst:114
 msgid "Add metadata to declare compatibility with Python 3.13."
 msgstr ""
 
-#: ../../../news_pool.rst:103
+#: ../../../news_pool.rst:118
 msgid "psycopg_pool 3.2.2"
 msgstr ""
 
-#: ../../../news_pool.rst:105
+#: ../../../news_pool.rst:120
 msgid ""
 "Raise a `RuntimeWarning` instead of a `DeprecationWarning` if an async pool "
 "is open in the constructor."
 msgstr ""
 
-#: ../../../news_pool.rst:107
+#: ../../../news_pool.rst:122
 msgid ""
 "Fix connections possibly left in the pool after closing (:ticket:`#784`)."
 msgstr ""
 
-#: ../../../news_pool.rst:108
+#: ../../../news_pool.rst:123
 msgid ""
 "Use an empty query instead of ``SELECT 1`` to check connections "
 "(:ticket:`#790`)."
 msgstr ""
 
-#: ../../../news_pool.rst:113
+#: ../../../news_pool.rst:128
 msgid "psycopg_pool 3.2.1"
 msgstr ""
 
-#: ../../../news_pool.rst:115
+#: ../../../news_pool.rst:130
 msgid ""
 "Respect the `!timeout` parameter on `~ConnectionPool.connection()` when `!"
 "check` fails. Also avoid a busy-loop of checking; separate check attempts "
 "using an exponential backoff (:ticket:`#709`)."
 msgstr ""
 
-#: ../../../news_pool.rst:118
+#: ../../../news_pool.rst:133
 msgid ""
 "Use `typing.Self` as a more correct return value annotation of context "
 "managers and other self-returning methods (see :ticket:`#708`)."
 msgstr ""
 
-#: ../../../news_pool.rst:123
+#: ../../../news_pool.rst:138
 msgid "psycopg_pool 3.2.0"
 msgstr ""
 
-#: ../../../news_pool.rst:125
+#: ../../../news_pool.rst:140
 msgid ""
 "Add support for async `!reconnect_failed` callbacks in `AsyncConnectionPool` "
 "(:ticket:`#520`)."
 msgstr ""
 
-#: ../../../news_pool.rst:127
+#: ../../../news_pool.rst:142
 msgid ""
 "Add `!check` parameter to the pool constructor and "
 "`~ConnectionPool.check_connection()` method (:ticket:`#656`)."
 msgstr ""
 
-#: ../../../news_pool.rst:129
+#: ../../../news_pool.rst:144
 msgid ""
 "Make connection pool classes generic on the connection type (:ticket:`#559`)."
 msgstr ""
 
-#: ../../../news_pool.rst:130
+#: ../../../news_pool.rst:145
 msgid ""
 "Raise a warning if sync pools rely on an implicit `!open=True` and the pool "
 "context is not used. In the future the default will become `!False` "
 "(:ticket:`#659`)."
 msgstr ""
 
-#: ../../../news_pool.rst:133
+#: ../../../news_pool.rst:148
 msgid ""
 "Raise a warning if async pools are opened in the constructor. In the future "
 "it will become an error (:ticket:`#659`)."
 msgstr ""
 
-#: ../../../news_pool.rst:138
+#: ../../../news_pool.rst:153
 msgid "psycopg_pool 3.1.9"
 msgstr ""
 
-#: ../../../news_pool.rst:140
+#: ../../../news_pool.rst:155
 msgid ""
 "Fix the return type annotation of `!NullConnectionPool.__enter__()` "
 "(:ticket:`#540`)."
 msgstr ""
 
-#: ../../../news_pool.rst:145
+#: ../../../news_pool.rst:160
 msgid "psycopg_pool 3.1.8"
 msgstr ""
 
-#: ../../../news_pool.rst:147
+#: ../../../news_pool.rst:162
 msgid ""
 "Enforce connections' ``max_lifetime`` on `~ConnectionPool.check()` "
 "(:ticket:`#482`)."
 msgstr ""
 
-#: ../../../news_pool.rst:152
+#: ../../../news_pool.rst:167
 msgid "psycopg_pool 3.1.7"
 msgstr ""
 
-#: ../../../news_pool.rst:154
+#: ../../../news_pool.rst:169
 msgid ""
 "Fix handling of tasks cancelled while waiting in async pool queue "
 "(:ticket:`#503`)."
 msgstr ""
 
-#: ../../../news_pool.rst:159
+#: ../../../news_pool.rst:174
 msgid "psycopg_pool 3.1.6"
 msgstr ""
 
-#: ../../../news_pool.rst:161
+#: ../../../news_pool.rst:176
 msgid ""
 "Declare all parameters in pool constructors, instead of using `!**kwargs` "
 "(:ticket:`#493`)."
 msgstr ""
 
-#: ../../../news_pool.rst:166
+#: ../../../news_pool.rst:181
 msgid "psycopg_pool 3.1.5"
 msgstr ""
 
-#: ../../../news_pool.rst:168
+#: ../../../news_pool.rst:183
 msgid ""
 "Make sure that `!ConnectionPool.check()` refills an empty pool "
 "(:ticket:`#438`)."
 msgstr ""
 
-#: ../../../news_pool.rst:170
+#: ../../../news_pool.rst:185
 msgid ""
 "Avoid error in Pyright caused by aliasing `!TypeAlias` (:ticket:`#439`)."
 msgstr ""
 
-#: ../../../news_pool.rst:174
+#: ../../../news_pool.rst:189
 msgid "psycopg_pool 3.1.4"
 msgstr ""
 
-#: ../../../news_pool.rst:176
+#: ../../../news_pool.rst:191
 msgid ""
 "Fix async pool exhausting connections if the pool is created before the "
 "event loop is started (:ticket:`#219`)."
 msgstr ""
 
-#: ../../../news_pool.rst:181
+#: ../../../news_pool.rst:196
 msgid "psycopg_pool 3.1.3"
 msgstr ""
 
-#: ../../../news_pool.rst:183
+#: ../../../news_pool.rst:198
 msgid "Add support for Python 3.11 (:ticket:`#305`)."
 msgstr ""
 
-#: ../../../news_pool.rst:187
+#: ../../../news_pool.rst:202
 msgid "psycopg_pool 3.1.2"
 msgstr ""
 
-#: ../../../news_pool.rst:189
+#: ../../../news_pool.rst:204
 msgid ""
 "Fix possible failure to reconnect after losing the connection to the server "
 "(:ticket:`#370`)."
 msgstr ""
 
-#: ../../../news_pool.rst:194
+#: ../../../news_pool.rst:209
 msgid "psycopg_pool 3.1.1"
 msgstr ""
 
-#: ../../../news_pool.rst:196
+#: ../../../news_pool.rst:211
 msgid ""
 "Fix race condition on pool creation which might result in the pool not "
 "filling (:ticket:`#230`)."
 msgstr ""
 
-#: ../../../news_pool.rst:201
+#: ../../../news_pool.rst:216
 msgid "psycopg_pool 3.1.0"
 msgstr ""
 
-#: ../../../news_pool.rst:203
+#: ../../../news_pool.rst:218
 msgid "Add :ref:`null-pool` (:ticket:`#148`)."
 msgstr ""
 
-#: ../../../news_pool.rst:204
+#: ../../../news_pool.rst:219
 msgid ""
 "Add `ConnectionPool.open()` and `!open` parameter to the pool constructor "
 "(:ticket:`#151`)."
 msgstr ""
 
-#: ../../../news_pool.rst:206
+#: ../../../news_pool.rst:221
 msgid "Drop support for Python 3.6."
 msgstr ""
 
-#: ../../../news_pool.rst:210
+#: ../../../news_pool.rst:225
 msgid "psycopg_pool 3.0.3"
 msgstr ""
 
-#: ../../../news_pool.rst:212
+#: ../../../news_pool.rst:227
 msgid ""
 "Raise `!ValueError` if `ConnectionPool` `!min_size` and `!max_size` are both "
 "set to 0 (instead of hanging)."
 msgstr ""
 
-#: ../../../news_pool.rst:214
+#: ../../../news_pool.rst:229
 msgid ""
 "Raise `PoolClosed` when calling `~ConnectionPool.wait()` on a closed pool."
 msgstr ""
 
-#: ../../../news_pool.rst:218
+#: ../../../news_pool.rst:233
 msgid "psycopg_pool 3.0.2"
 msgstr ""
 
-#: ../../../news_pool.rst:220
+#: ../../../news_pool.rst:235
 msgid "Remove dependency on the internal `!psycopg._compat` module."
 msgstr ""
 
-#: ../../../news_pool.rst:224
+#: ../../../news_pool.rst:239
 msgid "psycopg_pool 3.0.1"
 msgstr ""
 
-#: ../../../news_pool.rst:226
+#: ../../../news_pool.rst:241
 msgid ""
 "Don't leave connections idle in transaction after calling "
 "`~ConnectionPool.check()` (:ticket:`#144`)."
 msgstr ""
 
-#: ../../../news_pool.rst:231
+#: ../../../news_pool.rst:246
 msgid "psycopg_pool 3.0"
 msgstr ""
 
-#: ../../../news_pool.rst:233
+#: ../../../news_pool.rst:248
 msgid "First release on PyPI."
 msgstr ""
 

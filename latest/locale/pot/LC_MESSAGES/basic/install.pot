@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-07 21:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69,7 +69,7 @@ msgid "Python 3.6 is supported in Psycopg versions before 3.1"
 msgstr ""
 
 #: ../../../basic/install.rst:32
-msgid "PyPy: from version 3.10 to 3.11"
+msgid "PyPy: from version 3.10 to 3.12"
 msgstr ""
 
 #: ../../../basic/install.rst:34
