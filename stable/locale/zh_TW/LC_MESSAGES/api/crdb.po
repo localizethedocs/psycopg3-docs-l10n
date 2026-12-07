@@ -27,8 +27,6 @@ msgid ""
 "protocol of PostgreSQL. As such, Psycopg can be used to write Python "
 "programs interacting with CockroachDB."
 msgstr ""
-"CockroachDB_ 是一種分散式資料庫，使用與 PostgreSQL 相同的前後端協定。因此，"
-"Psycopg 可用於撰寫與 CockroachDB 互動的 Python 程式。"
 
 #: ../../../api/crdb.rst:14
 msgid ""

@@ -978,7 +978,7 @@ msgstr ""
 
 #: ../../../api/cursors.rst:503
 msgid "The `!RawCursor` and `!RawServerCursor` class"
-msgstr "`!RawCursor` 和 `!RawServerCursor` 類別"
+msgstr ""
 
 #: ../../../api/cursors.rst:505
 msgid "See :ref:`raw-query-cursors` for details."

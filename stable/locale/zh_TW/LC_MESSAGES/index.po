@@ -33,9 +33,6 @@ msgid ""
 "2`_ or any other `DB-API 2.0`_ database adapter, but allows to use more "
 "modern PostgreSQL and Python features, such as:"
 msgstr ""
-"Psycopg 3 為所有使用過 `Psycopg 2`_ 或其他任何符合 `DB-API 2.0`_ 的資料庫驅動"
-"程式的人提供了熟悉的介面，同時允許使用更現代的 PostgreSQL 與 Python 功能，例"
-"如："
 
 #: ../../../index.rst:12
 msgid ":ref:`Asynchronous support <async>`"
@@ -55,7 +52,7 @@ msgstr ":ref:`支援靜態型別 <static-typing>`"
 
 #: ../../../index.rst:16
 msgid ":ref:`Server-side parameters binding <server-side-binding>`"
-msgstr ":ref:`伺服端參數綁定 <server-side-binding>`"
+msgstr ""
 
 #: ../../../index.rst:17
 msgid ":ref:`Prepared statements <prepared-statements>`"

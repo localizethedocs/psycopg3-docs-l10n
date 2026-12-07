@@ -410,7 +410,7 @@ msgstr ""
 
 #: ../../../advanced/adapt.rst:282
 msgid "Example: handling infinity date"
-msgstr "範例：處理無限日期"
+msgstr ""
 
 #: ../../../advanced/adapt.rst:284
 msgid ""

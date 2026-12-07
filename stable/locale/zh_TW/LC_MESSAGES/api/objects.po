@@ -607,7 +607,7 @@ msgstr ""
 
 #: ../../../api/objects.rst:269
 msgid "`~psycopg.Transaction.Status`"
-msgstr "`~psycopg.Transaction.Status`"
+msgstr ""
 
 #: ../../../api/objects.rst:271
 msgid "See :ref:`transaction-status` for more details and examples."
