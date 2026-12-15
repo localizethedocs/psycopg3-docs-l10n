@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-15 04:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,13 +43,42 @@ msgid ""
 "If you need an asynchronous connection use `AsyncConnection.connect` instead."
 msgstr ""
 
-#: ../../../api/module.rst:22
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_connecting.py:docstring
+#: of psycopg._connecting.connecting_class:1
+msgid "Return the class whose `!connect()` method is making a connection."
+msgstr ""
+
+#: ../../../api/module.rst:0
+msgid "Parameters"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_connecting.py:docstring
+#: of psycopg._connecting.connecting_class:3
+msgid "The connection being established."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_connecting.py:docstring
+#: of psycopg._connecting.connecting_class:6
+msgid ""
+"Return `!None` if `!pgconn` is not being established by a Psycopg connection "
+"class, for instance if it was created by `pq.PGconn.connect_start()` "
+"directly, or if it has already finished connecting."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_connecting.py:docstring
+#: of psycopg._connecting.connecting_class:11
+msgid ""
+"An :ref:`authentication data hook <oauth>` can use it to know if it is "
+"serving a sync or an async connection."
+msgstr ""
+
+#: ../../../api/module.rst:26
 msgid ""
 "An object that can be used to verify that the client library used by Psycopg "
 "implements a certain feature. For instance::"
 msgstr ""
 
-#: ../../../api/module.rst:25
+#: ../../../api/module.rst:29
 msgid ""
 "# Fail at import time if encrypted passwords are not available\n"
 "import psycopg\n"
@@ -62,11 +91,11 @@ msgid ""
 "    print(\"unknown connection hostaddr\")"
 msgstr ""
 
-#: ../../../api/module.rst:41
+#: ../../../api/module.rst:45
 msgid "Exceptions"
 msgstr ""
 
-#: ../../../api/module.rst:42
+#: ../../../api/module.rst:46
 msgid ""
 "The standard `DBAPI exceptions`__ are exposed both by the `!psycopg` module "
 "and by the `psycopg.errors` module. The latter also exposes more specific "
@@ -74,7 +103,7 @@ msgid ""
 "exceptions`)."
 msgstr ""
 
-#: ../../../api/module.rst:51
+#: ../../../api/module.rst:55
 msgid ""
 "`!Exception`\n"
 "\\|__ `Warning`\n"
@@ -89,13 +118,13 @@ msgid ""
 "        \\|__ `NotSupportedError`"
 msgstr ""
 
-#: ../../../api/module.rst:66
+#: ../../../api/module.rst:70
 msgid ""
 "The default adapters map establishing how Python and PostgreSQL types are "
 "converted into each other."
 msgstr ""
 
-#: ../../../api/module.rst:69
+#: ../../../api/module.rst:73
 msgid ""
 "This map is used as a template when new connections are created, using "
 "`psycopg.connect()`. Its `~psycopg.adapt.AdaptersMap.types` attribute is a "
@@ -103,7 +132,7 @@ msgid ""
 "builtin type, useful for adaptation customisation (see :ref:`adaptation`)::"
 msgstr ""
 
-#: ../../../api/module.rst:75
+#: ../../../api/module.rst:79
 msgid ""
 ">>> psycopg.adapters.types[\"int4\"]\n"
 "<TypeInfo: int4 (oid: 23, array oid: 1007)>"

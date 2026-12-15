@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-29 22:36:40 +0100",
-      "hash" : "422d40e9e99b5db5c1709e4cbc3eedfb1581ef2d",
-      "title" : "fix: add pgconn_ptr to the pq.abc.PGconn protocol"
+      "date" : "2026-12-12 20:53:27 +0000",
+      "hash" : "62c5298de4f683c55d852efe5479904b8a449e12",
+      "title" : "Merge pull request #1556 from ThanhNguyxn07/fix/TASK-81-bytea-escape-array"
     }
   },
   "type" : "branch",

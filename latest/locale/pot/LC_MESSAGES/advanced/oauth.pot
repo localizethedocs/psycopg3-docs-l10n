@@ -1,0 +1,507 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, Daniele Varrazzo and The Psycopg Team
+# This file is distributed under the same license as the psycopg package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: psycopg latest\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 04:32+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../advanced/oauth.rst:10
+msgid "OAuth authentication"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:14
+msgid ""
+"PostgreSQL 18 can authenticate clients using `OAuth 2`__ bearer tokens, "
+"released by an identity provider (Keycloak, Microsoft Entra ID, Okta...) "
+"instead of a password stored in the database. The server asks for a token "
+"when the :file:`pg_hba.conf` rule matching the connection uses the ``oauth`` "
+"method; the client must present one valid for that server."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:22
+msgid ""
+"The libpq knows only one way to obtain a token by itself: the `device "
+"authorization flow`__, in which the user visits a web page and types a code, "
+"and it prints the instructions for the user on the standard error. This "
+"`builtin flow`__ has some limitations:"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:27
+msgid ""
+"it is only available if the libpq was `built with libcurl support`__ (``--"
+"with-libcurl``);"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:29
+msgid ""
+"it is implemented in a separate module of the libpq, which some "
+"distributions ship in a package of its own, to be installed together with "
+"the libpq;"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:32
+msgid "it is not supported on Windows;"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:33
+msgid ""
+"it works with async connections, but the request to :ref:`show the "
+"instructions to the user <oauth-device-prompt>` is synchronous only."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:40
+msgid ""
+"An application can take part in the authentication instead: the libpq calls "
+"its `authentication data hook`__ to ask for a token, before trying the "
+"builtin flow, and to show the device authorization prompt. Psycopg exposes "
+"this hook, so that a Python program can:"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:47
+msgid ""
+"provide a token obtained in any way: from a cache, from the service account "
+"of the application, from the web session of the user..."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:49
+msgid ""
+"show the device authorization prompt to the user, instead of writing on "
+"stderr."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:52
+msgid ""
+"The feature requires the libpq 18 or newer on the client: you can check for "
+"it using `Capabilities.has_oauth_hook()`. Some details, pointed out below, "
+"are only available from the libpq 19, which makes requests of a newer type "
+"(`~pq.OAuthBearerRequestV2`): you can check for it using "
+"`Capabilities.has_oauth_hook_v2()`."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:60
+msgid ""
+"The objects described here are low-level: they expose what the libpq offers, "
+"they don't implement the OAuth flows. Obtaining a token from the provider, "
+"caching it, refreshing it, is the task of your program, or of a library "
+"built on these hooks."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:67
+msgid "The connection parameters"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:69
+msgid ""
+"A connection using OAuth must specify at least the parameters oauth_issuer_ "
+"and oauth_client_id_, in the connection string or as `~Connection.connect()` "
+"keyword arguments. They are libpq parameters, described in the PostgreSQL "
+"documentation together with the optional oauth_scope_ and "
+"oauth_client_secret_; their values are established by your OAuth provider."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:82
+msgid ""
+"conn = psycopg.connect(\n"
+"    \"host=db.example.com dbname=app\",\n"
+"    oauth_issuer=\"https://auth.example.com/realms/acme\",\n"
+"    oauth_client_id=\"my-app\",\n"
+")"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:90
+msgid ""
+"Without a hook the connection above uses the device authorization flow of "
+"the libpq, or fails if it is not available."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:95
+msgid ""
+"`OAuth Support`__ in the libpq documentation, for the details of the builtin "
+"flow and of its requirements."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:97
+msgid ""
+"`Debugging and Developer Settings`__, for the `!PGOAUTHDEBUG` environment "
+"variable, useful (and dangerous) while testing."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:107
+msgid "Providing a token"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:109
+msgid ""
+"An authentication data hook is a function called by the libpq when it needs "
+"something from the application. It receives a *request*, an instance of a "
+"subclass of `~pq.AuthDataRequest`, and the `~pq.PGconn` being connected, and "
+"returns `!True` if it handled the request, `!False` if it didn't."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:116
+msgid ""
+"The libpq makes different requests, depending on what it needs and on its "
+"version. Each kind of request is passed to the hook as an instance of a "
+"different class:"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:122
+msgid ""
+"`~pq.AuthDataRequest`\n"
+"\\|__ `~pq.PromptOAuthDevice`           the user must authorize the device\n"
+"\\|__ `~pq.OAuthBearerRequest`          a token is needed\n"
+"    \\|__ `~pq.OAuthBearerRequestV2`    a token is needed (libpq 19 and "
+"newer)"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:127
+msgid ""
+"The class is chosen by the type of request that the libpq makes, which is "
+"also available as the request's `~pq.AuthDataRequest.auth_data_type`. The "
+"requests come in sequence, during the same authentication:"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:131
+msgid ""
+"When the server asks for a token, the libpq makes an "
+"`~pq.OAuthBearerRequest` (the libpq 19 makes an `~pq.OAuthBearerRequestV2` "
+"first: see the note below about how the two interact). If the hook provides "
+"the token, the authentication goes on with it, and the hook receives no "
+"other request."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:137
+msgid ""
+"If the hook doesn't provide a token, the libpq runs its builtin device "
+"authorization flow, if available. When the user has to act, it makes a "
+"`~pq.PromptOAuthDevice` request (see :ref:`oauth-device-prompt`)."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:141
+msgid ""
+"So a hook only receives a `!PromptOAuthDevice` after declining the token "
+"request. A hook that only wants to show the prompt, and leaves obtaining the "
+"token to the libpq, must return `!False` for the token request."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:145
+msgid ""
+"Since `!OAuthBearerRequestV2` is a subclass of `!OAuthBearerRequest`, a hook "
+"checking for ``isinstance(request, pq.OAuthBearerRequest)`` receives both. A "
+"future libpq may make requests of types unknown to Psycopg: they are not "
+"passed to the hook, and the libpq handles them as if Psycopg had not "
+"installed its hook."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:151
+msgid ""
+"The `request for a token`__ is an `~pq.OAuthBearerRequest`: the hook sets "
+"its `~pq.OAuthBearerRequest.token` attribute and returns `!True`. The hook "
+"is registered using `pq.set_auth_data_hook()`:"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:155
+msgid ""
+"from psycopg import pq\n"
+"\n"
+"def provide_token(request: pq.AuthDataRequest, pgconn: pq.abc.PGconn) -> "
+"bool:\n"
+"    if not isinstance(request, pq.OAuthBearerRequest):\n"
+"        return False\n"
+"\n"
+"    request.token = my_get_token(request.openid_configuration, "
+"request.scope)\n"
+"    return True\n"
+"\n"
+"pq.set_auth_data_hook(provide_token)\n"
+"\n"
+"# Later, anywhere in the program\n"
+"conn = psycopg.connect(conninfo)"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:171
+msgid ""
+"The `!pgconn` is an instance of the `~pq.PGconn` class of the :ref:`pq "
+"implementation <pq-impl>` in use: in type annotations use the protocol `!"
+"pq.abc.PGconn`, implemented by all of them."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:177
+msgid ""
+"There is one hook, global for the process: it is called for every connection "
+"requiring a token, including the ones made by a :ref:`connection pool "
+"<connection-pools>` or by a library you don't control. It is called at every "
+"new connection, so it is the right place to return a cached token and to "
+"renew it when it is about to expire."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:183
+msgid ""
+"The request describes what the server wants "
+"(`~pq.OAuthBearerRequest.openid_configuration`, "
+"`~pq.OAuthBearerRequest.scope`); an `~pq.OAuthBearerRequestV2` also has the "
+"`~pq.OAuthBearerRequestV2.issuer`. If the program connects to different "
+"servers, or on behalf of different users, the hook can tell the connections "
+"apart looking at the `!pgconn`: for instance at its `~pq.PGconn.host`, "
+"`~pq.PGconn.user`, `~pq.PGconn.db`, or at the `!oauth_client_id` in "
+"`pgconn.info <pq.PGconn.info>`."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:194
+msgid ""
+"In a hook you may read the attributes of the `~pq.PGconn`, but you must not "
+"use it to do anything else (run queries, `~pq.PGconn.finish()` it...): the "
+"libpq is in the middle of using it and the process would likely crash. You "
+"shouldn't keep a reference to it either."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:199
+msgid ""
+"If the hook returns `!False`, or if no hook is set, the libpq does what it "
+"would have done without Psycopg: the device authorization flow, if available."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:204
+msgid ""
+"Psycopg passes the hook every request made by the libpq. From the libpq 19, "
+"if the hook returns `!False` for an `~pq.OAuthBearerRequestV2`, the libpq "
+"calls it again, for the same connection, with a request of the older type "
+"(an `~pq.OAuthBearerRequest` which is not an `!OAuthBearerRequestV2`), "
+"before trying its own flow. A hook handling both types would repeat its "
+"work, for instance retrying a token request which has just failed. To avoid "
+"it, the hook can handle only one of the two types, and return `!False` at "
+"once for the other."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:217
+msgid "Sharing the hook"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:219
+msgid ""
+"Because there is only one hook, a well behaved library doesn't just replace "
+"the one it finds: it calls it for the requests it doesn't handle."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:222
+msgid ""
+"previous_hook = pq.get_auth_data_hook()\n"
+"\n"
+"def my_hook(request: pq.AuthDataRequest, pgconn: pq.abc.PGconn) -> bool:\n"
+"    if is_my_business(request, pgconn):\n"
+"        ...\n"
+"        return True\n"
+"    elif previous_hook:\n"
+"        return previous_hook(request, pgconn)\n"
+"    else:\n"
+"        return False\n"
+"\n"
+"pq.set_auth_data_hook(my_hook)"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:241
+msgid "Hooks and async connections"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:243
+msgid ""
+"The libpq calls the hook while it is connecting, and it waits for it to "
+"return. If obtaining the token takes time (an HTTP request to the provider, "
+"a user who has to authorize the access...) a sync connection can just block, "
+"as it does for the rest of the connection attempt."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:250
+msgid ""
+"The time spent in a blocking hook is not limited by the ``connect_timeout`` "
+"parameter: use a timeout on your requests."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:253
+msgid ""
+"For an `AsyncConnection` the hook is called in the event loop thread, so it "
+"must not block. It can't be a coroutine either, because the libpq calls it "
+"from C. Instead the hook starts obtaining the token and returns immediately, "
+"after telling the libpq how to check for the result calling "
+"`~pq.OAuthBearerRequest.set_async()`:"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:259
+msgid ""
+"`!poll()` is a function that the libpq calls to know how the work is going. "
+"It returns `~pq.PollingStatus.OK`, after setting the token on the request, "
+"or `~pq.PollingStatus.READING` (or `!WRITING`), after setting "
+"`~pq.OAuthBearerRequest.altsock` to a socket to wait for: the libpq will "
+"call `!poll()` again when the socket is readable (or writable)."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:264
+msgid ""
+"`!cleanup()` is a function called when the libpq doesn't need the request "
+"anymore, successful or not, to release the resources allocated."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:267
+msgid "Both functions receive the `!pgconn` as argument."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:269
+msgid ""
+"The hook is the same for sync and async connections, so it needs to know "
+"which one it is working for. `psycopg.connecting_class()` returns the class "
+"whose `!connect()` method is making the connection: if that method is a "
+"coroutine function, the connection is async, and the hook must not block:"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:274
+msgid ""
+"from inspect import iscoroutinefunction\n"
+"\n"
+"def my_hook(request: pq.AuthDataRequest, pgconn: pq.abc.PGconn) -> bool:\n"
+"    cls = psycopg.connecting_class(pgconn)\n"
+"    if cls and iscoroutinefunction(cls.connect):\n"
+"        # Don't block: start the work and call request.set_async()\n"
+"        return provide_token_async(request, pgconn)\n"
+"    else:\n"
+"        # Blocking is fine\n"
+"        return provide_token(request, pgconn)\n"
+"\n"
+"pq.set_auth_data_hook(my_hook)"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:293
+msgid "Showing the device authorization prompt"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:295
+msgid ""
+"If the hook doesn't provide a token, and the libpq supports it, the libpq "
+"runs the device authorization flow. When the user has to act, it makes a "
+"`~pq.PromptOAuthDevice` request: the hook can show its content in the user "
+"interface of the program and return `!True`. Returning `!False` leaves the "
+"libpq to print the message on stderr."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:301
+msgid ""
+"def show_prompt(request: pq.AuthDataRequest, pgconn: pq.abc.PGconn) -> "
+"bool:\n"
+"    if not isinstance(request, pq.PromptOAuthDevice):\n"
+"        return False\n"
+"\n"
+"    my_show_message(\n"
+"        f\"Please visit {request.verification_uri}\"\n"
+"        f\" and enter the code {request.user_code}\"\n"
+"    )\n"
+"    return True\n"
+"\n"
+"pq.set_auth_data_hook(show_prompt)"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:315
+msgid ""
+"The hook only has to display the message, not to wait for the user: the "
+"libpq keeps on asking the provider until the user is done, or until the "
+"request expires, after `~pq.PromptOAuthDevice.expires_in` seconds."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:319
+msgid ""
+"This request is synchronous only, also for async connections: there is no "
+"equivalent of `~pq.OAuthBearerRequest.set_async()` for it. With an "
+"`AsyncConnection` the hook is called in the event loop thread and must "
+"return without blocking."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:326
+msgid ""
+"The device authorization flow requires a libpq `built with libcurl "
+"support`__ and its OAuth module installed, and it is not available on "
+"Windows. The libpq included in the Psycopg binary packages might not "
+"implement it. Where the flow is missing the connection fails, unless a hook "
+"provides the token, which works with any libpq from version 18."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:338
+msgid "Errors"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:340
+msgid ""
+"If the hook can't satisfy a request it should handle, it can raise an "
+"exception, of any type: the authentication fails and the connection attempt "
+"raises an `OperationalError`."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:344
+msgid ""
+"The exception itself is discarded: Psycopg doesn't log it, and its message "
+"doesn't appear in the exception raised on the failed connection. If you want "
+"to keep track of the failure, you should log it yourself in the hook, before "
+"raising."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:349
+msgid ""
+"From the libpq 19 the request is an `~pq.OAuthBearerRequestV2`: before "
+"raising, the hook can set its `~pq.OAuthBearerRequestV2.error` attribute to "
+"a message that the libpq includes in the message of the exception raised on "
+"the failed connection. With the libpq 18 that message doesn't say why the "
+"authentication failed."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:355
+msgid ""
+"def provide_token(request: pq.AuthDataRequest, pgconn: pq.abc.PGconn) -> "
+"bool:\n"
+"    if not isinstance(request, pq.OAuthBearerRequest):\n"
+"        return False\n"
+"\n"
+"    if (token := my_token_cache.get(pgconn.host)) is None:\n"
+"        logger.warning(\"no token available for %r\", pgconn.host)\n"
+"        if isinstance(request, pq.OAuthBearerRequestV2):\n"
+"            request.error = \"you are not logged in\"\n"
+"        raise LookupError(\"no token available\")\n"
+"\n"
+"    request.token = token\n"
+"    return True\n"
+"\n"
+"pq.set_auth_data_hook(provide_token)\n"
+"\n"
+"try:\n"
+"    conn = psycopg.connect(conninfo)\n"
+"except psycopg.OperationalError as ex:\n"
+"    print(ex)  # With the libpq 19: connection failed: [...] you are not "
+"logged in"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:377
+msgid ""
+"The same is true for an exception raised by the `!poll()` function of "
+"an :ref:`async request <oauth-async>`."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:380
+msgid ""
+"Returning `!False` is not a failure: it means \"not for me\", and the "
+"request is left to the libpq."
+msgstr ""
+
+#: ../../../advanced/oauth.rst:3
+msgid "OAuth"
+msgstr ""
+
+#: ../../../advanced/oauth.rst:3
+msgid "Authentication"
+msgstr ""

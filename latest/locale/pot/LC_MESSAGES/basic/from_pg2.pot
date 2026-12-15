@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-15 04:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -665,45 +665,47 @@ msgstr ""
 #: ../../../basic/from_pg2.rst:480
 msgid ""
 "In Psycopg 3, every date greater than year 9999 will overflow, including "
-"infinity. If you would like to customize this mapping (for instance "
-"flattening every date past Y10K to `!date.max`) you can subclass and adapt "
-"the appropriate loaders: take a look at :ref:`this example <adapt-example-"
-"inf-date>` to see how."
+"infinity. If you would like to map Python `!min`\\/`!max` to infinities you "
+"can use the function `~psycopg.types.datetime.register_infinity_adapters()`. "
+"For further customization of the mapping (for example flattening every date "
+"past Y10K to `!date.max`) you can subclass and adapt the appropriate "
+"loaders: take a look at :ref:`this example <adapt-example-out-of-range-"
+"dates>` to see how."
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:492
+#: ../../../basic/from_pg2.rst:493
 msgid "What's new in Psycopg 3"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:494
+#: ../../../basic/from_pg2.rst:495
 msgid ":ref:`Asynchronous support <async>`"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:495
+#: ../../../basic/from_pg2.rst:496
 msgid ":ref:`Server-side parameter binding <server-side-binding>`"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:496
+#: ../../../basic/from_pg2.rst:497
 msgid ":ref:`Prepared statements <prepared-statements>`"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:497
+#: ../../../basic/from_pg2.rst:498
 msgid ":ref:`Binary communication <binary-data>`"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:498
+#: ../../../basic/from_pg2.rst:499
 msgid ":ref:`Python-based COPY support <copy>`"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:499
+#: ../../../basic/from_pg2.rst:500
 msgid ":ref:`Support for static typing <static-typing>`"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:500
+#: ../../../basic/from_pg2.rst:501
 msgid ":ref:`A redesigned connection pool <connection-pools>`"
 msgstr ""
 
-#: ../../../basic/from_pg2.rst:501
+#: ../../../basic/from_pg2.rst:502
 msgid ":ref:`Direct access to the libpq functionalities <psycopg.pq>`"
 msgstr ""
 

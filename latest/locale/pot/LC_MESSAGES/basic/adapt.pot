@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-15 04:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -369,12 +369,12 @@ msgstr ""
 
 #: ../../../basic/adapt.rst:299
 msgid ""
-"dates and timestamps after the year 9999, the special value \"infinity\";"
+"dates and timestamps after the year 9999, the special value :sql:`infinity`;"
 msgstr ""
 
 #: ../../../basic/adapt.rst:300
 msgid ""
-"dates and timestamps before the year 1, the special value \"-infinity\";"
+"dates and timestamps before the year 1, the special value :sql:`-infinity`;"
 msgstr ""
 
 #: ../../../basic/adapt.rst:301
@@ -387,63 +387,86 @@ msgstr ""
 
 #: ../../../basic/adapt.rst:305
 msgid ""
-"If you need to handle these values you can define your own mapping (for "
-"instance mapping every value greater than `datetime.date.max` to `!"
-"date.max`, or the time 24:00 to 00:00) and write a subclass of the default "
-"loaders implementing the added capability; please see :ref:`this example "
-"<adapt-example-inf-date>` for reference."
+"If you only need to handle the PostgreSQL values :sql:`infinity` and :sql:`-"
+"infinity` you can use the "
+"`~psycopg.types.datetime.register_infinity_adapters()` function, which maps "
+"`!date.`\\ `~datetime.date.min`/\\ `~datetime.date.max` and `!datetime.` "
+"`~datetime.datetime.min`/\\ `~datetime.datetime.max` to infinities::"
 msgstr ""
 
-#: ../../../basic/adapt.rst:319
+#: ../../../basic/adapt.rst:311
+msgid ""
+"import datetime\n"
+"from psycopg.types.datetime import register_infinity_adapters\n"
+"\n"
+"register_infinity_adapters(conn)\n"
+"\n"
+"conn.execute(\"select %s::text\", (datetime.date.max,)).fetchone()[0]\n"
+"# 'infinity'\n"
+"\n"
+"conn.execute(\"select 'infinity'::date\").fetchone()[0]\n"
+"# datetime.date(9999, 12, 31)"
+msgstr ""
+
+#: ../../../basic/adapt.rst:322
+msgid ""
+"For other cases you can define your own mapping (for instance mapping every "
+"value greater than the maximum to `!date.max`, or the time 24:00 to 00:00) "
+"and write a subclass of the default loaders implementing the added "
+"capability; please see :ref:`this example <adapt-example-out-of-range-"
+"dates>` for reference."
+msgstr ""
+
+#: ../../../basic/adapt.rst:336
 msgid "DateStyle and IntervalStyle limits"
 msgstr ""
 
-#: ../../../basic/adapt.rst:321
+#: ../../../basic/adapt.rst:338
 msgid ""
 "Loading :sql:`timestamp with time zone` in text format is only supported if "
 "the connection DateStyle__ is set to `ISO` format; time and time zone "
 "representation in other formats is ambiguous."
 msgstr ""
 
-#: ../../../basic/adapt.rst:327
+#: ../../../basic/adapt.rst:344
 msgid ""
 "Furthermore, at the time of writing, the only supported value for "
 "IntervalStyle__ is ``postgres``; loading :sql:`interval` data in text format "
 "with a different setting is not supported."
 msgstr ""
 
-#: ../../../basic/adapt.rst:333
+#: ../../../basic/adapt.rst:350
 msgid ""
 "If your server is configured with different settings by default, you can "
 "obtain a connection in a supported style using the ``options`` connection "
 "parameter; for example::"
 msgstr ""
 
-#: ../../../basic/adapt.rst:337
+#: ../../../basic/adapt.rst:354
 msgid ""
 ">>> conn = psycopg.connect(options=\"-c datestyle=ISO,YMD\")\n"
 ">>> conn.execute(\"show datestyle\").fetchone()[0]\n"
 "# 'ISO, YMD'"
 msgstr ""
 
-#: ../../../basic/adapt.rst:341
+#: ../../../basic/adapt.rst:358
 msgid ""
 "These GUC parameters only affect loading in text format; loading timestamps "
 "or intervals in :ref:`binary format <binary-data>` is not affected by "
 "DateStyle or IntervalStyle."
 msgstr ""
 
-#: ../../../basic/adapt.rst:349
+#: ../../../basic/adapt.rst:366
 msgid "JSON adaptation"
 msgstr ""
 
-#: ../../../basic/adapt.rst:351
+#: ../../../basic/adapt.rst:368
 msgid ""
 "Psycopg can map between Python objects and PostgreSQL `json/jsonb types`__, "
 "allowing you to customise the load and dump functions used."
 msgstr ""
 
-#: ../../../basic/adapt.rst:356
+#: ../../../basic/adapt.rst:373
 msgid ""
 "Because several Python objects could be considered JSON (dicts, lists, "
 "scalars, even date/time if using a dumps function customised to use them), "
@@ -451,7 +474,7 @@ msgid ""
 "`psycopg.types.json.Json` or `~psycopg.types.json.Jsonb`."
 msgstr ""
 
-#: ../../../basic/adapt.rst:361
+#: ../../../basic/adapt.rst:378
 msgid ""
 "from psycopg.types.json import Jsonb\n"
 "\n"
@@ -459,7 +482,7 @@ msgid ""
 "conn.execute(\"INSERT INTO mytable VALUES (%s)\", [Jsonb(thing)])"
 msgstr ""
 
-#: ../../../basic/adapt.rst:368
+#: ../../../basic/adapt.rst:385
 msgid ""
 "By default Psycopg uses the standard library `json.dumps` and `json.loads` "
 "functions to serialize and de-serialize Python objects to JSON. If you want "
@@ -470,7 +493,7 @@ msgid ""
 "or to a specific context (connection or cursor)."
 msgstr ""
 
-#: ../../../basic/adapt.rst:376
+#: ../../../basic/adapt.rst:393
 msgid ""
 "from functools import partial\n"
 "from psycopg.types.json import Jsonb, set_json_dumps, set_json_loads\n"
@@ -486,7 +509,7 @@ msgid ""
 "# {'value': Decimal('123.45')}"
 msgstr ""
 
-#: ../../../basic/adapt.rst:391
+#: ../../../basic/adapt.rst:408
 msgid ""
 "If you need an even more specific dump customisation only for certain "
 "objects (including different configurations in the same query) you can "
@@ -495,7 +518,7 @@ msgid ""
 "specified by `!set_json_dumps()`."
 msgstr ""
 
-#: ../../../basic/adapt.rst:397
+#: ../../../basic/adapt.rst:414
 msgid ""
 "from uuid import UUID, uuid4\n"
 "\n"
@@ -512,24 +535,24 @@ msgid ""
 "# will insert: {'uuid': '0a40799d-3980-4c65-8315-2956b18ab0e1'}"
 msgstr ""
 
-#: ../../../basic/adapt.rst:417
+#: ../../../basic/adapt.rst:434
 msgid "Lists adaptation"
 msgstr ""
 
-#: ../../../basic/adapt.rst:419
+#: ../../../basic/adapt.rst:436
 msgid ""
 "Python `list` objects are adapted to `PostgreSQL arrays`__ and back. Only "
 "lists containing objects of the same type can be dumped to PostgreSQL (but "
 "the list may contain `!None` elements)."
 msgstr ""
 
-#: ../../../basic/adapt.rst:427
+#: ../../../basic/adapt.rst:444
 msgid ""
 "If you have a list of values which you want to use with the :sql:`IN` "
 "operator... don't. It won't work (neither with a list nor with a tuple)::"
 msgstr ""
 
-#: ../../../basic/adapt.rst:430
+#: ../../../basic/adapt.rst:447
 msgid ""
 ">>> conn.execute(\"SELECT * FROM mytable WHERE id IN %s\", [[10,20,30]])\n"
 "Traceback (most recent call last):\n"
@@ -539,28 +562,28 @@ msgid ""
 "                                          ^"
 msgstr ""
 
-#: ../../../basic/adapt.rst:437
+#: ../../../basic/adapt.rst:454
 msgid ""
 "What you want to do instead is to use the `'= ANY()' expression`__ and pass "
 "the values as a list (not a tuple)."
 msgstr ""
 
-#: ../../../basic/adapt.rst:442
+#: ../../../basic/adapt.rst:459
 msgid ""
 "This also has the advantage of working with an empty list, whereas ``IN ()`` "
 "is not valid SQL."
 msgstr ""
 
-#: ../../../basic/adapt.rst:452
+#: ../../../basic/adapt.rst:469
 msgid "UUID adaptation"
 msgstr ""
 
-#: ../../../basic/adapt.rst:454
+#: ../../../basic/adapt.rst:471
 msgid ""
 "Python `uuid.UUID` objects are adapted to PostgreSQL `UUID type`__ and back::"
 msgstr ""
 
-#: ../../../basic/adapt.rst:456
+#: ../../../basic/adapt.rst:473
 msgid ""
 ">>> conn.execute(\"select gen_random_uuid()\").fetchone()[0]\n"
 "UUID('97f0dd62-3bd2-459e-89b8-a5e36ea3c16c')\n"
@@ -571,17 +594,17 @@ msgid ""
 "False  # long shot"
 msgstr ""
 
-#: ../../../basic/adapt.rst:469
+#: ../../../basic/adapt.rst:486
 msgid "Network data types adaptation"
 msgstr ""
 
-#: ../../../basic/adapt.rst:471
+#: ../../../basic/adapt.rst:488
 msgid ""
 "Objects from the `ipaddress` module are converted to PostgreSQL `network "
 "address types`__:"
 msgstr ""
 
-#: ../../../basic/adapt.rst:474
+#: ../../../basic/adapt.rst:491
 msgid ""
 "`~ipaddress.IPv4Address`, `~ipaddress.IPv4Interface` objects are converted "
 "to the PostgreSQL :sql:`inet` type. On the way back, :sql:`inet` values "
@@ -589,20 +612,20 @@ msgid ""
 "are converted to `!IPv4Interface`."
 msgstr ""
 
-#: ../../../basic/adapt.rst:479
+#: ../../../basic/adapt.rst:496
 msgid ""
 "`~ipaddress.IPv4Network` objects are converted to the :sql:`cidr` type and "
 "back."
 msgstr ""
 
-#: ../../../basic/adapt.rst:482
+#: ../../../basic/adapt.rst:499
 msgid ""
 "`~ipaddress.IPv6Address`, `~ipaddress.IPv6Interface`, "
 "`~ipaddress.IPv6Network` objects follow the same rules, with "
 "IPv6 :sql:`inet` and :sql:`cidr` values."
 msgstr ""
 
-#: ../../../basic/adapt.rst:488
+#: ../../../basic/adapt.rst:505
 msgid ""
 ">>> conn.execute(\"select '192.168.0.1'::inet, "
 "'192.168.0.1/24'::inet\").fetchone()\n"
@@ -612,17 +635,17 @@ msgid ""
 "IPv6Network('::ffff:102:300/120')"
 msgstr ""
 
-#: ../../../basic/adapt.rst:500
+#: ../../../basic/adapt.rst:517
 msgid "Enum adaptation"
 msgstr ""
 
-#: ../../../basic/adapt.rst:504
+#: ../../../basic/adapt.rst:521
 msgid ""
 "Psycopg can adapt Python `~enum.Enum` subclasses into PostgreSQL enum types "
 "(created with the |CREATE TYPE AS ENUM|_ command)."
 msgstr ""
 
-#: ../../../basic/adapt.rst:510
+#: ../../../basic/adapt.rst:527
 msgid ""
 "In order to set up a bidirectional enum mapping, you should get information "
 "about the PostgreSQL enum using the `~types.enum.EnumInfo` class and "
@@ -630,58 +653,58 @@ msgid ""
 "unregistered and registered enums is different."
 msgstr ""
 
-#: ../../../basic/adapt.rst:515
+#: ../../../basic/adapt.rst:532
 msgid "If the enum is not registered with `~types.enum.register_enum()`:"
 msgstr ""
 
-#: ../../../basic/adapt.rst:517
+#: ../../../basic/adapt.rst:534
 msgid ""
 "Pure `!Enum` classes are dumped as normal strings, using their member names "
 "as value. The unknown oid is used, so PostgreSQL should be able to use this "
 "string in most contexts (such as an enum or a text field)."
 msgstr ""
 
-#: ../../../basic/adapt.rst:521
+#: ../../../basic/adapt.rst:538
 msgid ""
 "In previous versions dumping pure enums was not supported and raised a "
 "\"cannot adapt\" error."
 msgstr ""
 
-#: ../../../basic/adapt.rst:525
+#: ../../../basic/adapt.rst:542
 msgid ""
 "Mix-in enums are dumped according to their mix-in type (because a `class "
 "MyIntEnum(int, Enum)` is more specifically an `!int` than an `!Enum`, so "
 "it's dumped by default according to `!int` rules)."
 msgstr ""
 
-#: ../../../basic/adapt.rst:529
+#: ../../../basic/adapt.rst:546
 msgid ""
 "PostgreSQL enums are loaded as Python strings. If you want to load arrays of "
 "such enums you will have to find their OIDs using `types.TypeInfo.fetch()` "
 "and register them using `~types.TypeInfo.register()`."
 msgstr ""
 
-#: ../../../basic/adapt.rst:533
+#: ../../../basic/adapt.rst:550
 msgid ""
 "If the enum is registered (using `~types.enum.EnumInfo`\\ `!.fetch()` and "
 "`~types.enum.register_enum()`):"
 msgstr ""
 
-#: ../../../basic/adapt.rst:536
+#: ../../../basic/adapt.rst:553
 msgid "Enum classes, both pure and mixed-in, are dumped by name."
 msgstr ""
 
-#: ../../../basic/adapt.rst:538
+#: ../../../basic/adapt.rst:555
 msgid ""
 "The registered PostgreSQL enum is loaded back as the registered Python enum "
 "members."
 msgstr ""
 
-#: ../../../basic/adapt.rst:541
+#: ../../../basic/adapt.rst:558
 msgid "Example::"
 msgstr ""
 
-#: ../../../basic/adapt.rst:543
+#: ../../../basic/adapt.rst:560
 msgid ""
 ">>> from enum import Enum, auto\n"
 ">>> from psycopg.types.enum import EnumInfo, register_enum\n"
@@ -714,7 +737,7 @@ msgid ""
 "[<UserRole.ADMIN: 1>, <UserRole.GUEST: 3>]"
 msgstr ""
 
-#: ../../../basic/adapt.rst:572
+#: ../../../basic/adapt.rst:589
 msgid ""
 "If the Python and the PostgreSQL enums don't match 1:1 (for instance if "
 "members have a different name, or if more than one Python enum should map to "
@@ -722,7 +745,7 @@ msgid ""
 "using the `!mapping` parameter."
 msgstr ""
 
-#: ../../../basic/adapt.rst:577
+#: ../../../basic/adapt.rst:594
 msgid ""
 "`!mapping` should be a dictionary with Python enum members as keys and the "
 "matching PostgreSQL enum labels as values, or a list of `(member, label)` "
@@ -731,7 +754,7 @@ msgid ""
 "pair in the sequence will take precedence::"
 msgstr ""
 
-#: ../../../basic/adapt.rst:583
+#: ../../../basic/adapt.rst:600
 msgid ""
 "# Legacy roles, defined in medieval times.\n"
 ">>> conn.execute(\n"
@@ -755,14 +778,14 @@ msgid ""
 "['ABBOT', 'MONK', 'GUEST']"
 msgstr ""
 
-#: ../../../basic/adapt.rst:602
+#: ../../../basic/adapt.rst:619
 msgid ""
 "A particularly useful case is when the PostgreSQL labels match the *values* "
 "of a `!str`\\-based Enum. In this case it is possible to use something like "
 "``{m: m.value for m in enum}`` as mapping::"
 msgstr ""
 
-#: ../../../basic/adapt.rst:606
+#: ../../../basic/adapt.rst:623
 msgid ""
 ">>> class LowercaseRole(str, Enum):\n"
 "...     ADMIN = \"admin\"\n"
@@ -852,10 +875,10 @@ msgstr ""
 msgid "Binary string"
 msgstr ""
 
-#: ../../../basic/adapt.rst:312
+#: ../../../basic/adapt.rst:329
 msgid "DateStyle"
 msgstr ""
 
-#: ../../../basic/adapt.rst:312
+#: ../../../basic/adapt.rst:329
 msgid "IntervalStyle"
 msgstr ""
