@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-15 04:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -352,7 +352,17 @@ msgid ""
 "ROLLBACK"
 msgstr ""
 
-#: ../../../advanced/async.rst:297
+#: ../../../advanced/async.rst:295
+msgid ""
+"The messages received while connecting are passed to the first handler added "
+"to the connection."
+msgstr ""
+
+#: ../../../advanced/async.rst:298
+msgid "Previously the messages received while connecting were lost."
+msgstr ""
+
+#: ../../../advanced/async.rst:303
 msgid ""
 "The `!Diagnostic` object received by the callback should not be used after "
 "the callback function terminates, because its data is deallocated after the "
@@ -361,11 +371,11 @@ msgid ""
 "forwarding the whole `!Diagnostic` object."
 msgstr ""
 
-#: ../../../advanced/async.rst:312
+#: ../../../advanced/async.rst:318
 msgid "Asynchronous notifications"
 msgstr ""
 
-#: ../../../advanced/async.rst:314
+#: ../../../advanced/async.rst:320
 msgid ""
 "Psycopg allows asynchronous interaction with other database sessions using "
 "the facilities offered by PostgreSQL commands |LISTEN|_ and |NOTIFY|_. "
@@ -373,41 +383,41 @@ msgid ""
 "form of communication."
 msgstr ""
 
-#: ../../../advanced/async.rst:324
+#: ../../../advanced/async.rst:330
 msgid ""
 "Because of the way transactions interact with notifications (see |NOTIFY|_ "
 "documentation), you should keep the connection in `~Connection.autocommit` "
 "mode if you wish to receive or send notifications in a timely manner."
 msgstr ""
 
-#: ../../../advanced/async.rst:330
+#: ../../../advanced/async.rst:336
 msgid ""
 "You don't need an `AsyncConnection` to handle notifications: a normal "
 "blocking `Connection` is perfectly valid."
 msgstr ""
 
-#: ../../../advanced/async.rst:333
+#: ../../../advanced/async.rst:339
 msgid ""
 "Notifications are received as instances of the `Notify` object. You can "
 "receive notifications using either the :ref:`notifies generator <notifies-"
 "generator>` or a :ref:`notifies handler <notifies-handlers>`."
 msgstr ""
 
-#: ../../../advanced/async.rst:339
+#: ../../../advanced/async.rst:345
 msgid "You should use only one of the two methods to receive notifications."
 msgstr ""
 
-#: ../../../advanced/async.rst:341
+#: ../../../advanced/async.rst:347
 msgid ""
 "Since Psycopg 3.2.10 using the generator and handlers at the same time "
 "raises a runtime warning."
 msgstr ""
 
-#: ../../../advanced/async.rst:348
+#: ../../../advanced/async.rst:354
 msgid "Notifies generator"
 msgstr ""
 
-#: ../../../advanced/async.rst:350
+#: ../../../advanced/async.rst:356
 msgid ""
 "If you are reserving a connection only to receive notifications, the "
 "simplest way to receive them is to consume the `Connection.notifies()` "
@@ -416,13 +426,13 @@ msgid ""
 "only for a certain time or up to a certain number."
 msgstr ""
 
-#: ../../../advanced/async.rst:356
+#: ../../../advanced/async.rst:362
 msgid ""
 "The following example will print notifications and stop when one containing "
 "the ``\"stop\"`` message is received."
 msgstr ""
 
-#: ../../../advanced/async.rst:359
+#: ../../../advanced/async.rst:365
 msgid ""
 "import psycopg\n"
 "conn = psycopg.connect(\"\", autocommit=True)\n"
@@ -435,11 +445,11 @@ msgid ""
 "print(\"there, I stopped\")"
 msgstr ""
 
-#: ../../../advanced/async.rst:371
+#: ../../../advanced/async.rst:377
 msgid "If you run some :sql:`NOTIFY` in a :program:`psql` session:"
 msgstr ""
 
-#: ../../../advanced/async.rst:373
+#: ../../../advanced/async.rst:379
 msgid ""
 "=# NOTIFY mychan, 'hello';\n"
 "NOTIFY\n"
@@ -449,11 +459,11 @@ msgid ""
 "NOTIFY"
 msgstr ""
 
-#: ../../../advanced/async.rst:382
+#: ../../../advanced/async.rst:388
 msgid "You may get output from the Python process such as::"
 msgstr ""
 
-#: ../../../advanced/async.rst:384
+#: ../../../advanced/async.rst:390
 msgid ""
 "Notify(channel='mychan', payload='hello', pid=961823)\n"
 "Notify(channel='mychan', payload='hey', pid=961823)\n"
@@ -461,19 +471,19 @@ msgid ""
 "there, I stopped"
 msgstr ""
 
-#: ../../../advanced/async.rst:391
+#: ../../../advanced/async.rst:397
 msgid ""
 "The behaviour of the notifies generator has changed slightly as problems "
 "were found:"
 msgstr ""
 
-#: ../../../advanced/async.rst:394
+#: ../../../advanced/async.rst:400
 msgid ""
 "Before Psycopg 3.2.4, notifications received between calling :sql:`LISTEN` "
 "and starting the generator were lost."
 msgstr ""
 
-#: ../../../advanced/async.rst:397
+#: ../../../advanced/async.rst:403
 msgid ""
 "Since :ref:`psycopg-3.2.4` such notifications are captured and yielded by "
 "the generator once it is started. However this introduced a leak "
@@ -481,7 +491,7 @@ msgid ""
 "is allocated indefinitely."
 msgstr ""
 
-#: ../../../advanced/async.rst:402
+#: ../../../advanced/async.rst:408
 msgid ""
 "Since :ref:`psycopg-3.2.10` if a handler is registered then notifications "
 "are not captured when the generator is not running. So the behaviour is "
@@ -490,11 +500,11 @@ msgid ""
 "has since been deprecated."
 msgstr ""
 
-#: ../../../advanced/async.rst:412
+#: ../../../advanced/async.rst:418
 msgid "Notifies handlers"
 msgstr ""
 
-#: ../../../advanced/async.rst:414
+#: ../../../advanced/async.rst:420
 msgid ""
 "Alternatively, you can use `~Connection.add_notify_handler()` to register a "
 "callback function, which will be invoked whenever a notification is "
@@ -504,7 +514,7 @@ msgid ""
 "a query."
 msgstr ""
 
-#: ../../../advanced/async.rst:420
+#: ../../../advanced/async.rst:426
 msgid ""
 "conn.add_notify_handler(lambda n: print(f\"got this: {n}\"))\n"
 "\n"
@@ -517,11 +527,11 @@ msgid ""
 "# (1,)"
 msgstr ""
 
-#: ../../../advanced/async.rst:438
+#: ../../../advanced/async.rst:444
 msgid "Detecting disconnections"
 msgstr ""
 
-#: ../../../advanced/async.rst:440
+#: ../../../advanced/async.rst:446
 msgid ""
 "Sometimes it is useful to detect immediately when the connection with the "
 "database is lost. One brutal way to do so is to poll a connection in a loop "
@@ -531,7 +541,7 @@ msgid ""
 "only detect a disconnection with an average delay of half the polling time."
 msgstr ""
 
-#: ../../../advanced/async.rst:447
+#: ../../../advanced/async.rst:453
 msgid ""
 "A more efficient and timely way to detect a server disconnection is to "
 "create an additional connection and wait for a notification from the OS that "
@@ -540,7 +550,7 @@ msgid ""
 "a thread will perform no activity until woken by the OS."
 msgstr ""
 
-#: ../../../advanced/async.rst:453
+#: ../../../advanced/async.rst:459
 msgid ""
 "In a normal (non asyncio) program you can use the `selectors` module. "
 "Because the `!Connection` implements a `~Connection.fileno()` method you can "
@@ -549,7 +559,7 @@ msgid ""
 "to have something else to do too."
 msgstr ""
 
-#: ../../../advanced/async.rst:459
+#: ../../../advanced/async.rst:465
 msgid ""
 "import selectors\n"
 "\n"
@@ -568,13 +578,13 @@ msgid ""
 "        sys.exit(1)"
 msgstr ""
 
-#: ../../../advanced/async.rst:477
+#: ../../../advanced/async.rst:483
 msgid ""
 "In an `asyncio` program you can dedicate a `~asyncio.Task` instead and do "
 "something similar using `~asyncio.loop.add_reader`:"
 msgstr ""
 
-#: ../../../advanced/async.rst:480
+#: ../../../advanced/async.rst:486
 msgid ""
 "import asyncio\n"
 "\n"
@@ -585,7 +595,7 @@ msgid ""
 "while True:\n"
 "    try:\n"
 "        await asyncio.wait_for(ev.wait(), 60.0)\n"
-"    except asyncio.TimeoutError:\n"
+"    except TimeoutError:\n"
 "        continue  # No FD activity detected in one minute\n"
 "\n"
 "    # Activity detected. Is the connection still ok?\n"
@@ -616,26 +626,26 @@ msgstr ""
 msgid "gevent"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:310
 msgid "Asynchronous"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:310
 msgid "Notifications"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:310
 msgid "LISTEN"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:310
 msgid "SQL command"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:310
 msgid "NOTIFY"
 msgstr ""
 
-#: ../../../advanced/async.rst:433
+#: ../../../advanced/async.rst:439
 msgid "disconnections"
 msgstr ""
