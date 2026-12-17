@@ -62,7 +62,7 @@
 
 <p></p>
 
-The goal of this project is to translate The Psycopg 3 Documentation into multiple languages. Translations are contributed via the Crowdin platform, automatically synchronized with the GitHub repository, and can be previewed on GitHub Pages.
+The goal of this project is to translate *The Psycopg 3 Documentation* into multiple languages. Translations are contributed via the Crowdin platform, automatically synchronized with the GitHub repository, and can be previewed on GitHub Pages.
 
 > [!NOTE]
 > The translation is <strong>unofficial</strong> and <strong>community-driven</strong>. If you find any inaccuracies, always refer to the <a href="https://www.psycopg.org/psycopg3/docs/">official documentation</a> or the <a href="https://github.com/psycopg/psycopg">source repository</a> of the upstream project for the most reliable information.
