@@ -13,8 +13,7 @@ on:
 jobs:
   precondition:
     if: ${{ ( github.repository_owner == 'localizethedocs' ) &&
-            ( ( github.event_name == 'push' ) ||
-              ( github.event_name == 'schedule' ) ||
+            ( ( github.event_name == 'schedule' ) ||
               ( github.event_name == 'workflow_dispatch' ) ) }}
     runs-on: ${{ vars.RUNNER }}
     steps:
@@ -85,8 +84,7 @@ jobs:
   caller:
     needs: [ 'precondition' ]
     if: ${{ ( github.repository_owner == 'localizethedocs' ) &&
-            ( ( github.event_name == 'push' ) ||
-              ( github.event_name == 'schedule' ) ||
+            ( ( github.event_name == 'schedule' ) ||
               ( github.event_name == 'workflow_dispatch' ) ) }}
     concurrency:
       group: ${{ github.workflow }}
