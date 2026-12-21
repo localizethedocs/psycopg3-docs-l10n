@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-21 17:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -150,18 +150,31 @@ msgstr ""
 msgid "Close the database connection."
 msgstr ""
 
-#: ../../../api/connections.rst:82 ../../../api/connections.rst:119
-#: ../../../api/connections.rst:514
+#: ../../../api/connections.rst:80
+msgid ""
+"If the connection is in use somewhere else, for example by a query running "
+"in another thread, the query is cancelled and `!close()` waits a few seconds "
+"for the connection to be released, before closing it."
+msgstr ""
+
+#: ../../../api/connections.rst:86 ../../../api/connections.rst:516
+msgid ""
+"A running query is cancelled. Previously the query was left running on the "
+"server."
+msgstr ""
+
+#: ../../../api/connections.rst:91 ../../../api/connections.rst:128
+#: ../../../api/connections.rst:532
 msgid "You can use::"
 msgstr ""
 
-#: ../../../api/connections.rst:84
+#: ../../../api/connections.rst:93
 msgid ""
 "with psycopg.connect() as conn:\n"
 "    ..."
 msgstr ""
 
-#: ../../../api/connections.rst:87
+#: ../../../api/connections.rst:96
 msgid ""
 "to close the connection automatically when the block is exited. "
 "See :ref:`with-connection`."
@@ -184,35 +197,35 @@ msgid ""
 "such as using `close()` or a `!with` block."
 msgstr ""
 
-#: ../../../api/connections.rst:100
+#: ../../../api/connections.rst:109
 msgid "Return a new cursor to send commands and queries to the connection."
 msgstr ""
 
-#: ../../../api/connections.rst:102
+#: ../../../api/connections.rst:111
 msgid ""
 "If not specified create a client-side cursor, if specified create a server-"
 "side cursor. See :ref:`cursor-types` for details."
 msgstr ""
 
-#: ../../../api/connections.rst:105
+#: ../../../api/connections.rst:114
 msgid ""
 "If `!True` return binary values from the database. All the types returned by "
 "the query must have a binary loader. See :ref:`binary-data` for details."
 msgstr ""
 
-#: ../../../api/connections.rst:108
+#: ../../../api/connections.rst:117
 msgid ""
 "If specified override the `row_factory` set on the connection. See :ref:`row-"
 "factories` for details."
 msgstr ""
 
-#: ../../../api/connections.rst:110
+#: ../../../api/connections.rst:119
 msgid ""
 "Specify the `~ServerCursor.scrollable` property of the server-side cursor "
 "created."
 msgstr ""
 
-#: ../../../api/connections.rst:112
+#: ../../../api/connections.rst:121
 msgid ""
 "Specify the `~ServerCursor.withhold` property of the server-side cursor "
 "created."
@@ -222,53 +235,53 @@ msgstr ""
 msgid "Returns"
 msgstr ""
 
-#: ../../../api/connections.rst:114
+#: ../../../api/connections.rst:123
 msgid ""
 "A cursor of the class specified by `cursor_factory` (or "
 "`server_cursor_factory` if `!name` is specified)."
 msgstr ""
 
-#: ../../../api/connections.rst:121
+#: ../../../api/connections.rst:130
 msgid ""
 "with conn.cursor() as cur:\n"
 "    ..."
 msgstr ""
 
-#: ../../../api/connections.rst:124 ../../../api/connections.rst:519
+#: ../../../api/connections.rst:133 ../../../api/connections.rst:537
 msgid "to close the cursor automatically when the block is exited."
 msgstr ""
 
-#: ../../../api/connections.rst:128
+#: ../../../api/connections.rst:137
 msgid "The type, or factory function, returned by `cursor()` and `execute()`."
 msgstr ""
 
-#: ../../../api/connections.rst:130
+#: ../../../api/connections.rst:139
 msgid "Default is `psycopg.Cursor`."
 msgstr ""
 
-#: ../../../api/connections.rst:134
+#: ../../../api/connections.rst:143
 msgid ""
 "The type, or factory function, returned by `cursor()` when a name is "
 "specified."
 msgstr ""
 
-#: ../../../api/connections.rst:137
+#: ../../../api/connections.rst:146
 msgid "Default is `psycopg.ServerCursor`."
 msgstr ""
 
-#: ../../../api/connections.rst:141
+#: ../../../api/connections.rst:150
 msgid ""
 "The row factory defining the type of rows returned by `~Cursor.fetchone()` "
 "and the other cursor fetch methods."
 msgstr ""
 
-#: ../../../api/connections.rst:144
+#: ../../../api/connections.rst:153
 msgid ""
 "The default is `~psycopg.rows.tuple_row`, which means that the fetch methods "
 "will return simple tuples."
 msgstr ""
 
-#: ../../../api/connections.rst:147
+#: ../../../api/connections.rst:156
 msgid ""
 "See :ref:`row-factories` for details about defining the objects returned by "
 "cursors."
@@ -281,36 +294,36 @@ msgstr ""
 msgid "Execute a query and return a cursor to read its results."
 msgstr ""
 
-#: ../../../api/connections.rst:152
+#: ../../../api/connections.rst:161
 msgid "The query to execute."
 msgstr ""
 
-#: ../../../api/connections.rst:155
+#: ../../../api/connections.rst:164
 msgid ""
 "The parameters to pass to the query, if any. Can't be specified if ``query`` "
 "is a `!Template`."
 msgstr ""
 
-#: ../../../api/connections.rst:158
+#: ../../../api/connections.rst:167
 msgid ""
 "Force (`!True`) or disallow (`!False`) preparation of the query. By default "
 "(`!None`) prepare automatically. See :ref:`prepared-statements`."
 msgstr ""
 
-#: ../../../api/connections.rst:161
+#: ../../../api/connections.rst:170
 msgid ""
 "If `!True` the cursor will return binary values from the database. All the "
 "types returned by the query must have a binary loader. See :ref:`binary-"
 "data` for details."
 msgstr ""
 
-#: ../../../api/connections.rst:165
+#: ../../../api/connections.rst:174
 msgid ""
 "The method simply creates a `Cursor` instance, calls `~Cursor.execute()` "
 "with the query requested, and returns the cursor."
 msgstr ""
 
-#: ../../../api/connections.rst:168
+#: ../../../api/connections.rst:177
 msgid ""
 "See :ref:`query-parameters` for all the details about executing queries."
 msgstr ""
@@ -322,38 +335,38 @@ msgstr ""
 msgid "Context manager to switch the connection into pipeline mode."
 msgstr ""
 
-#: ../../../api/connections.rst:173
+#: ../../../api/connections.rst:182
 msgid "The method is a context manager: you should call it using::"
 msgstr ""
 
-#: ../../../api/connections.rst:175
+#: ../../../api/connections.rst:184
 msgid ""
 "with conn.pipeline() as p:\n"
 "    ..."
 msgstr ""
 
-#: ../../../api/connections.rst:178
+#: ../../../api/connections.rst:187
 msgid ""
 "At the end of the block, a synchronization point is established and the "
 "connection returns to normal mode."
 msgstr ""
 
-#: ../../../api/connections.rst:181
+#: ../../../api/connections.rst:190
 msgid ""
 "You can call the method recursively from within a pipeline block. Innermost "
 "blocks will establish a synchronization point on exit, but pipeline mode "
 "will be kept until the outermost block exits."
 msgstr ""
 
-#: ../../../api/connections.rst:185
+#: ../../../api/connections.rst:194
 msgid "See :ref:`pipeline-mode` for details."
 msgstr ""
 
-#: ../../../api/connections.rst:191
+#: ../../../api/connections.rst:200
 msgid "Transaction management methods"
 msgstr ""
 
-#: ../../../api/connections.rst:192
+#: ../../../api/connections.rst:201
 msgid "For details see :ref:`transactions`."
 msgstr ""
 
@@ -396,11 +409,11 @@ msgid ""
 "(e.g. to try a no-op process)."
 msgstr ""
 
-#: ../../../api/connections.rst:200
+#: ../../../api/connections.rst:209
 msgid "The method must be called with a syntax such as::"
 msgstr ""
 
-#: ../../../api/connections.rst:202
+#: ../../../api/connections.rst:211
 msgid ""
 "with conn.transaction():\n"
 "    ...\n"
@@ -409,13 +422,13 @@ msgid ""
 "    ..."
 msgstr ""
 
-#: ../../../api/connections.rst:208
+#: ../../../api/connections.rst:217
 msgid ""
 "The latter is useful if you need to interact with the `Transaction` object. "
 "See :ref:`transaction-context` for details."
 msgstr ""
 
-#: ../../../api/connections.rst:211
+#: ../../../api/connections.rst:220
 msgid ""
 "Inside a transaction block it will not be possible to call `commit()` or "
 "`rollback()`."
@@ -426,7 +439,7 @@ msgstr ""
 msgid "The autocommit state of the connection."
 msgstr ""
 
-#: ../../../api/connections.rst:216
+#: ../../../api/connections.rst:225
 msgid ""
 "The property is writable for sync connections, read-only for async ones: you "
 "should call `!await` `~AsyncConnection.set_autocommit` :samp:`({value})` "
@@ -440,7 +453,7 @@ msgstr ""
 msgid "Method version of the `~Connection.autocommit` setter."
 msgstr ""
 
-#: ../../../api/connections.rst:224
+#: ../../../api/connections.rst:233
 msgid ""
 "The following three properties control the characteristics of new "
 "transactions. See :ref:`transaction-characteristics` for details."
@@ -451,7 +464,7 @@ msgstr ""
 msgid "The isolation level of the new transactions started on the connection."
 msgstr ""
 
-#: ../../../api/connections.rst:229
+#: ../../../api/connections.rst:238
 msgid ""
 "`!None` means use the default set in the default_transaction_isolation__ "
 "configuration parameter of the server."
@@ -469,7 +482,7 @@ msgstr ""
 msgid "The read-only state of the new transactions started on the connection."
 msgstr ""
 
-#: ../../../api/connections.rst:241
+#: ../../../api/connections.rst:250
 msgid ""
 "`!None` means use the default set in the default_transaction_read_only__ "
 "configuration parameter of the server."
@@ -487,7 +500,7 @@ msgstr ""
 msgid "The deferrable state of the new transactions started on the connection."
 msgstr ""
 
-#: ../../../api/connections.rst:253
+#: ../../../api/connections.rst:262
 msgid ""
 "`!None` means use the default set in the default_transaction_deferrable__ "
 "configuration parameter of the server."
@@ -500,15 +513,15 @@ msgstr ""
 msgid "Method version of the `~Connection.deferrable` setter."
 msgstr ""
 
-#: ../../../api/connections.rst:265
+#: ../../../api/connections.rst:274
 msgid "Checking and configuring the connection state"
 msgstr ""
 
-#: ../../../api/connections.rst:269
+#: ../../../api/connections.rst:278
 msgid "The `~pq.PGconn` libpq connection wrapper underlying the `!Connection`."
 msgstr ""
 
-#: ../../../api/connections.rst:271
+#: ../../../api/connections.rst:280
 msgid ""
 "It can be used to send low level commands to PostgreSQL and access features "
 "not currently wrapped by Psycopg."
@@ -541,7 +554,7 @@ msgstr ""
 msgid "Default value: 5"
 msgstr ""
 
-#: ../../../api/connections.rst:278
+#: ../../../api/connections.rst:287
 msgid "See :ref:`prepared-statements` for details."
 msgstr ""
 
@@ -556,21 +569,21 @@ msgid ""
 "`!None` means no max number of prepared statements. The default value is 100."
 msgstr ""
 
-#: ../../../api/connections.rst:283
+#: ../../../api/connections.rst:292
 msgid "If more queries need to be prepared, old ones are deallocated__."
 msgstr ""
 
-#: ../../../api/connections.rst:285
+#: ../../../api/connections.rst:294
 msgid ""
 "Specifying `!None` can be useful for middleware that don't support "
 "deallocation; see :ref:`prepared statements notes <pgbouncer>`."
 msgstr ""
 
-#: ../../../api/connections.rst:292
+#: ../../../api/connections.rst:301
 msgid "Added support for the `!None` value."
 msgstr ""
 
-#: ../../../api/connections.rst:296
+#: ../../../api/connections.rst:305
 msgid "Methods you can use to do something cool"
 msgstr ""
 
@@ -620,43 +633,43 @@ msgid ""
 "to using the same implementation as `!cancel()`."
 msgstr ""
 
-#: ../../../api/connections.rst:301
+#: ../../../api/connections.rst:310
 msgid ""
 "You can use the `~Capabilities.has_cancel_safe` capability to check if `!"
 "cancel_safe()` will not fall back on the legacy libpq functions."
 msgstr ""
 
-#: ../../../api/connections.rst:307
+#: ../../../api/connections.rst:316
 msgid "The `timeout` parameter has no effect for libpq older than version 17."
 msgstr ""
 
-#: ../../../api/connections.rst:312
+#: ../../../api/connections.rst:321
 msgid ""
 "This method shouldn't be used as a `~signal.signal` handler. Please use "
 "`cancel()` instead."
 msgstr ""
 
-#: ../../../api/connections.rst:321
+#: ../../../api/connections.rst:330
 msgid ""
 "The `!cancel()` method is implemented using the :pq:`PQcancel` function, "
 "which is deprecated since PostgreSQL 17, and has a few shortcomings:"
 msgstr ""
 
-#: ../../../api/connections.rst:325
+#: ../../../api/connections.rst:334
 msgid "it is blocking even on async connections,"
 msgstr ""
 
-#: ../../../api/connections.rst:326
+#: ../../../api/connections.rst:335
 msgid ""
 "it `might use an insecure connection`__ even if the original connection was "
 "secure."
 msgstr ""
 
-#: ../../../api/connections.rst:329
+#: ../../../api/connections.rst:338
 msgid "Therefore you should use the `cancel_safe()` method whenever possible."
 msgstr ""
 
-#: ../../../api/connections.rst:337
+#: ../../../api/connections.rst:346
 msgid ""
 "Unlike `cancel_safe()`, it is safe to call this method as a `~signal.signal` "
 "handler. This is pretty much the only case in which you might want to use "
@@ -688,14 +701,14 @@ msgid ""
 "same packet."
 msgstr ""
 
-#: ../../../api/connections.rst:343
+#: ../../../api/connections.rst:352
 msgid ""
 "Notifies are received after using :sql:`LISTEN` in a connection, when any "
 "session in the database generates a :sql:`NOTIFY` on one of the listened "
 "channels."
 msgstr ""
 
-#: ../../../api/connections.rst:349 ../../../api/connections.rst:562
+#: ../../../api/connections.rst:358 ../../../api/connections.rst:580
 msgid "Added `!timeout` and `!stop_after` parameters."
 msgstr ""
 
@@ -709,7 +722,7 @@ msgstr ""
 msgid "the callback to call when a notification is received."
 msgstr ""
 
-#: ../../../api/connections.rst:353
+#: ../../../api/connections.rst:362
 msgid "See :ref:`async-notify` for details."
 msgstr ""
 
@@ -734,7 +747,7 @@ msgstr ""
 msgid "the callback to call when a message is received."
 msgstr ""
 
-#: ../../../api/connections.rst:359
+#: ../../../api/connections.rst:368
 msgid "See :ref:`async-messages` for details."
 msgstr ""
 
@@ -756,11 +769,11 @@ msgid ""
 "module."
 msgstr ""
 
-#: ../../../api/connections.rst:369
+#: ../../../api/connections.rst:378
 msgid "Two-Phase Commit support methods"
 msgstr ""
 
-#: ../../../api/connections.rst:372
+#: ../../../api/connections.rst:381
 msgid ""
 ":ref:`two-phase-commit` for an introductory explanation of these methods."
 msgstr ""
@@ -788,25 +801,25 @@ msgstr ""
 msgid "Begin a TPC transaction with the given transaction ID `!xid`."
 msgstr ""
 
-#: ../../../api/connections.rst:379 ../../../api/connections.rst:411
-#: ../../../api/connections.rst:435
+#: ../../../api/connections.rst:388 ../../../api/connections.rst:420
+#: ../../../api/connections.rst:444
 msgid "The id of the transaction"
 msgstr ""
 
-#: ../../../api/connections.rst:381
+#: ../../../api/connections.rst:390
 msgid ""
 "This method should be called outside of a transaction (i.e. nothing may have "
 "been executed since the last `commit()` or `rollback()` and "
 "`~ConnectionInfo.transaction_status` is `~pq.TransactionStatus.IDLE`)."
 msgstr ""
 
-#: ../../../api/connections.rst:385
+#: ../../../api/connections.rst:394
 msgid ""
 "Furthermore, it is an error to call `!commit()` or `!rollback()` within the "
 "TPC transaction: in this case a `ProgrammingError` is raised."
 msgstr ""
 
-#: ../../../api/connections.rst:389
+#: ../../../api/connections.rst:398
 msgid ""
 "The `!xid` may be either an object returned by the `xid()` method or a plain "
 "string: the latter allows creating a transaction using the provided string "
@@ -822,19 +835,19 @@ msgid ""
 "`~Connection.tpc_begin()`."
 msgstr ""
 
-#: ../../../api/connections.rst:397
+#: ../../../api/connections.rst:406
 msgid ""
 "A `ProgrammingError` is raised if this method is used outside of a TPC "
 "transaction."
 msgstr ""
 
-#: ../../../api/connections.rst:400
+#: ../../../api/connections.rst:409
 msgid ""
 "After calling `!tpc_prepare()`, no statements can be executed until "
 "`tpc_commit()` or `tpc_rollback()` is called."
 msgstr ""
 
-#: ../../../api/connections.rst:403
+#: ../../../api/connections.rst:412
 msgid "The |PREPARE TRANSACTION|_ PostgreSQL command."
 msgstr ""
 
@@ -845,20 +858,20 @@ msgstr ""
 msgid "Commit a prepared two-phase transaction."
 msgstr ""
 
-#: ../../../api/connections.rst:413
+#: ../../../api/connections.rst:422
 msgid ""
 "When called with no arguments, `!tpc_commit()` commits a TPC transaction "
 "previously prepared with `tpc_prepare()`."
 msgstr ""
 
-#: ../../../api/connections.rst:416
+#: ../../../api/connections.rst:425
 msgid ""
 "If `!tpc_commit()` is called prior to `!tpc_prepare()`, a single phase "
 "commit is performed.  A transaction manager may choose to do this if only a "
 "single resource is participating in the global transaction."
 msgstr ""
 
-#: ../../../api/connections.rst:420
+#: ../../../api/connections.rst:429
 msgid ""
 "When called with a transaction ID `!xid`, the database commits the given "
 "transaction.  If an invalid transaction ID is provided, a `ProgrammingError` "
@@ -866,11 +879,11 @@ msgid ""
 "intended for use in recovery."
 msgstr ""
 
-#: ../../../api/connections.rst:425 ../../../api/connections.rst:445
+#: ../../../api/connections.rst:434 ../../../api/connections.rst:454
 msgid "On return, the TPC transaction is ended."
 msgstr ""
 
-#: ../../../api/connections.rst:427
+#: ../../../api/connections.rst:436
 msgid "The |COMMIT PREPARED|_ PostgreSQL command."
 msgstr ""
 
@@ -881,13 +894,13 @@ msgstr ""
 msgid "Roll back a prepared two-phase transaction."
 msgstr ""
 
-#: ../../../api/connections.rst:437
+#: ../../../api/connections.rst:446
 msgid ""
 "When called with no arguments, `!tpc_rollback()` rolls back a TPC "
 "transaction.  It may be called before or after `tpc_prepare()`."
 msgstr ""
 
-#: ../../../api/connections.rst:440
+#: ../../../api/connections.rst:449
 msgid ""
 "When called with a transaction ID `!xid`, it rolls back the given "
 "transaction.  If an invalid transaction ID is provided, a `ProgrammingError` "
@@ -895,17 +908,17 @@ msgid ""
 "intended for use in recovery."
 msgstr ""
 
-#: ../../../api/connections.rst:447
+#: ../../../api/connections.rst:456
 msgid "The |ROLLBACK PREPARED|_ PostgreSQL command."
 msgstr ""
 
-#: ../../../api/connections.rst:455
+#: ../../../api/connections.rst:464
 msgid ""
 "Returns a list of `Xid` representing pending transactions, suitable for use "
 "with `tpc_commit()` or `tpc_rollback()`."
 msgstr ""
 
-#: ../../../api/connections.rst:458
+#: ../../../api/connections.rst:467
 msgid ""
 "If a transaction was not initiated by Psycopg, the returned Xids will have "
 "attributes `~Xid.format_id` and `~Xid.bqual` set to `!None` and the "
@@ -915,29 +928,29 @@ msgid ""
 "by a program using such a driver should be unpacked correctly."
 msgstr ""
 
-#: ../../../api/connections.rst:468
+#: ../../../api/connections.rst:477
 msgid ""
 "Xids returned by `!tpc_recover()` also have extra attributes "
 "`~Xid.prepared`, `~Xid.owner`, `~Xid.database` populated with the values "
 "read from the server."
 msgstr ""
 
-#: ../../../api/connections.rst:472
+#: ../../../api/connections.rst:481
 msgid "the |pg_prepared_xacts|_ system view."
 msgstr ""
 
-#: ../../../api/connections.rst:479
+#: ../../../api/connections.rst:488
 msgid "The `!AsyncConnection` class"
 msgstr ""
 
-#: ../../../api/connections.rst:483
+#: ../../../api/connections.rst:492
 msgid ""
 "This class implements a DBAPI-inspired interface, with all the blocking "
 "methods implemented as coroutines. Unless specified otherwise, non-blocking "
 "methods are shared with the `Connection` class."
 msgstr ""
 
-#: ../../../api/connections.rst:487
+#: ../../../api/connections.rst:496
 msgid ""
 "The following methods have the same behaviour as the matching `!Connection` "
 "methods, but should be called using the `await` keyword."
@@ -949,45 +962,52 @@ msgid ""
 "Connect to a database server and return a new `AsyncConnection` instance."
 msgstr ""
 
-#: ../../../api/connections.rst:494
+#: ../../../api/connections.rst:503
 msgid ""
 "Automatically resolve domain names asynchronously. In previous versions, "
 "name resolution blocked, unless the `!hostaddr` parameter is specified, or "
 "the `~psycopg._dns.resolve_hostaddr_async()` function is used."
 msgstr ""
 
-#: ../../../api/connections.rst:501
+#: ../../../api/connections.rst:510
+msgid ""
+"If the connection is in use somewhere else, for example by a query running "
+"in another task, the query is cancelled and `!close()` waits a few seconds "
+"for the connection to be released, before closing it."
+msgstr ""
+
+#: ../../../api/connections.rst:519
 msgid ""
 "You can use ``async with`` to close the connection automatically when the "
 "block is exited, but be careful about the async quirkiness: see :ref:`async-"
 "with` for details."
 msgstr ""
 
-#: ../../../api/connections.rst:516
+#: ../../../api/connections.rst:534
 msgid ""
 "async with conn.cursor() as cur:\n"
 "    ..."
 msgstr ""
 
-#: ../../../api/connections.rst:523
+#: ../../../api/connections.rst:541
 msgid "Default is `psycopg.AsyncCursor`."
 msgstr ""
 
-#: ../../../api/connections.rst:527
+#: ../../../api/connections.rst:545
 msgid "Default is `psycopg.AsyncServerCursor`."
 msgstr ""
 
-#: ../../../api/connections.rst:537 ../../../api/connections.rst:549
+#: ../../../api/connections.rst:555 ../../../api/connections.rst:567
 msgid "It must be called as::"
 msgstr ""
 
-#: ../../../api/connections.rst:539
+#: ../../../api/connections.rst:557
 msgid ""
 "async with conn.pipeline() as p:\n"
 "    ..."
 msgstr ""
 
-#: ../../../api/connections.rst:551
+#: ../../../api/connections.rst:569
 msgid ""
 "async with conn.transaction() as tx:\n"
 "    ..."

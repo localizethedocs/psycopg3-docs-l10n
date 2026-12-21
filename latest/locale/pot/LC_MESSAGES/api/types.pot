@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-21 17:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -284,24 +284,63 @@ msgid ""
 msgstr ""
 
 #: ../../../api/types.rst:149
+msgid "Date/time adapters"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/datetime.py:docstring
+#: of psycopg.types.datetime.register_infinity_adapters:1
+msgid "Map Python's `!date` and `!datetime` extremes to PostgreSQL infinities."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/datetime.py:docstring
+#: of psycopg.types.datetime.register_infinity_adapters:3
+msgid ""
+"Register adapters converting PostgreSQL :sql:`infinity`/:sql:`-infinity` "
+"dates and timestamps to `!date`\\.\\ `~datetime.date.max`/ "
+"`~datetime.date.min` and `!datetime`\\.\\ `~datetime.datetime.max`/ "
+"`~datetime.datetime.min`, and back. Infinite timestamps with timezone load "
+"as UTC datetimes."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/datetime.py:docstring
+#: of psycopg.types.datetime.register_infinity_adapters:9
+msgid ""
+"Note that, after registration, the Python `!max` and `!min` values cannot be "
+"used to represent their own finite values anymore, as they are dumped as "
+"infinity. Finite values which are valid in PostgreSQL but out of the Python "
+"range, such as the date 12000-01-01, still raise `~psycopg.DataError`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/datetime.py:docstring
+#: of psycopg.types.datetime.register_infinity_adapters:14
+msgid ""
+"The context where to register the adapters. If `!None`, register them "
+"globally."
+msgstr ""
+
+#: ../../../api/types.rst:155
+msgid ":ref:`date-time-limits`"
+msgstr ""
+
+#: ../../../api/types.rst:163
 msgid "JSON adapters"
 msgstr ""
 
-#: ../../../api/types.rst:151
+#: ../../../api/types.rst:165
 msgid "See :ref:`adapt-json` for details."
 msgstr ""
 
-#: ../../../api/types.rst:158
+#: ../../../api/types.rst:172
 msgid ""
 "Wrappers to signal to convert `!obj` to a json or jsonb PostgreSQL value."
 msgstr ""
 
-#: ../../../api/types.rst:160
+#: ../../../api/types.rst:174
 msgid ""
 "Any object supported by the underlying `!dumps()` function can be wrapped."
 msgstr ""
 
-#: ../../../api/types.rst:162
+#: ../../../api/types.rst:176
 msgid ""
 "If a `!dumps` function is passed to the wrapper, use it to dump the wrapped "
 "object. Otherwise use the function specified by `set_json_dumps()`."
@@ -359,11 +398,11 @@ msgid ""
 "to use a different JSON library or to use customised arguments."
 msgstr ""
 
-#: ../../../api/types.rst:173
+#: ../../../api/types.rst:187
 msgid "Enum adapters"
 msgstr ""
 
-#: ../../../api/types.rst:175
+#: ../../../api/types.rst:189
 msgid "See :ref:`adapt-enum` for details."
 msgstr ""
 
@@ -372,20 +411,20 @@ msgstr ""
 msgid "Manage information about an enum type."
 msgstr ""
 
-#: ../../../api/types.rst:181
+#: ../../../api/types.rst:195
 msgid ""
 "`!EnumInfo` is a subclass of `~psycopg.types.TypeInfo`: refer to the "
 "latter's documentation for generic usage, especially the "
 "`~psycopg.types.TypeInfo.fetch()` method."
 msgstr ""
 
-#: ../../../api/types.rst:188
+#: ../../../api/types.rst:202
 msgid ""
 "After `~psycopg.types.TypeInfo.fetch()`, it contains the labels defined in "
 "the PostgreSQL enum type."
 msgstr ""
 
-#: ../../../api/types.rst:194
+#: ../../../api/types.rst:208
 msgid ""
 "After `register_enum()` is called, it will contain the Python type mapping "
 "to the registered enum."
@@ -401,8 +440,10 @@ msgstr ""
 msgid "The object with the information about the enum to register."
 msgstr ""
 
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.register_catalog_vectors:3
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
-#: of psycopg.types.composite.register_composite:4
+#: psycopg.types.composite.register_composite:4
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/enum.py:docstring
 #: psycopg.types.enum.register_enum:4
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/hstore.py:docstring
@@ -410,7 +451,7 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
 #: psycopg.types.multirange.register_multirange:4
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
-#: psycopg.types.range.register_range:4 ../../../api/types.rst:408
+#: psycopg.types.range.register_range:4 ../../../api/types.rst:610
 msgid ""
 "The context where to register the adapters. If `!None`, register it globally."
 msgstr ""
@@ -427,29 +468,29 @@ msgstr ""
 msgid "Override the mapping between `!enum` members and `!info` labels."
 msgstr ""
 
-#: ../../../api/types.rst:199
+#: ../../../api/types.rst:213
 msgid ""
 "After registering, fetching data of the registered enum will cast PostgreSQL "
 "enum labels into corresponding Python enum members."
 msgstr ""
 
-#: ../../../api/types.rst:202
+#: ../../../api/types.rst:216
 msgid ""
 "If no `!enum` is specified, a new `~enum.Enum` is created based on "
 "PostgreSQL enum labels."
 msgstr ""
 
-#: ../../../api/types.rst:209
+#: ../../../api/types.rst:223
 msgid "Numeric wrappers"
 msgstr ""
 
-#: ../../../api/types.rst:213
+#: ../../../api/types.rst:227
 msgid ""
 "Wrappers to force a Python number to be dumped as a specific PostgreSQL "
 "type, overriding the automatic choice described in :ref:`adapt-numbers`."
 msgstr ""
 
-#: ../../../api/types.rst:216
+#: ../../../api/types.rst:230
 msgid ""
 ">>> from psycopg.types.numeric import Int8\n"
 ">>> conn.execute(\"SELECT pg_typeof(%s)\", [Int8(1)]).fetchone()[0]\n"
@@ -493,11 +534,16 @@ msgstr ""
 msgid "Force dumping a Python `!int` as a PostgreSQL :sql:`oid`."
 msgstr ""
 
-#: ../../../api/types.rst:234
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/numeric.py:docstring
+#: of psycopg.types.numeric.Oid8:1
+msgid "Force dumping a Python `!int` as a PostgreSQL :sql:`oid8`."
+msgstr ""
+
+#: ../../../api/types.rst:251
 msgid "Range adapters"
 msgstr ""
 
-#: ../../../api/types.rst:236
+#: ../../../api/types.rst:253
 msgid "See :ref:`adapt-range` for details."
 msgstr ""
 
@@ -528,7 +574,7 @@ msgstr ""
 msgid "if `!True`, the range is empty"
 msgstr ""
 
-#: ../../../api/types.rst:242
+#: ../../../api/types.rst:259
 msgid ""
 "This Python type is only used to pass and retrieve range values to and from "
 "PostgreSQL and doesn't attempt to replicate the PostgreSQL range features: "
@@ -536,14 +582,14 @@ msgid ""
 "supported by the database."
 msgstr ""
 
-#: ../../../api/types.rst:247
+#: ../../../api/types.rst:264
 msgid ""
 "PostgreSQL will perform normalisation on `!Range` objects used as query "
 "parameters, so, when they are fetched back, they will be found in the normal "
 "form (for instance ranges on integers will have ``[)`` bounds)."
 msgstr ""
 
-#: ../../../api/types.rst:253
+#: ../../../api/types.rst:270
 msgid ""
 "`!Range` objects are immutable, hashable, and support the `!in` operator "
 "(checking if an element is within the range). They can be tested for "
@@ -551,7 +597,7 @@ msgid ""
 "nonempty ones evaluate to `!True`."
 msgstr ""
 
-#: ../../../api/types.rst:258
+#: ../../../api/types.rst:275
 msgid "`!Range` objects have the following attributes:"
 msgstr ""
 
@@ -595,7 +641,7 @@ msgstr ""
 msgid "Manage information about a range type."
 msgstr ""
 
-#: ../../../api/types.rst:270
+#: ../../../api/types.rst:287
 msgid ""
 "`!RangeInfo` is a `~psycopg.types.TypeInfo` subclass: check its "
 "documentation for generic details, especially the "
@@ -619,25 +665,27 @@ msgid ""
 "with bounds parsed as the right subtype."
 msgstr ""
 
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.register_catalog_vectors:11
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
-#: of psycopg.types.composite.register_composite:17
+#: psycopg.types.composite.register_composite:17
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/hstore.py:docstring
 #: psycopg.types.hstore.register_hstore:9
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
 #: psycopg.types.multirange.register_multirange:12
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
-#: psycopg.types.range.register_range:12 ../../../api/types.rst:413
+#: psycopg.types.range.register_range:12 ../../../api/types.rst:615
 msgid ""
 "Registering the adapters doesn't affect objects already created, even if "
 "they are children of the registered context. For instance, registering the "
 "adapter globally doesn't affect already existing connections."
 msgstr ""
 
-#: ../../../api/types.rst:280
+#: ../../../api/types.rst:297
 msgid "Multirange adapters"
 msgstr ""
 
-#: ../../../api/types.rst:282
+#: ../../../api/types.rst:299
 msgid "See :ref:`adapt-multirange` for details."
 msgstr ""
 
@@ -651,7 +699,7 @@ msgstr ""
 msgid "Sequence of ranges to initialise the object."
 msgstr ""
 
-#: ../../../api/types.rst:288
+#: ../../../api/types.rst:305
 msgid ""
 "This Python type is only used to pass and retrieve multirange values to and "
 "from PostgreSQL and doesn't attempt to replicate the PostgreSQL multirange "
@@ -660,14 +708,14 @@ msgid ""
 "replicated in Python."
 msgstr ""
 
-#: ../../../api/types.rst:294
+#: ../../../api/types.rst:311
 msgid ""
 "PostgreSQL will perform normalisation on `!Multirange` objects used as query "
 "parameters, so, when they are fetched back, they will be found ordered, with "
 "overlapping ranges merged, etc."
 msgstr ""
 
-#: ../../../api/types.rst:300
+#: ../../../api/types.rst:317
 msgid ""
 "`!Multirange` objects are a `~collections.abc.MutableSequence` and are "
 "totally ordered: they behave pretty much like a list of `!Range`. Like "
@@ -681,7 +729,7 @@ msgstr ""
 msgid "Manage information about a multirange type."
 msgstr ""
 
-#: ../../../api/types.rst:308
+#: ../../../api/types.rst:325
 msgid ""
 "`!MultirangeInfo` is a `~psycopg.types.TypeInfo` subclass: check its "
 "documentation for general details, especially the "
@@ -705,11 +753,11 @@ msgid ""
 "`Multirange` with bounds parsed as the right subtype."
 msgstr ""
 
-#: ../../../api/types.rst:318
+#: ../../../api/types.rst:335
 msgid "Composite adapters"
 msgstr ""
 
-#: ../../../api/types.rst:320
+#: ../../../api/types.rst:337
 msgid "See :ref:`adapt-composite` for details."
 msgstr ""
 
@@ -718,22 +766,22 @@ msgstr ""
 msgid "Manage information about a composite type."
 msgstr ""
 
-#: ../../../api/types.rst:326
+#: ../../../api/types.rst:343
 msgid ""
 "`!CompositeInfo` is a `~psycopg.types.TypeInfo` subclass: check its "
 "documentation for the general usage, especially the "
 "`~psycopg.types.TypeInfo.fetch()` method."
 msgstr ""
 
-#: ../../../api/types.rst:333
+#: ../../../api/types.rst:350
 msgid "Tuple containing the field names of the composite type."
 msgstr ""
 
-#: ../../../api/types.rst:338
+#: ../../../api/types.rst:355
 msgid "Tuple containing the field OIDs of the composite type."
 msgstr ""
 
-#: ../../../api/types.rst:343
+#: ../../../api/types.rst:360
 msgid ""
 "After `register_composite()` is called, it will contain the Python type "
 "adapting the registered composite."
@@ -771,7 +819,7 @@ msgid ""
 "if the object is not a sequence compatible with the composite fields"
 msgstr ""
 
-#: ../../../api/types.rst:348
+#: ../../../api/types.rst:365
 msgid ""
 "After registering the `CompositeInfo`, fetching data of the registered "
 "composite type will invoke `!factory` to create corresponding Python "
@@ -781,7 +829,7 @@ msgid ""
 "info.`\\ `~CompositeInfo.python_type`."
 msgstr ""
 
-#: ../../../api/types.rst:355
+#: ../../../api/types.rst:372
 msgid ""
 "If the `!factory` is a type (and not a generic callable) then dumpers for "
 "such type are created and registered too, so that passing objects of that "
@@ -792,7 +840,7 @@ msgid ""
 "See :ref:`composite-non-sequence`."
 msgstr ""
 
-#: ../../../api/types.rst:363
+#: ../../../api/types.rst:380
 msgid ""
 "The `!factory` callable will be called with the sequence of values from the "
 "composite. If passing the sequence of positional arguments is not suitable "
@@ -802,15 +850,337 @@ msgid ""
 "See :ref:`composite-non-sequence`."
 msgstr ""
 
-#: ../../../api/types.rst:370
+#: ../../../api/types.rst:387
 msgid "the `!make_object` and `!make_sequence` parameters."
 msgstr ""
 
-#: ../../../api/types.rst:377
+#: ../../../api/types.rst:394
+msgid "Catalog types wrappers"
+msgstr ""
+
+#: ../../../api/types.rst:398
+msgid "See :ref:`adapt-catalog` for an introduction."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Lsn:1
+msgid "PostgreSQL LSN (Log Sequence Number)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Lsn:3
+msgid ""
+"Subclass of ``str`` so existing code that receives ``pg_lsn`` as a plain "
+"string continues to work. Ordering operators use integer comparison, which "
+"is correct for LSNs (string ordering is wrong when the hex segments differ "
+"in digit count, e.g. ``\"F/0\"`` vs ``\"10/0\"``)."
+msgstr ""
+
+#: ../../../api/types.rst:402
+msgid ""
+"The LSN, either as a string in the PostgreSQL format (``\"16/B374D848\"``) "
+"or as the integer it represents."
+msgstr ""
+
+#: ../../../api/types.rst:405
+msgid "The object represents a value of the PostgreSQL `pg_lsn`__ type."
+msgstr ""
+
+#: ../../../api/types.rst:409
+msgid ""
+"The object is a `str` whose value is the LSN in the canonical PostgreSQL "
+"representation (uppercase, with no leading zeros). `!int(lsn)` returns its "
+"numeric value."
+msgstr ""
+
+#: ../../../api/types.rst:413
+msgid ""
+"Raise `!ValueError` if a string is not a valid LSN, according to the same "
+"rules of the :sql:`pg_lsn` input function, and `!OverflowError` if a number, "
+"or the result of an operation, is outside the unsigned 64 bits range."
+msgstr ""
+
+#: ../../../api/types.rst:418
+msgid ""
+"Unlike strings, `!Lsn` objects are compared by their numeric value. They can "
+"be compared with strings too, as long as they are valid LSNs:"
+msgstr ""
+
+#: ../../../api/types.rst:421
+msgid ""
+">>> Lsn(\"10/0\") > Lsn(\"F/0\")\n"
+"True\n"
+">>> Lsn(\"10/0\") == \"010/00000000\"\n"
+"True\n"
+">>> Lsn(\"10/0\") > \"foo\"\n"
+"Traceback (most recent call last):\n"
+"...\n"
+"ValueError: invalid Lsn value: 'foo'"
+msgstr ""
+
+#: ../../../api/types.rst:434
+msgid ""
+"The hash of the object is the hash of its canonical string, so only the "
+"canonical string can be used to look up an `!Lsn` used as a `dict` key or as "
+"a `set` member."
+msgstr ""
+
+#: ../../../api/types.rst:438
+msgid "The object supports the same operations available in PostgreSQL:"
+msgstr ""
+
+#: ../../../api/types.rst:440
+msgid "``Lsn - Lsn`` returns the distance in bytes as `!int`;"
+msgstr ""
+
+#: ../../../api/types.rst:441
+msgid "``Lsn + int``, ``int + Lsn``, ``Lsn - int`` return a new `!Lsn`."
+msgstr ""
+
+#: ../../../api/types.rst:443
+msgid ""
+"An `!Lsn` is false if its value is ``0/0`` (the invalid LSN), true otherwise."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Xid:1
+msgid "PostgreSQL transaction identifier (32 bits)."
+msgstr ""
+
+#: ../../../api/types.rst:449 ../../../api/types.rst:477
+msgid ""
+"The transaction identifier, either as a number or as a string of decimal "
+"digits."
+msgstr ""
+
+#: ../../../api/types.rst:452
+msgid "The object represents a value of the PostgreSQL `xid`__ type."
+msgstr ""
+
+#: ../../../api/types.rst:456
+msgid ""
+"The object is a `str` whose value is the decimal representation of the "
+"identifier. `!int(xid)` returns its numeric value."
+msgstr ""
+
+#: ../../../api/types.rst:459
+msgid ""
+"Raise `!ValueError` if a string is not a sequence of decimal digits with no "
+"leading zero, and `!OverflowError` if the number is outside the unsigned 32 "
+"bits range."
+msgstr ""
+
+#: ../../../api/types.rst:463
+msgid ""
+"`!Xid` objects are compared for equality by their numeric value; they can be "
+"compared with strings too. Like in PostgreSQL, they cannot be ordered: "
+"comparison operators other than ``==`` and ``!=`` raise `!TypeError`."
+msgstr ""
+
+#: ../../../api/types.rst:467
+msgid ""
+"An `!Xid` is false if its value is 0 (the invalid transaction identifier), "
+"true otherwise."
+msgstr ""
+
+#: ../../../api/types.rst:472
+msgid ""
+"This object is unrelated to `psycopg.Xid`, which identifies a transaction in "
+"the :ref:`two-phase commit protocol <two-phase-commit>`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Xid8:1
+msgid "PostgreSQL full transaction identifier (64 bits)."
+msgstr ""
+
+#: ../../../api/types.rst:480
+msgid "The object represents a value of the PostgreSQL `xid8`__ type."
+msgstr ""
+
+#: ../../../api/types.rst:484
+msgid ""
+"The object behaves like `Xid`, but the number must be in the unsigned 64 "
+"bits range. Furthermore `!Xid8` objects can be ordered, and they are ordered "
+"by their numeric value. They can be compared with strings too, as long as "
+"they are valid identifiers, otherwise the comparison raises `!ValueError`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Xid8.epoch:1
+msgid "The number of times the 32 bits transaction counter wrapped around."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Xid8.xid:1
+msgid "The 32 bits transaction identifier, without the epoch."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Cid:1
+msgid "PostgreSQL command identifier (32 bits)."
+msgstr ""
+
+#: ../../../api/types.rst:495
+msgid ""
+"The command identifier, either as a number or as a string of decimal digits."
+msgstr ""
+
+#: ../../../api/types.rst:498
+msgid "The object represents a value of the PostgreSQL `cid`__ type."
+msgstr ""
+
+#: ../../../api/types.rst:502
+msgid ""
+"The object behaves like `Xid`: the number must be in the unsigned 32 bits "
+"range and the objects can be compared for equality but not ordered."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Tid:1
+msgid "PostgreSQL tuple identifier: the physical location of a row in a table."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Tid:3
+msgid ""
+"Subclass of ``str`` so existing code that receives ``tid`` as a plain string "
+"continues to work. Ordering operators compare the (block, offset) pair "
+"numerically."
+msgstr ""
+
+#: ../../../api/types.rst:507
+msgid ""
+"The tuple identifier as a string in the PostgreSQL format (``\"(42,7)\"``), "
+"or the block number."
+msgstr ""
+
+#: ../../../api/types.rst:509
+msgid "The position in the block, if `!value` is a block number."
+msgstr ""
+
+#: ../../../api/types.rst:511
+msgid "The object represents a value of the PostgreSQL `tid`__ type."
+msgstr ""
+
+#: ../../../api/types.rst:515
+msgid ""
+"The object is a `str` whose value is the identifier in the PostgreSQL "
+"representation."
+msgstr ""
+
+#: ../../../api/types.rst:518
+msgid ""
+"Raise `!ValueError` if a string is not a valid tuple identifier and `!"
+"OverflowError` if the block number is outside the unsigned 32 bits range or "
+"the offset is outside the unsigned 16 bits range."
+msgstr ""
+
+#: ../../../api/types.rst:522
+msgid ""
+"Unlike strings, `!Tid` objects are compared by block number and offset. They "
+"can be compared with strings too, as long as they are valid identifiers, "
+"otherwise ordering them raises `!ValueError`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Tid.block:1
+msgid "The number of the block containing the row."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Tid.offset:1
+msgid "The position of the row within the block."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.register_catalog_vectors:1
+msgid "Register the adapters to load and dump the catalog vector types."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.register_catalog_vectors:6
+msgid ""
+"After registration, :sql:`int2vector` and :sql:`oidvector` values are loaded "
+"as `Int2Vector` and `OidVector` instead of `!str`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.Int2Vector:1
+msgid "PostgreSQL :sql:`int2vector`: a sequence of 16 bits signed integers."
+msgstr ""
+
+#: ../../../api/types.rst:533 ../../../api/types.rst:552
+msgid "The numbers in the vector."
+msgstr ""
+
+#: ../../../api/types.rst:535
+msgid ""
+"The object represents a value of the PostgreSQL :sql:`int2vector` type, used "
+"in the system catalogs, for instance in `pg_index`__."
+msgstr ""
+
+#: ../../../api/types.rst:540
+msgid ""
+"The object is a `tuple` of `!int`. Raise `!OverflowError` if any item is "
+"outside the signed 16 bits range."
+msgstr ""
+
+#: ../../../api/types.rst:543
+msgid ""
+"Like in PostgreSQL, the objects can be compared for equality but cannot be "
+"ordered: comparison operators other than ``==`` and ``!=`` raise `!"
+"TypeError`."
+msgstr ""
+
+#: ../../../api/types.rst:547
+msgid ""
+"The object is only used to load :sql:`int2vector` values, and can only be "
+"dumped, after calling `register_catalog_vectors()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/catalog.py:docstring
+#: of psycopg.types.catalog.OidVector:1
+msgid "PostgreSQL :sql:`oidvector`: a sequence of 32 bits unsigned integers."
+msgstr ""
+
+#: ../../../api/types.rst:554
+msgid ""
+"The object represents a value of the PostgreSQL :sql:`oidvector` type, used "
+"in the system catalogs, for instance in `pg_index`__."
+msgstr ""
+
+#: ../../../api/types.rst:559
+msgid ""
+"The object is a `tuple` of `!int`. Raise `!OverflowError` if any item is "
+"outside the unsigned 32 bits range."
+msgstr ""
+
+#: ../../../api/types.rst:562
+msgid ""
+"The objects are ordered the same way PostgreSQL does, which is different "
+"from the tuples ordering: shorter vectors sort before longer ones."
+msgstr ""
+
+#: ../../../api/types.rst:565
+msgid ""
+"The object is only used to load :sql:`oidvector` values, and can only be "
+"dumped, after calling `register_catalog_vectors()`."
+msgstr ""
+
+#: ../../../api/types.rst:570
+msgid ""
+"The vector objects are dumped in text format by default (when the ``%s`` "
+"placeholder is used), because the server doesn't accept empty vectors in "
+"binary format: dumping one using the ``%b`` placeholder raises "
+"`~psycopg.DataError`."
+msgstr ""
+
+#: ../../../api/types.rst:579
 msgid "Hstore adapters"
 msgstr ""
 
-#: ../../../api/types.rst:379
+#: ../../../api/types.rst:581
 msgid "See :ref:`adapt-hstore` for details."
 msgstr ""
 
@@ -824,33 +1194,33 @@ msgstr ""
 msgid "The object with the information about the hstore type."
 msgstr ""
 
-#: ../../../api/types.rst:389
+#: ../../../api/types.rst:591
 msgid "Shapely adapters"
 msgstr ""
 
-#: ../../../api/types.rst:391
+#: ../../../api/types.rst:593
 msgid "See :ref:`adapt-shapely` for details."
 msgstr ""
 
-#: ../../../api/types.rst:397
+#: ../../../api/types.rst:599
 msgid "Register Shapely dumpers and loaders."
 msgstr ""
 
-#: ../../../api/types.rst:399
+#: ../../../api/types.rst:601
 msgid ""
 "After invoking this function on an adapter, the queries retrieving PostGIS "
 "geometry objects will return Shapely's shape object instances both in text "
 "and binary mode."
 msgstr ""
 
-#: ../../../api/types.rst:403
+#: ../../../api/types.rst:605
 msgid "Similarly, shape objects can be sent to the database."
 msgstr ""
 
-#: ../../../api/types.rst:405
+#: ../../../api/types.rst:607
 msgid "This requires the Shapely library to be installed."
 msgstr ""
 
-#: ../../../api/types.rst:407
+#: ../../../api/types.rst:609
 msgid "The object with the information about the geometry type."
 msgstr ""

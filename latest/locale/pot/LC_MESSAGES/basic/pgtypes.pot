@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-21 17:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -188,7 +188,7 @@ msgid ""
 msgstr ""
 
 #: ../../../basic/pgtypes.rst:154 ../../../basic/pgtypes.rst:197
-#: ../../../basic/pgtypes.rst:252 ../../../basic/pgtypes.rst:302
+#: ../../../basic/pgtypes.rst:438 ../../../basic/pgtypes.rst:488
 msgid "Example::"
 msgstr ""
 
@@ -263,35 +263,225 @@ msgid ""
 "Multirange([Range('a', 'z', '[)')])"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:224
+#: ../../../basic/pgtypes.rst:223
+msgid "Catalog types adaptation"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:227
+msgid ""
+"PostgreSQL uses some data types mostly in its system catalogs and in its "
+"administration functions. Psycopg provides the wrappers in the "
+"`psycopg.types.catalog` module to work with them. See :ref:`catalog-api` for "
+"the details of the objects."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:234
+msgid ""
+"Values of type :sql:`oid` and :sql:`oid8` are not handled by this module: "
+"they are loaded as Python `!int`. If you need to pass an `!int` to "
+"PostgreSQL as an :sql:`oid` or :sql:`oid8` you can use the "
+"`~psycopg.types.numeric.Oid` and `~psycopg.types.numeric.Oid8` wrappers "
+"(see :ref:`numeric-wrappers`)."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:247
+msgid "LSN"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:249
+msgid ""
+"PostgreSQL `pg_lsn`__ values, representing a position in the write-ahead "
+"log, are converted to `~psycopg.types.catalog.Lsn` objects and back."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:254
+msgid ""
+">>> conn.execute(\"select pg_current_wal_lsn()\").fetchone()[0]\n"
+"Lsn('A/F6A948F0')\n"
+"\n"
+">>> from psycopg.types.catalog import Lsn\n"
+">>> conn.execute(\"select pg_typeof(%s)\", [Lsn(\"16/B374D848\")]).fetchone()"
+"[0]\n"
+"'pg_lsn'"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:263
+msgid ""
+"`!Lsn` is a `str` subclass, so the code that used to receive :sql:`pg_lsn` "
+"values as strings will keep working. However, unlike strings, `!Lsn` objects "
+"compare by position in the log, and support the same arithmetic available in "
+"PostgreSQL: the difference between two `!Lsn` is a number of bytes, and "
+"adding or subtracting a number of bytes results in a new `!Lsn`."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:269
+msgid ""
+">>> lsn = Lsn(\"16/B374D848\")\n"
+">>> lsn > \"F/0\"     # as a string, it would be lesser\n"
+"True\n"
+">>> lsn - Lsn(\"F/0\")\n"
+"33075550280\n"
+">>> lsn + 16\n"
+"Lsn('16/B374D858')"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:288
+msgid "Transaction and command identifiers"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:290
+msgid ""
+"PostgreSQL `transaction and command identifiers`__ (the "
+"types :sql:`xid`, :sql:`xid8`, :sql:`cid`), which you can find for instance "
+"in the `system columns`__ of the tables, are converted to "
+"`~psycopg.types.catalog.Xid`, `~psycopg.types.catalog.Xid8`, "
+"`~psycopg.types.catalog.Cid` objects and back."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:298
+msgid ""
+">>> conn.execute(\"select xmin, cmin from mytable\").fetchone()\n"
+"(Xid('13885464'), Cid('1'))\n"
+"\n"
+">>> conn.execute(\"select pg_current_xact_id()\").fetchone()[0]\n"
+"Xid8('4308852760')"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:306
+msgid ""
+"These objects are `str` subclasses, so the code that used to receive these "
+"values as strings will keep working. `!int(obj)` returns their numeric value."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:309
+msgid ""
+"They only support the same operations available in PostgreSQL: they can all "
+"be compared for equality, but only `!Xid8` can be ordered, and it is ordered "
+"numerically. Trying to order `!Xid` or `!Cid` raises `!TypeError`: the 32 "
+"bits transaction counter wraps around, so a larger :sql:`xid` is not "
+"necessarily a more recent one."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:315
+msgid ""
+">>> from psycopg.types.catalog import Xid, Xid8\n"
+">>> xid8 = Xid8(4308852760)\n"
+">>> xid8.epoch, xid8.xid\n"
+"(1, Xid('13885464'))\n"
+">>> xid8 > \"999\"    # as a string, it would be lesser\n"
+"True\n"
+">>> Xid(10) < Xid(20)\n"
+"Traceback (most recent call last):\n"
+"...\n"
+"TypeError: Xid objects cannot be ordered"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:330
+msgid ""
+"`psycopg.types.catalog.Xid` is not related to `psycopg.Xid`, which "
+"identifies a transaction in the :ref:`two-phase commit protocol <two-phase-"
+"commit>`."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:341
+msgid "Tuple identifiers"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:343
+msgid ""
+"PostgreSQL `tuple identifiers`__ (the type :sql:`tid`), such as the `ctid`__ "
+"system column, are converted to `~psycopg.types.catalog.Tid` objects and "
+"back."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:349
+msgid ""
+">>> tid = conn.execute(\"select ctid from mytable\").fetchone()[0]\n"
+">>> tid\n"
+"Tid('(0,1)')\n"
+">>> tid.block, tid.offset\n"
+"(0, 1)\n"
+"\n"
+">>> from psycopg.types.catalog import Tid\n"
+">>> conn.execute(\"select * from mytable where ctid = %s\", [Tid(0, 1)])"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:360
+msgid ""
+"`!Tid` is a `str` subclass too. Unlike strings, `!Tid` objects are ordered "
+"by their position in the table."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:363
+msgid ""
+">>> Tid(10, 1) > Tid(9, 1)      # as strings, it would be lesser\n"
+"True"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:376
+msgid "Catalog vectors"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:378
+msgid ""
+"PostgreSQL :sql:`int2vector` and :sql:`oidvector` values, which are only "
+"used in the system catalogs (for instance in `pg_index`__), are returned as "
+"strings by default. This is not very practical, but it is the way these "
+"types have always been loaded."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:385
+msgid ""
+"If you prefer to receive them as sequences of numbers, you can call "
+"`~psycopg.types.catalog.register_catalog_vectors()` on the context where you "
+"want to change the behaviour (or globally). The values will then be "
+"converted to `~psycopg.types.catalog.Int2Vector` and "
+"`~psycopg.types.catalog.OidVector` objects, which are `tuple` subclasses, "
+"and back."
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:391
+msgid ""
+">>> query = \"select indkey, indclass from pg_index where indexrelid = "
+"%s::regclass\"\n"
+">>> conn.execute(query, [\"pg_class_relname_nsp_index\"]).fetchone()\n"
+"('2 3', '10028 1981')\n"
+"\n"
+">>> from psycopg.types.catalog import register_catalog_vectors\n"
+">>> register_catalog_vectors(conn)\n"
+">>> conn.execute(query, [\"pg_class_relname_nsp_index\"]).fetchone()\n"
+"(Int2Vector((2, 3)), OidVector((10028, 1981)))"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:410
 msgid "Hstore adaptation"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:226
+#: ../../../basic/pgtypes.rst:412
 msgid ""
 "The |hstore|_ data type is a key-value store embedded in PostgreSQL. It "
 "supports GiST or GIN indexes allowing search by keys or key/value pairs as "
 "well as regular BTree indexes for equality, uniqueness etc."
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:233
+#: ../../../basic/pgtypes.rst:419
 msgid ""
 "Psycopg can convert Python `!dict` objects to and from |hstore| structures. "
 "Only dictionaries with string keys and values are supported. `!None` is also "
 "allowed as a value but not as a key."
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:237
+#: ../../../basic/pgtypes.rst:423
 msgid ""
 "In order to use the |hstore| data type it is necessary to load it into a "
 "database using:"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:240
+#: ../../../basic/pgtypes.rst:426
 msgid "=# CREATE EXTENSION hstore;"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:244
+#: ../../../basic/pgtypes.rst:430
 msgid ""
 "Because |hstore| is distributed as a contrib module, its oid is not well "
 "known, so it is necessary to use `!TypeInfo`\\. "
@@ -301,7 +491,7 @@ msgid ""
 "dict`, in the context where the adapter is registered."
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:254
+#: ../../../basic/pgtypes.rst:440
 msgid ""
 ">>> from psycopg.types import TypeInfo\n"
 ">>> from psycopg.types.hstore import register_hstore\n"
@@ -316,11 +506,11 @@ msgid ""
 "{'foo': 'bar'}"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:274
+#: ../../../basic/pgtypes.rst:460
 msgid "Geometry adaptation using Shapely"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:276
+#: ../../../basic/pgtypes.rst:462
 msgid ""
 "When using the PostGIS_ extension, it can be useful to retrieve geometry_ "
 "values and have them automatically converted to Shapely_ instances. "
@@ -328,19 +518,19 @@ msgid ""
 "conversion happen automatically."
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:282
+#: ../../../basic/pgtypes.rst:468
 msgid ""
 "Psycopg doesn't have a dependency on the ``shapely`` package: you should "
 "install the library as an additional dependency of your project."
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:286
+#: ../../../basic/pgtypes.rst:472
 msgid ""
 "This module is experimental and might be changed in the future according to "
 "users' feedback."
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:294
+#: ../../../basic/pgtypes.rst:480
 msgid ""
 "Since PostGIS is an extension, the :sql:`geometry` type oid is not well "
 "known, so it is necessary to use `!TypeInfo`\\. "
@@ -351,7 +541,7 @@ msgid ""
 "to `!shape` instances, in the context where the adapters are registered."
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:304
+#: ../../../basic/pgtypes.rst:490
 msgid ""
 ">>> from psycopg.types import TypeInfo\n"
 ">>> from psycopg.types.shapely import register_shapely\n"
@@ -371,13 +561,13 @@ msgid ""
 "<shapely.geometry.multipolygon.MultiPolygon object at 0x7fb131f3cd90>"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:321
+#: ../../../basic/pgtypes.rst:507
 msgid ""
 "Notice that, if the geometry adapters are registered on a specific object (a "
 "connection or cursor), other connections and cursors will be unaffected::"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:324
+#: ../../../basic/pgtypes.rst:510
 msgid ""
 ">>> conn2 = psycopg.connect(CONN_STR)\n"
 ">>> conn2.execute(\"\"\"\n"
@@ -389,7 +579,7 @@ msgid ""
 msgstr ""
 
 #: ../../../basic/pgtypes.rst:3 ../../../basic/pgtypes.rst:17
-#: ../../../basic/pgtypes.rst:217
+#: ../../../basic/pgtypes.rst:403
 msgid "Adaptation"
 msgstr ""
 
@@ -399,7 +589,10 @@ msgstr ""
 
 #: ../../../basic/pgtypes.rst:3 ../../../basic/pgtypes.rst:17
 #: ../../../basic/pgtypes.rst:127 ../../../basic/pgtypes.rst:169
-#: ../../../basic/pgtypes.rst:217 ../../../basic/pgtypes.rst:267
+#: ../../../basic/pgtypes.rst:217 ../../../basic/pgtypes.rst:241
+#: ../../../basic/pgtypes.rst:280 ../../../basic/pgtypes.rst:335
+#: ../../../basic/pgtypes.rst:369 ../../../basic/pgtypes.rst:403
+#: ../../../basic/pgtypes.rst:453
 msgid "Data types"
 msgstr ""
 
@@ -420,17 +613,49 @@ msgid "range"
 msgstr ""
 
 #: ../../../basic/pgtypes.rst:217
+msgid "Catalog types"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:241
+msgid "pg_lsn"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:280
+msgid "xid"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:280
+msgid "xid8"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:280
+msgid "cid"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:335
+msgid "tid"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:369
+msgid "int2vector"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:369
+msgid "oidvector"
+msgstr ""
+
+#: ../../../basic/pgtypes.rst:403
 msgid "hstore"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:217
+#: ../../../basic/pgtypes.rst:403
 msgid "dict"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:267
+#: ../../../basic/pgtypes.rst:453
 msgid "geometry"
 msgstr ""
 
-#: ../../../basic/pgtypes.rst:267
+#: ../../../basic/pgtypes.rst:453
 msgid "PostGIS"
 msgstr ""

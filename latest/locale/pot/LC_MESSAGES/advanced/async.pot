@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-21 17:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,7 +42,20 @@ msgid ""
 "other threads."
 msgstr ""
 
-#: ../../../advanced/async.rst:25
+#: ../../../advanced/async.rst:23
+msgid ""
+"The other objects, for instance `Copy`, `Pipeline`, `Transaction`, and the "
+"objects in the `psycopg.pq` module, are not thread-safe either: they should "
+"only be used by the thread that created them."
+msgstr ""
+
+#: ../../../advanced/async.rst:27
+msgid ""
+"`~psycopg_pool.ConnectionPool` objects are thread-safe, and are designed to "
+"hand connections to several threads."
+msgstr ""
+
+#: ../../../advanced/async.rst:32
 msgid ""
 "All the cursors that share the same connection *will also share the same "
 "transaction*. This means that, if a thread starts a transaction, every "
@@ -51,7 +64,7 @@ msgid ""
 "cursors will be in error state until transaction rollback."
 msgstr ""
 
-#: ../../../advanced/async.rst:31
+#: ../../../advanced/async.rst:38
 msgid ""
 "It also means that every cursor will see changes made in the same session by "
 "other cursors, even if the transaction is still uncommitted. This effect "
@@ -59,11 +72,11 @@ msgid ""
 "whether to share a connection or not."
 msgstr ""
 
-#: ../../../advanced/async.rst:38
+#: ../../../advanced/async.rst:45
 msgid "Should you use many cursors or many connections?"
 msgstr ""
 
-#: ../../../advanced/async.rst:40
+#: ../../../advanced/async.rst:47
 msgid ""
 "Query execution and results retrieval on a connection is serialized: only "
 "one cursor at a time will be able to run a query on the same connection (the "
@@ -75,7 +88,7 @@ msgid ""
 "rather than many cursors on the same connection (or a mix of both)."
 msgstr ""
 
-#: ../../../advanced/async.rst:49
+#: ../../../advanced/async.rst:56
 msgid ""
 "Using several connections, however, has an impact on the server's "
 "performance and usually the number of connections that a server can handle "
@@ -83,20 +96,20 @@ msgid ""
 "`max_connections`__ server setting."
 msgstr ""
 
-#: ../../../advanced/async.rst:54
+#: ../../../advanced/async.rst:61
 msgid ""
 "If you want to use more than one connection at a time, but still avoid "
 "creating too many connections and starving the server, you might want to use "
 "a :ref:`connection pool <connection-pools>`."
 msgstr ""
 
-#: ../../../advanced/async.rst:62
+#: ../../../advanced/async.rst:69
 msgid ""
 "*Connections are not process-safe* and cannot be shared across processes, "
 "for instance using the facilities of the `multiprocessing` module."
 msgstr ""
 
-#: ../../../advanced/async.rst:65
+#: ../../../advanced/async.rst:72
 msgid ""
 "If you are using Psycopg in a forking framework (for instance in a web "
 "server that implements concurrency using multiprocessing), you should make "
@@ -105,24 +118,51 @@ msgid ""
 "state."
 msgstr ""
 
-#: ../../../advanced/async.rst:77
+#: ../../../advanced/async.rst:86
+msgid "Free-threaded Python"
+msgstr ""
+
+#: ../../../advanced/async.rst:90
+msgid ""
+"Psycopg supports the `free-threaded build`__ of Python, from Python 3.14. "
+"The binary packages are available for these builds too, and importing the C "
+"implementation doesn't re-enable the GIL."
+msgstr ""
+
+#: ../../../advanced/async.rst:96
+msgid ""
+"The guarantees are the ones described above: connections and connection "
+"pools can be shared among threads, the other objects cannot. The difference "
+"is what happens to a program not respecting these rules: with the GIL, using "
+"a non-thread-safe object from several threads usually results in an "
+"exception or in wrong results; without the GIL it can also crash the "
+"interpreter."
+msgstr ""
+
+#: ../../../advanced/async.rst:104
+msgid ""
+"Free-threading support is to be considered experimental in Psycopg 3.4. "
+"Please `report any problem`__ you might find."
+msgstr ""
+
+#: ../../../advanced/async.rst:115
 msgid "Asynchronous operations"
 msgstr ""
 
-#: ../../../advanced/async.rst:79
+#: ../../../advanced/async.rst:117
 msgid ""
 "Psycopg `Connection` and `Cursor` have counterparts `AsyncConnection` and "
 "`AsyncCursor` supporting an `asyncio` interface."
 msgstr ""
 
-#: ../../../advanced/async.rst:82
+#: ../../../advanced/async.rst:120
 msgid ""
 "The design of the asynchronous objects is pretty much the same as the sync "
 "ones: in order to use them you will only have to scatter the `!await` "
 "keyword here and there."
 msgstr ""
 
-#: ../../../advanced/async.rst:86
+#: ../../../advanced/async.rst:124
 msgid ""
 "async with await psycopg.AsyncConnection.connect(\n"
 "        \"dbname=test user=postgres\") as aconn:\n"
@@ -137,7 +177,7 @@ msgid ""
 "            print(record)"
 msgstr ""
 
-#: ../../../advanced/async.rst:100
+#: ../../../advanced/async.rst:138
 msgid ""
 "An `!AsyncConnection` can be used by several `asyncio.Task` at the same "
 "time. However, as with threads, all the `AsyncCursor` on the same connection "
@@ -145,13 +185,13 @@ msgid ""
 "serialized."
 msgstr ""
 
-#: ../../../advanced/async.rst:108
+#: ../../../advanced/async.rst:146
 msgid ""
 "`AsyncConnection.connect()` performs DNS name resolution in a non-blocking "
 "way."
 msgstr ""
 
-#: ../../../advanced/async.rst:113
+#: ../../../advanced/async.rst:151
 msgid ""
 "Before version 3.1, `AsyncConnection.connect()` may still block on DNS name "
 "resolution. To avoid that you should `set the hostaddr connection "
@@ -159,24 +199,24 @@ msgid ""
 "automatically."
 msgstr ""
 
-#: ../../../advanced/async.rst:123
+#: ../../../advanced/async.rst:161
 msgid ""
 "On Windows, Psycopg is not compatible with the default "
 "`~asyncio.ProactorEventLoop`. Please use a different loop, for instance the "
 "`~asyncio.SelectorEventLoop`. See `asyncio documentation`__ for details."
 msgstr ""
 
-#: ../../../advanced/async.rst:136
+#: ../../../advanced/async.rst:174
 msgid "`!with` async connections"
 msgstr ""
 
-#: ../../../advanced/async.rst:138
+#: ../../../advanced/async.rst:176
 msgid ""
 "As seen in :ref:`the basic usage <usage>`, connections and cursors can act "
 "as context managers, so you can run:"
 msgstr ""
 
-#: ../../../advanced/async.rst:141
+#: ../../../advanced/async.rst:179
 msgid ""
 "with psycopg.connect(\"dbname=test user=postgres\") as conn:\n"
 "    with conn.cursor() as cur:\n"
@@ -185,7 +225,7 @@ msgid ""
 "# the transaction is committed, the connection closed"
 msgstr ""
 
-#: ../../../advanced/async.rst:149
+#: ../../../advanced/async.rst:187
 msgid ""
 "For asynchronous connections it's *almost* what you'd expect, but not quite. "
 "Please note that `~Connection.connect()` and `~Connection.cursor()` *don't "
@@ -195,13 +235,13 @@ msgid ""
 "when required."
 msgstr ""
 
-#: ../../../advanced/async.rst:156
+#: ../../../advanced/async.rst:194
 msgid ""
 "As a consequence you cannot use `!async with connect()`: you have to do it "
 "in two steps instead, as in"
 msgstr ""
 
-#: ../../../advanced/async.rst:159
+#: ../../../advanced/async.rst:197
 msgid ""
 "aconn = await psycopg.AsyncConnection.connect()\n"
 "async with aconn:\n"
@@ -209,33 +249,33 @@ msgid ""
 "        await cur.execute(...)"
 msgstr ""
 
-#: ../../../advanced/async.rst:166
+#: ../../../advanced/async.rst:204
 msgid "which can be condensed into `!async with await`:"
 msgstr ""
 
-#: ../../../advanced/async.rst:168
+#: ../../../advanced/async.rst:206
 msgid ""
 "async with await psycopg.AsyncConnection.connect() as aconn:\n"
 "    async with aconn.cursor() as cur:\n"
 "        await cur.execute(...)"
 msgstr ""
 
-#: ../../../advanced/async.rst:174
+#: ../../../advanced/async.rst:212
 msgid "...but no less than that: you still need to do the double async thing."
 msgstr ""
 
-#: ../../../advanced/async.rst:176
+#: ../../../advanced/async.rst:214
 msgid ""
 "Note that the `AsyncConnection.cursor()` function is not an `!async` "
 "function (it never performs I/O), so you don't need an `!await` on it; as a "
 "consequence you can use the normal `async with` context manager."
 msgstr ""
 
-#: ../../../advanced/async.rst:186
+#: ../../../advanced/async.rst:224
 msgid "Interrupting async operations"
 msgstr ""
 
-#: ../../../advanced/async.rst:188
+#: ../../../advanced/async.rst:226
 msgid ""
 "If a long running operation is interrupted by a Ctrl-C on a normal "
 "connection running in the main thread, the operation will be cancelled and "
@@ -243,7 +283,7 @@ msgid ""
 "with a normal `~Connection.rollback()`."
 msgstr ""
 
-#: ../../../advanced/async.rst:193
+#: ../../../advanced/async.rst:231
 msgid ""
 "An async connection provides similar behavior in that if the async task is "
 "cancelled, any operation on the connection will similarly be cancelled.  "
@@ -253,7 +293,7 @@ msgid ""
 "standard Python `CancelledError`__."
 msgstr ""
 
-#: ../../../advanced/async.rst:200
+#: ../../../advanced/async.rst:238
 msgid ""
 "Remember that cancelling the Python Task does not guarantee that the "
 "operation will not complete, even if the task ultimately exits prematurely "
@@ -262,17 +302,17 @@ msgid ""
 "cancelling the task."
 msgstr ""
 
-#: ../../../advanced/async.rst:206
+#: ../../../advanced/async.rst:244
 msgid ""
 "Previous versions of Psycopg recommended setting up signal handlers to "
 "manually cancel connections.  This should no longer be necessary."
 msgstr ""
 
-#: ../../../advanced/async.rst:218
+#: ../../../advanced/async.rst:256
 msgid "Gevent support"
 msgstr ""
 
-#: ../../../advanced/async.rst:220
+#: ../../../advanced/async.rst:258
 msgid ""
 "Psycopg 3 supports `gevent <https://www.gevent.org/>`__ out of the box. If "
 "the `select` module is found patched by functions such as "
@@ -280,26 +320,26 @@ msgid ""
 "a collaborative way."
 msgstr ""
 
-#: ../../../advanced/async.rst:225
+#: ../../../advanced/async.rst:263
 msgid ""
 "Unlike with `!psycopg2`, using the `!psycogreen` module is not required."
 msgstr ""
 
-#: ../../../advanced/async.rst:232
+#: ../../../advanced/async.rst:270
 msgid ""
 "gevent support was initially accidental, and was accidentally broken in "
 "Psycopg 3.1.4."
 msgstr ""
 
-#: ../../../advanced/async.rst:235
+#: ../../../advanced/async.rst:273
 msgid "gevent is officially supported only starting from Psycopg 3.1.14."
 msgstr ""
 
-#: ../../../advanced/async.rst:246
+#: ../../../advanced/async.rst:284
 msgid "Server messages"
 msgstr ""
 
-#: ../../../advanced/async.rst:248
+#: ../../../advanced/async.rst:286
 msgid ""
 "PostgreSQL can send, together with the query results, `informative "
 "messages`__ about the operation just performed, such as warnings or debug "
@@ -308,7 +348,7 @@ msgid ""
 "because they are reported by :program:`psql`::"
 msgstr ""
 
-#: ../../../advanced/async.rst:254
+#: ../../../advanced/async.rst:292
 msgid ""
 "$ psql\n"
 "=# ROLLBACK;\n"
@@ -316,7 +356,7 @@ msgid ""
 "ROLLBACK"
 msgstr ""
 
-#: ../../../advanced/async.rst:262
+#: ../../../advanced/async.rst:300
 msgid ""
 "Messages can also be sent by the `PL/pgSQL 'RAISE' statement`__ (at a level "
 "lower than EXCEPTION, otherwise the appropriate `DatabaseError` will be "
@@ -324,7 +364,7 @@ msgid ""
 "client_min_messages__ setting."
 msgstr ""
 
-#: ../../../advanced/async.rst:272
+#: ../../../advanced/async.rst:310
 msgid ""
 "By default, the messages received are ignored. If you want to process them "
 "on the client you can use the `Connection.add_notice_handler()` function to "
@@ -335,7 +375,7 @@ msgid ""
 "`~psycopg.Error.diag` attribute of the errors raised by the server:"
 msgstr ""
 
-#: ../../../advanced/async.rst:280
+#: ../../../advanced/async.rst:318
 msgid ""
 ">>> import psycopg\n"
 "\n"
@@ -352,7 +392,17 @@ msgid ""
 "ROLLBACK"
 msgstr ""
 
-#: ../../../advanced/async.rst:297
+#: ../../../advanced/async.rst:333
+msgid ""
+"The messages received while connecting are passed to the first handler added "
+"to the connection."
+msgstr ""
+
+#: ../../../advanced/async.rst:336
+msgid "Previously the messages received while connecting were lost."
+msgstr ""
+
+#: ../../../advanced/async.rst:341
 msgid ""
 "The `!Diagnostic` object received by the callback should not be used after "
 "the callback function terminates, because its data is deallocated after the "
@@ -361,11 +411,11 @@ msgid ""
 "forwarding the whole `!Diagnostic` object."
 msgstr ""
 
-#: ../../../advanced/async.rst:312
+#: ../../../advanced/async.rst:356
 msgid "Asynchronous notifications"
 msgstr ""
 
-#: ../../../advanced/async.rst:314
+#: ../../../advanced/async.rst:358
 msgid ""
 "Psycopg allows asynchronous interaction with other database sessions using "
 "the facilities offered by PostgreSQL commands |LISTEN|_ and |NOTIFY|_. "
@@ -373,41 +423,41 @@ msgid ""
 "form of communication."
 msgstr ""
 
-#: ../../../advanced/async.rst:324
+#: ../../../advanced/async.rst:368
 msgid ""
 "Because of the way transactions interact with notifications (see |NOTIFY|_ "
 "documentation), you should keep the connection in `~Connection.autocommit` "
 "mode if you wish to receive or send notifications in a timely manner."
 msgstr ""
 
-#: ../../../advanced/async.rst:330
+#: ../../../advanced/async.rst:374
 msgid ""
 "You don't need an `AsyncConnection` to handle notifications: a normal "
 "blocking `Connection` is perfectly valid."
 msgstr ""
 
-#: ../../../advanced/async.rst:333
+#: ../../../advanced/async.rst:377
 msgid ""
 "Notifications are received as instances of the `Notify` object. You can "
 "receive notifications using either the :ref:`notifies generator <notifies-"
 "generator>` or a :ref:`notifies handler <notifies-handlers>`."
 msgstr ""
 
-#: ../../../advanced/async.rst:339
+#: ../../../advanced/async.rst:383
 msgid "You should use only one of the two methods to receive notifications."
 msgstr ""
 
-#: ../../../advanced/async.rst:341
+#: ../../../advanced/async.rst:385
 msgid ""
 "Since Psycopg 3.2.10 using the generator and handlers at the same time "
 "raises a runtime warning."
 msgstr ""
 
-#: ../../../advanced/async.rst:348
+#: ../../../advanced/async.rst:392
 msgid "Notifies generator"
 msgstr ""
 
-#: ../../../advanced/async.rst:350
+#: ../../../advanced/async.rst:394
 msgid ""
 "If you are reserving a connection only to receive notifications, the "
 "simplest way to receive them is to consume the `Connection.notifies()` "
@@ -416,13 +466,13 @@ msgid ""
 "only for a certain time or up to a certain number."
 msgstr ""
 
-#: ../../../advanced/async.rst:356
+#: ../../../advanced/async.rst:400
 msgid ""
 "The following example will print notifications and stop when one containing "
 "the ``\"stop\"`` message is received."
 msgstr ""
 
-#: ../../../advanced/async.rst:359
+#: ../../../advanced/async.rst:403
 msgid ""
 "import psycopg\n"
 "conn = psycopg.connect(\"\", autocommit=True)\n"
@@ -435,11 +485,11 @@ msgid ""
 "print(\"there, I stopped\")"
 msgstr ""
 
-#: ../../../advanced/async.rst:371
+#: ../../../advanced/async.rst:415
 msgid "If you run some :sql:`NOTIFY` in a :program:`psql` session:"
 msgstr ""
 
-#: ../../../advanced/async.rst:373
+#: ../../../advanced/async.rst:417
 msgid ""
 "=# NOTIFY mychan, 'hello';\n"
 "NOTIFY\n"
@@ -449,11 +499,11 @@ msgid ""
 "NOTIFY"
 msgstr ""
 
-#: ../../../advanced/async.rst:382
+#: ../../../advanced/async.rst:426
 msgid "You may get output from the Python process such as::"
 msgstr ""
 
-#: ../../../advanced/async.rst:384
+#: ../../../advanced/async.rst:428
 msgid ""
 "Notify(channel='mychan', payload='hello', pid=961823)\n"
 "Notify(channel='mychan', payload='hey', pid=961823)\n"
@@ -461,19 +511,19 @@ msgid ""
 "there, I stopped"
 msgstr ""
 
-#: ../../../advanced/async.rst:391
+#: ../../../advanced/async.rst:435
 msgid ""
 "The behaviour of the notifies generator has changed slightly as problems "
 "were found:"
 msgstr ""
 
-#: ../../../advanced/async.rst:394
+#: ../../../advanced/async.rst:438
 msgid ""
 "Before Psycopg 3.2.4, notifications received between calling :sql:`LISTEN` "
 "and starting the generator were lost."
 msgstr ""
 
-#: ../../../advanced/async.rst:397
+#: ../../../advanced/async.rst:441
 msgid ""
 "Since :ref:`psycopg-3.2.4` such notifications are captured and yielded by "
 "the generator once it is started. However this introduced a leak "
@@ -481,7 +531,7 @@ msgid ""
 "is allocated indefinitely."
 msgstr ""
 
-#: ../../../advanced/async.rst:402
+#: ../../../advanced/async.rst:446
 msgid ""
 "Since :ref:`psycopg-3.2.10` if a handler is registered then notifications "
 "are not captured when the generator is not running. So the behaviour is "
@@ -490,11 +540,11 @@ msgid ""
 "has since been deprecated."
 msgstr ""
 
-#: ../../../advanced/async.rst:412
+#: ../../../advanced/async.rst:456
 msgid "Notifies handlers"
 msgstr ""
 
-#: ../../../advanced/async.rst:414
+#: ../../../advanced/async.rst:458
 msgid ""
 "Alternatively, you can use `~Connection.add_notify_handler()` to register a "
 "callback function, which will be invoked whenever a notification is "
@@ -504,7 +554,7 @@ msgid ""
 "a query."
 msgstr ""
 
-#: ../../../advanced/async.rst:420
+#: ../../../advanced/async.rst:464
 msgid ""
 "conn.add_notify_handler(lambda n: print(f\"got this: {n}\"))\n"
 "\n"
@@ -517,11 +567,11 @@ msgid ""
 "# (1,)"
 msgstr ""
 
-#: ../../../advanced/async.rst:438
+#: ../../../advanced/async.rst:482
 msgid "Detecting disconnections"
 msgstr ""
 
-#: ../../../advanced/async.rst:440
+#: ../../../advanced/async.rst:484
 msgid ""
 "Sometimes it is useful to detect immediately when the connection with the "
 "database is lost. One brutal way to do so is to poll a connection in a loop "
@@ -531,7 +581,7 @@ msgid ""
 "only detect a disconnection with an average delay of half the polling time."
 msgstr ""
 
-#: ../../../advanced/async.rst:447
+#: ../../../advanced/async.rst:491
 msgid ""
 "A more efficient and timely way to detect a server disconnection is to "
 "create an additional connection and wait for a notification from the OS that "
@@ -540,7 +590,7 @@ msgid ""
 "a thread will perform no activity until woken by the OS."
 msgstr ""
 
-#: ../../../advanced/async.rst:453
+#: ../../../advanced/async.rst:497
 msgid ""
 "In a normal (non asyncio) program you can use the `selectors` module. "
 "Because the `!Connection` implements a `~Connection.fileno()` method you can "
@@ -549,7 +599,7 @@ msgid ""
 "to have something else to do too."
 msgstr ""
 
-#: ../../../advanced/async.rst:459
+#: ../../../advanced/async.rst:503
 msgid ""
 "import selectors\n"
 "\n"
@@ -568,13 +618,13 @@ msgid ""
 "        sys.exit(1)"
 msgstr ""
 
-#: ../../../advanced/async.rst:477
+#: ../../../advanced/async.rst:521
 msgid ""
 "In an `asyncio` program you can dedicate a `~asyncio.Task` instead and do "
 "something similar using `~asyncio.loop.add_reader`:"
 msgstr ""
 
-#: ../../../advanced/async.rst:480
+#: ../../../advanced/async.rst:524
 msgid ""
 "import asyncio\n"
 "\n"
@@ -585,7 +635,7 @@ msgid ""
 "while True:\n"
 "    try:\n"
 "        await asyncio.wait_for(ev.wait(), 60.0)\n"
-"    except asyncio.TimeoutError:\n"
+"    except TimeoutError:\n"
 "        continue  # No FD activity detected in one minute\n"
 "\n"
 "    # Activity detected. Is the connection still ok?\n"
@@ -600,42 +650,50 @@ msgstr ""
 msgid "threads"
 msgstr ""
 
-#: ../../../advanced/async.rst:72
+#: ../../../advanced/async.rst:79
+msgid "free-threading"
+msgstr ""
+
+#: ../../../advanced/async.rst:79
+msgid "GIL"
+msgstr ""
+
+#: ../../../advanced/async.rst:110
 msgid "asyncio"
 msgstr ""
 
-#: ../../../advanced/async.rst:131
+#: ../../../advanced/async.rst:169
 msgid "with"
 msgstr ""
 
-#: ../../../advanced/async.rst:181
+#: ../../../advanced/async.rst:219
 msgid "Ctrl-C"
 msgstr ""
 
-#: ../../../advanced/async.rst:213
+#: ../../../advanced/async.rst:251
 msgid "gevent"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:276 ../../../advanced/async.rst:348
 msgid "Asynchronous"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:276 ../../../advanced/async.rst:348
 msgid "Notifications"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:276 ../../../advanced/async.rst:348
 msgid "LISTEN"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:276 ../../../advanced/async.rst:348
 msgid "SQL command"
 msgstr ""
 
-#: ../../../advanced/async.rst:238 ../../../advanced/async.rst:304
+#: ../../../advanced/async.rst:276 ../../../advanced/async.rst:348
 msgid "NOTIFY"
 msgstr ""
 
-#: ../../../advanced/async.rst:433
+#: ../../../advanced/async.rst:477
 msgid "disconnections"
 msgstr ""
