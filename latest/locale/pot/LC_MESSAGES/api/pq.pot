@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-21 17:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -97,7 +97,24 @@ msgid ""
 "``python``, ``c``, or ``binary``."
 msgstr ""
 
-#: ../../../api/pq.rst:67
+#: ../../../api/pq.rst:65
+msgid ""
+"The classes exposed by the module, such as `PGconn` or `PGresult`, are the "
+"ones of the implementation loaded: they are different classes according to "
+"the implementation in use. To declare the type of these objects in your "
+"code, use the protocols that all the implementations follow, which have the "
+"same names in the `!psycopg.pq.abc` module:"
+msgstr ""
+
+#: ../../../api/pq.rst:71
+msgid ""
+"from psycopg import pq\n"
+"\n"
+"def show_host(pgconn: pq.abc.PGconn) -> None:\n"
+"    print(pgconn.host)"
+msgstr ""
+
+#: ../../../api/pq.rst:80
 msgid "Module content"
 msgstr ""
 
@@ -111,7 +128,7 @@ msgstr ""
 msgid "Possible values include ``python``, ``c``, ``binary``."
 msgstr ""
 
-#: ../../../api/pq.rst:71
+#: ../../../api/pq.rst:84
 msgid ""
 "The choice of implementation is automatic but can be forced by setting "
 "the :envvar:`PSYCOPG_IMPL` env var."
@@ -136,7 +153,7 @@ msgid ""
 "Certain features might not be available if the libpq library used is too old."
 msgstr ""
 
-#: ../../../api/pq.rst:77
+#: ../../../api/pq.rst:90
 msgid "the :pq:`PQlibVersion()` function"
 msgstr ""
 
@@ -159,11 +176,11 @@ msgid ""
 "Certain features might not be available if the built version is too old."
 msgstr ""
 
-#: ../../../api/pq.rst:84
+#: ../../../api/pq.rst:97
 msgid "Objects wrapping libpq structures and functions"
 msgstr ""
 
-#: ../../../api/pq.rst:86
+#: ../../../api/pq.rst:99
 msgid ""
 "The objects expose the libpq functions with minimal changes. Their names are "
 "the libpq names in snake case, without the ``PQ`` prefix: for instance "
@@ -171,7 +188,7 @@ msgid ""
 "returned as `!bytes`, numbers and enum values as `!int`."
 msgstr ""
 
-#: ../../../api/pq.rst:91
+#: ../../../api/pq.rst:104
 msgid ""
 "Unlike the libpq functions, the methods raise an exception if the libpq "
 "returns an error code, or if the connection is closed. They also raise "
@@ -202,7 +219,7 @@ msgid ""
 "as `ctypes`."
 msgstr ""
 
-#: ../../../api/pq.rst:101
+#: ../../../api/pq.rst:114
 msgid "Connecting to the database"
 msgstr ""
 
@@ -211,8 +228,10 @@ msgstr ""
 msgid "Open a new connection to the database, in a blocking way."
 msgstr ""
 
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:0
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
-#: of psycopg.pq.pq_ctypes.Conninfo.parse:0
+#: psycopg.pq.pq_ctypes.Conninfo.parse:0
 #: psycopg.pq.pq_ctypes.PGconn.close_portal:0
 #: psycopg.pq.pq_ctypes.PGconn.close_prepared:0
 #: psycopg.pq.pq_ctypes.PGconn.connect:0
@@ -278,7 +297,7 @@ msgstr ""
 #: psycopg.pq.pq_ctypes.PGresult.fmod:0 psycopg.pq.pq_ctypes.PGresult.fname:0
 #: psycopg.pq.pq_ctypes.PGresult.fsize:0 psycopg.pq.pq_ctypes.PGresult.ftable:0
 #: psycopg.pq.pq_ctypes.PGresult.ftablecol:0
-#: psycopg.pq.pq_ctypes.PGresult.get_value:0
+#: psycopg.pq.pq_ctypes.PGresult.get_value:0 ../../../api/pq.rst:0
 msgid "Returns"
 msgstr ""
 
@@ -462,7 +481,7 @@ msgstr ""
 msgid "See :pq:`PQconninfo()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:113
+#: ../../../api/pq.rst:126
 msgid "Connection status"
 msgstr ""
 
@@ -568,7 +587,7 @@ msgid "It is empty if the connection is through a Unix socket."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
-#: of psycopg.pq.PGconn.hostaddr:5
+#: of psycopg.pq.PGconn.hostaddr:5 psycopg.pq.PGresult.memory_size:5
 msgid "if the libpq version is older than 12."
 msgstr ""
 
@@ -642,6 +661,53 @@ msgstr ""
 msgid ""
 "the encoding to decode the message with. By default, the connection client "
 "encoding."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_error_verbosity:1
+msgid "Set the verbosity of the error messages returned by the connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_error_verbosity:3
+msgid "the verbosity to use."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_error_verbosity:4
+msgid "the previous verbosity."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_error_context_visibility:5
+#: psycopg.pq.pq_ctypes.PGconn.set_error_verbosity:5
+msgid "if the connection is closed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_error_verbosity:7
+msgid "See :pq:`PQsetErrorVerbosity()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_error_context_visibility:1
+msgid "Set when the context field is included in the error messages."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_error_context_visibility:3
+#: psycopg.pq.pq_ctypes.PGresult.verbose_error_message:4
+msgid "when to include the context field."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_error_context_visibility:4
+msgid "the previous visibility."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.set_error_context_visibility:7
+msgid "See :pq:`PQsetErrorContextVisibility()` for details."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
@@ -758,7 +824,41 @@ msgstr ""
 msgid "See :pq:`PQsslInUse()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:144
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.ssl_attribute:1
+msgid "Return an SSL attribute of the connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.ssl_attribute:3
+msgid ""
+"the attribute name, for instance ``b\"cipher\"`` or ``b\"protocol\"``. "
+"`ssl_attribute_names` lists the names libpq reports for this connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.ssl_attribute:6
+msgid ""
+"the value of the attribute, or `!None` if the connection is not encrypted or "
+"the name is not known."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.ssl_attribute:9
+msgid "See :pq:`PQsslAttribute()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.ssl_attribute_names:1
+msgid "The SSL attribute names available for `ssl_attribute()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGconn.ssl_attribute_names:3
+msgid "See :pq:`PQsslAttributeNames()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:172
 msgid "Executing commands"
 msgstr ""
 
@@ -960,6 +1060,7 @@ msgstr ""
 #: psycopg.pq.pq_ctypes.PGconn.close_prepared:8
 #: psycopg.pq.pq_ctypes.PGconn.send_close_portal:6
 #: psycopg.pq.pq_ctypes.PGconn.send_close_prepared:6
+#: psycopg.pq.pq_ctypes.PGconn.send_pipeline_sync:8
 #: psycopg.pq.pq_ctypes.PGconn.set_chunked_rows_mode:8
 msgid "if the libpq version is older than 17."
 msgstr ""
@@ -1009,7 +1110,7 @@ msgstr ""
 msgid "See :pq:`PQencryptPasswordConn` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:157
+#: ../../../api/pq.rst:185
 msgid ""
 ">>> enc = conn.info.encoding\n"
 ">>> encrypted = conn.pgconn.encrypt_password(password.encode(enc), "
@@ -1032,7 +1133,7 @@ msgstr ""
 msgid "See :pq:`PQchangePassword` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:166
+#: ../../../api/pq.rst:194
 msgid "Asynchronous command processing"
 msgstr ""
 
@@ -1295,7 +1396,7 @@ msgstr ""
 msgid "See :pq:`PQsetChunkedRowsMode()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:184
+#: ../../../api/pq.rst:212
 msgid "Pipeline mode"
 msgstr ""
 
@@ -1346,6 +1447,24 @@ msgid "if the connection is not in pipeline mode or if sync failed."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_pipeline_sync:1
+msgid "Mark a synchronization point in a pipeline without flushing."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_pipeline_sync:3
+msgid ""
+"Unlike `pipeline_sync()`, the Sync message is not flushed to the server: the "
+"caller must call `flush()` to send it."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGconn.send_pipeline_sync:6
+msgid ""
+"if the connection is not in pipeline mode or if sending the sync failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.PGconn.send_flush_request:1
 msgid "Send a request for the server to flush its output buffer."
 msgstr ""
@@ -1355,7 +1474,7 @@ msgstr ""
 msgid "if the flush request failed."
 msgstr ""
 
-#: ../../../api/pq.rst:192
+#: ../../../api/pq.rst:224
 msgid "Canceling commands"
 msgstr ""
 
@@ -1379,29 +1498,29 @@ msgstr ""
 msgid "See :pq:`PQgetCancel` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:197
+#: ../../../api/pq.rst:229
 msgid "Notices and notifications"
 msgstr ""
 
-#: ../../../api/pq.rst:201
+#: ../../../api/pq.rst:233
 msgid "A function called when the server sends a notice or warning."
 msgstr ""
 
-#: ../../../api/pq.rst:203
+#: ../../../api/pq.rst:235
 msgid ""
 "The function receives a `PGresult` with the notice, whose fields can be read "
 "with `~PGresult.error_field()`."
 msgstr ""
 
-#: ../../../api/pq.rst:206
+#: ../../../api/pq.rst:238
 msgid ":pq:`PQsetNoticeReceiver()`"
 msgstr ""
 
-#: ../../../api/pq.rst:211
+#: ../../../api/pq.rst:243
 msgid "A function called when a notification is received."
 msgstr ""
 
-#: ../../../api/pq.rst:213
+#: ../../../api/pq.rst:245
 msgid ""
 "The `!PGconn` methods don't call it: Psycopg calls it for each notification "
 "received while it waits for the results of a command. Otherwise, use "
@@ -1430,7 +1549,7 @@ msgstr ""
 msgid "See :pq:`PQnotifies()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:220
+#: ../../../api/pq.rst:252
 msgid "COPY operations"
 msgstr ""
 
@@ -1515,7 +1634,7 @@ msgstr ""
 msgid "See :pq:`PQgetCopyData()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:226
+#: ../../../api/pq.rst:258
 msgid "Tracing"
 msgstr ""
 
@@ -1554,7 +1673,7 @@ msgstr ""
 msgid "See :pq:`PQuntrace` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:231
+#: ../../../api/pq.rst:263
 msgid ""
 ">>> conn.pgconn.trace(sys.stderr.fileno())\n"
 ">>> conn.pgconn.set_trace_flags(pq.Trace.SUPPRESS_TIMESTAMPS | "
@@ -1605,7 +1724,7 @@ msgstr ""
 msgid "See :pq:`PQclear()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:261
+#: ../../../api/pq.rst:293
 msgid "Result status"
 msgstr ""
 
@@ -1669,7 +1788,27 @@ msgstr ""
 msgid "See :pq:`PQresultErrorField()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:268
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.verbose_error_message:1
+msgid "Return the error message of the result, formatted as requested."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.verbose_error_message:3
+msgid "the verbosity of the message."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.verbose_error_message:6
+msgid "If the result is not an error, the message says so."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.verbose_error_message:8
+msgid "See :pq:`PQresultVerboseErrorMessage()` for details."
+msgstr ""
+
+#: ../../../api/pq.rst:303
 msgid "Retrieving query results"
 msgstr ""
 
@@ -1691,6 +1830,21 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
 #: of psycopg.pq.PGresult.nfields:3
 msgid "See :pq:`PQnfields()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.memory_size:1
+msgid "The space in bytes allocated by the libpq for the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.memory_size:3
+msgid "It is 0 if the result was cleared."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PGresult.memory_size:8
+msgid "See :pq:`PQresultMemorySize()` for details."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
@@ -1873,7 +2027,7 @@ msgstr ""
 msgid "See :pq:`PQparamtype()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:284
+#: ../../../api/pq.rst:323
 msgid "Other command results"
 msgstr ""
 
@@ -1916,7 +2070,7 @@ msgstr ""
 msgid "See :pq:`PQoidValue()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:290
+#: ../../../api/pq.rst:329
 msgid "Building results"
 msgstr ""
 
@@ -1945,6 +2099,65 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
 #: of psycopg.pq.pq_ctypes.PGresult.set_attributes:9
 msgid "See :pq:`PQsetResultAttrs()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_value:1
+msgid "Set the value of a field of the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_value:3
+msgid ""
+"A `!row_number` equal to `ntuples` adds a row. The columns must have been "
+"set already, for instance with `set_attributes()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_value:6
+msgid ""
+"the value in the format of the column, or `!None` to set an SQL :sql:`NULL`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_value:8
+msgid ""
+"if setting the value failed, for instance if the row or the column number is "
+"out of range."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.set_value:11
+msgid "See :pq:`PQsetvalue()` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.copy:1
+msgid "Return a copy of the result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.copy:3
+msgid ""
+"The copy is always in `~ExecStatus.TUPLES_OK` status and has no error "
+"message, but it keeps the command status."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.copy:6
+msgid ""
+"what to copy from the result, for instance ``CopyResultFlag.ATTRS | "
+"CopyResultFlag.TUPLES``."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.copy:8
+msgid "if the copy failed."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
+#: of psycopg.pq.pq_ctypes.PGresult.copy:10
+msgid "See :pq:`PQcopyResult()` for details."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/pq_ctypes.py:docstring
@@ -2233,7 +2446,356 @@ msgstr ""
 msgid "See :pq:`PQcancel()` for details."
 msgstr ""
 
-#: ../../../api/pq.rst:317
+#: ../../../api/pq.rst:365
+msgid "Authentication data hooks"
+msgstr ""
+
+#: ../../../api/pq.rst:369
+msgid ""
+"These objects allow a Python program to give the libpq what it needs to "
+"authenticate using OAuth: see :ref:`oauth` for an introduction and examples. "
+"They require the libpq 18 or newer: you can use "
+"`Capabilities.has_oauth_hook() <psycopg.Capabilities.has_oauth_hook>` to "
+"check for it."
+msgstr ""
+
+#: ../../../api/pq.rst:375
+msgid "An *authentication data hook* is a callable with the signature:"
+msgstr ""
+
+#: ../../../api/pq.rst:380
+msgid ""
+"What the libpq needs: an instance of one of the classes below. Use `!"
+"isinstance()` to tell the requests apart, and ignore the ones you don't "
+"know: the libpq may add new ones in the future."
+msgstr ""
+
+#: ../../../api/pq.rst:384
+msgid "The connection being authenticated."
+msgstr ""
+
+#: ../../../api/pq.rst:385
+msgid "`!True` if the request was handled, `!False` to leave it to the libpq."
+msgstr ""
+
+#: ../../../api/pq.rst:388
+msgid ""
+"Any exception raised makes the authentication fail: the connection attempt "
+"raises `~psycopg.OperationalError`. The exception is discarded, without "
+"logging or reporting it: the hook should log what it needs and, with the "
+"libpq 19 and newer, it can set the `~OAuthBearerRequestV2.error` of the "
+"request to report the reason in the message of the exception raised on the "
+"failed connection."
+msgstr ""
+
+#: ../../../api/pq.rst:395
+msgid ""
+"There is one hook for the whole process, set by `set_auth_data_hook()` and "
+"called for every connection. If no hook is set, or if the hook returns `!"
+"False`, the request is handled as if Psycopg had no hook: by the libpq "
+"default, or by the hook installed in the libpq, before Psycopg's one, by "
+"another library in the process."
+msgstr ""
+
+#: ../../../api/pq.rst:401
+msgid ""
+"The hook is called in the thread making the connection, while the libpq is "
+"connecting, so:"
+msgstr ""
+
+#: ../../../api/pq.rst:404
+msgid ""
+"it may read the attributes of `!pgconn` (`~PGconn.info`, `~PGconn.host`, "
+"`~PGconn.user`...) but it must not perform operations on it, such as closing "
+"it or polling it: the libpq is in the middle of using it and the process "
+"would likely crash;"
+msgstr ""
+
+#: ../../../api/pq.rst:408
+msgid ""
+"it must not block, if the connection is async: see "
+"`OAuthBearerRequest.set_async()`;"
+msgstr ""
+
+#: ../../../api/pq.rst:410
+msgid ""
+"it shouldn't keep a reference to `!pgconn`. It can keep the request, which "
+"remains valid until the libpq is done with it."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.set_auth_data_hook:1
+msgid ""
+"Set the authentication data hook, called for every connection in the process."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.set_auth_data_hook:4
+msgid "The function to call, or `!None` to remove the current hook."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.set_auth_data_hook:6
+msgid ""
+"The function replaces the hook previously set: use `get_auth_data_hook()` "
+"before setting yours, and call the previous hook for the requests you don't "
+"handle, if you want to play well with other libraries. See :ref:`oauth-"
+"global-hook`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.set_auth_data_hook:11
+msgid ""
+"Raise `~psycopg.NotSupportedError` if the libpq version is less than 18."
+msgstr ""
+
+#: ../../../api/pq.rst:415
+msgid "The :pq:`PQsetAuthDataHook()` libpq function."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.get_auth_data_hook:1
+msgid "Return the authentication data hook, `!None` if none is set."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.get_auth_data_hook:3
+msgid ""
+"Only the hook set by `set_auth_data_hook()` is returned, not the libpq "
+"default one."
+msgstr ""
+
+#: ../../../api/pq.rst:419
+msgid "The :pq:`PQgetAuthDataHook()` libpq function."
+msgstr ""
+
+#: ../../../api/pq.rst:422
+msgid "The requests passed to the hook are instances of the following classes:"
+msgstr ""
+
+#: ../../../api/pq.rst:426
+msgid ""
+"`AuthDataRequest`\n"
+"\\|__ `PromptOAuthDevice`           the user must authorize the device\n"
+"\\|__ `OAuthBearerRequest`          a token is needed\n"
+"    \\|__ `OAuthBearerRequestV2`    a token is needed (libpq 19 and newer)"
+msgstr ""
+
+#: ../../../api/pq.rst:431
+msgid ""
+"The requests are passed to the hook as the libpq makes them. When it needs a "
+"token, the libpq 18 makes an `OAuthBearerRequest`. The libpq 19 makes an "
+"`OAuthBearerRequestV2` first and, if the hook returns `!False`, it calls the "
+"hook again with an `OAuthBearerRequest`, before falling back on its default."
+msgstr ""
+
+#: ../../../api/pq.rst:436
+msgid ""
+":ref:`The OAuth requests <oauth-requests>`, for when the libpq makes each of "
+"them."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.AuthDataRequest:1
+msgid "The base class of the requests passed to an authentication data hook."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.AuthDataRequest.auth_data_type:1
+msgid "The type of data requested, as the libpq identifies it."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PromptOAuthDevice:1
+msgid "The request to show a device authorization prompt to the user."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PromptOAuthDevice:3
+msgid ""
+"It is made by the device authorization flow implemented by the libpq, when "
+"the user must visit a web page to authorize the connection. The hook should "
+"show the information to the user and return `!True`, without waiting. If the "
+"hook doesn't return `!True` the libpq prints a message on stderr. "
+"See :ref:`oauth-device-prompt`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.PromptOAuthDevice:9
+msgid ""
+"The request is synchronous only: unlike `OAuthBearerRequest` it has no `!"
+"set_async()`, so the hook must not block, if the connection is async."
+msgstr ""
+
+#: ../../../api/pq.rst:447
+msgid ""
+"The `PGpromptOAuthDevice`__ libpq structure, passed with a `!"
+"PQAUTHDATA_PROMPT_OAUTH_DEVICE` request."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.PromptOAuthDevice.verification_uri:1
+msgid "The address the user must visit."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.PromptOAuthDevice.user_code:1
+msgid "The code the user must enter in the page."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.PromptOAuthDevice.verification_uri_complete:1
+msgid ""
+"An address including the code, if the provider offers one: suitable for a "
+"link, or a QR code."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.PromptOAuthDevice.expires_in:1
+msgid "The number of seconds the user has to complete the authorization."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.OAuthBearerRequest:1
+msgid "The request for an OAuth bearer token."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.OAuthBearerRequest:3
+msgid ""
+"The hook either sets the `token` and returns `!True`, or, if the token can't "
+"be obtained without blocking, calls `set_async()` and returns `!True`. "
+"See :ref:`oauth-hook` and :ref:`oauth-async`."
+msgstr ""
+
+#: ../../../api/pq.rst:460
+msgid ""
+"The `PGoauthBearerRequest`__ libpq structure, passed with a `!"
+"PQAUTHDATA_OAUTH_BEARER_TOKEN` request."
+msgstr ""
+
+#: ../../../api/pq.rst:465
+msgid ""
+"The libpq 19 and newer make this request only if the hook didn't handle an "
+"`OAuthBearerRequestV2`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.OAuthBearerRequest.openid_configuration:1
+msgid "The URL of the OAuth discovery document of the provider."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.OAuthBearerRequest.scope:1
+msgid "The space-separated scopes required by the server, if known."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.OAuthBearerRequest.token:1
+msgid "The bearer token to send to the server, to be set by the hook."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:1
+msgid "Declare that the token will be available later."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:3
+msgid ""
+"A function called by the libpq to check if the token is available. It must "
+"not block."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:5
+msgid ""
+"A function called when the libpq doesn't need the request anymore, whether a "
+"token was provided or not."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:8
+msgid "Both functions receive the connection being authenticated."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:10
+msgid ""
+"After the hook returns `!True`, the libpq calls `!poll()`, which must return:"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:13
+msgid "`~PollingStatus.OK`, after setting the `token`;"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:14
+msgid ""
+"`~PollingStatus.READING` or `~PollingStatus.WRITING`, after setting "
+"`altsock` to a socket: `!poll()` will be called again when the socket is "
+"readable, or writable;"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:17
+msgid ""
+"`~PollingStatus.FAILED` if the token can't be obtained. Raising an exception "
+"has the same effect."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/_auth.py:docstring
+#: of psycopg.pq._auth.OAuthBearerRequest.set_async:20
+msgid ""
+"`!cleanup()` might be called while the connection is being closed, or "
+"finalized."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.OAuthBearerRequest.altsock:1
+msgid ""
+"The file descriptor of the socket to wait for, when `!poll()` returns `!"
+"READING` or `!WRITING`. The connection is waited on this socket instead of "
+"on its own one."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.OAuthBearerRequestV2:1
+msgid ""
+"The request for an OAuth bearer token made by the libpq 19 and newer: an "
+"`OAuthBearerRequest` with the following additions."
+msgstr ""
+
+#: ../../../api/pq.rst:477
+msgid ""
+"You can use `Capabilities.has_oauth_hook_v2() "
+"<psycopg.Capabilities.has_oauth_hook_v2>` to check if the libpq makes this "
+"type of request."
+msgstr ""
+
+#: ../../../api/pq.rst:481
+msgid ""
+"The `PGoauthBearerRequestV2`__ libpq structure, passed with a `!"
+"PQAUTHDATA_OAUTH_BEARER_TOKEN_V2` request."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.OAuthBearerRequestV2.issuer:1
+msgid ""
+"The identifier of the provider, as in the ``oauth_issuer`` connection "
+"parameter."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/sphinx/ext/autodoc/_sentinels.py:docstring
+#: of psycopg.pq.OAuthBearerRequestV2.error:1
+msgid ""
+"A message describing why a token couldn't be obtained, which the hook may "
+"set before failing, raising an exception. The libpq includes it in the "
+"message of the exception raised on the failed connection."
+msgstr ""
+
+#: ../../../api/pq.rst:491
 msgid "Data structures"
 msgstr ""
 
@@ -2356,7 +2918,7 @@ msgstr ""
 msgid "The type modifier of the column. See `PGresult.fmod()`."
 msgstr ""
 
-#: ../../../api/pq.rst:330
+#: ../../../api/pq.rst:504
 msgid "Enumerations"
 msgstr ""
 
@@ -2365,7 +2927,7 @@ msgstr ""
 msgid "Current status of the connection."
 msgstr ""
 
-#: ../../../api/pq.rst:335
+#: ../../../api/pq.rst:509
 msgid ""
 "There are other values in this enum, but only `OK` and `BAD` are seen after "
 "a connection has been established. Other statuses might only be seen during "
@@ -2373,7 +2935,7 @@ msgid ""
 "expected to be returned by `PGcancelConn.status`."
 msgstr ""
 
-#: ../../../api/pq.rst:340
+#: ../../../api/pq.rst:514
 msgid ":pq:`PQstatus()` and :pq:`PQcancelStatus()` return this value."
 msgstr ""
 
@@ -2397,7 +2959,7 @@ msgstr ""
 msgid "If ``READING`` or ``WRITING``, you may select before polling again."
 msgstr ""
 
-#: ../../../api/pq.rst:346
+#: ../../../api/pq.rst:520
 msgid ":pq:`PQconnectPoll` for a description of these states."
 msgstr ""
 
@@ -2426,7 +2988,7 @@ msgstr ""
 msgid "The transaction status of a connection."
 msgstr ""
 
-#: ../../../api/pq.rst:352
+#: ../../../api/pq.rst:526
 msgid ":pq:`PQtransactionStatus` for a description of these states."
 msgstr ""
 
@@ -2460,7 +3022,7 @@ msgstr ""
 msgid "The status of a command."
 msgstr ""
 
-#: ../../../api/pq.rst:358
+#: ../../../api/pq.rst:532
 msgid ":pq:`PQresultStatus` for a description of these states."
 msgstr ""
 
@@ -2571,7 +3133,7 @@ msgstr ""
 msgid "Pipeline mode status of the libpq connection."
 msgstr ""
 
-#: ../../../api/pq.rst:364
+#: ../../../api/pq.rst:538
 msgid ":pq:`PQpipelineStatus` for a description of these states."
 msgstr ""
 
@@ -2620,7 +3182,7 @@ msgstr ""
 msgid "Fields in an error report."
 msgstr ""
 
-#: ../../../api/pq.rst:374
+#: ../../../api/pq.rst:548
 msgid ""
 ":pq:`PQresultErrorField` for a description of these values, or the "
 "attributes of `~psycopg.errors.Diagnostic`, which expose them."
@@ -2720,11 +3282,105 @@ msgid "The name of the source-code function reporting the error."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ErrorVerbosity:1
+msgid "Enum representing the verbosity of the error messages."
+msgstr ""
+
+#: ../../../api/pq.rst:557
+msgid ":pq:`PQsetErrorVerbosity` for a description of these values."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ErrorVerbosity.TERSE:1
+msgid "Only severity, primary text, and position."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ErrorVerbosity.DEFAULT:1
+msgid "Also detail, hint, or context fields."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ErrorVerbosity.VERBOSE:1
+msgid "All the available fields."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ErrorVerbosity.SQLSTATE:1
+msgid "Only the error severity and the SQLSTATE error code (libpq >= 12)."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ContextVisibility:1
+msgid "Enum representing when to include the context field in error messages."
+msgstr ""
+
+#: ../../../api/pq.rst:565
+msgid ":pq:`PQsetErrorContextVisibility` for a description of these values."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ContextVisibility.NEVER:1
+msgid "Never include the context field."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ContextVisibility.ERRORS:1
+msgid "Include the context field in errors, but not in notices or warnings."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.ContextVisibility.ALWAYS:1
+msgid "Always include the context field."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.AuthData:1
+msgid ""
+"The type of data requested to an :ref:`authentication data hook <pq-auth-"
+"data>`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.AuthData:4
+msgid ""
+"It is usually found as the `AuthDataRequest.auth_data_type` attribute of the "
+"request received by the hook."
+msgstr ""
+
+#: ../../../api/pq.rst:574
+msgid "The `PGauthData`__ libpq enum."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.AuthData.PROMPT_OAUTH_DEVICE:1
+msgid ""
+"The user must visit a device authorization URL: a `PromptOAuthDevice` "
+"request."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.AuthData.OAUTH_BEARER_TOKEN:1
+msgid ""
+"The server requests an OAuth bearer token: an `OAuthBearerRequest`, from the "
+"libpq 18."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.AuthData.OAUTH_BEARER_TOKEN_V2:1
+msgid ""
+"The server requests an OAuth bearer token: an `OAuthBearerRequestV2`, from "
+"the libpq 19 and newer, which makes available the "
+"`~OAuthBearerRequestV2.issuer` and receives the "
+"`~OAuthBearerRequestV2.error`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
 #: of psycopg.pq.Ping:1
 msgid "Response from a ping attempt."
 msgstr ""
 
-#: ../../../api/pq.rst:381
+#: ../../../api/pq.rst:583
 msgid ":pq:`PQpingParams` for a description of these values."
 msgstr ""
 
@@ -2753,7 +3409,7 @@ msgstr ""
 msgid "Enum to control tracing of the client/server communication."
 msgstr ""
 
-#: ../../../api/pq.rst:386
+#: ../../../api/pq.rst:589
 msgid ":pq:`PQsetTraceFlags` for a description of these values."
 msgstr ""
 
@@ -2765,6 +3421,40 @@ msgstr ""
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
 #: of psycopg.pq.Trace.REGRESS_MODE:1
 msgid "Redact some fields, e.g. OIDs, from messages."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.CopyResultFlag:1
+msgid "Enum to choose what `PGresult.copy()` copies from the source result."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.CopyResultFlag:3
+msgid "The values can be combined with ``|``."
+msgstr ""
+
+#: ../../../api/pq.rst:597
+msgid ":pq:`PQcopyResult` for a description of these values."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.CopyResultFlag.ATTRS:1
+msgid "Copy the description of the columns."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.CopyResultFlag.TUPLES:1
+msgid "Copy the rows. It implies `!ATTRS`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.CopyResultFlag.EVENTS:1
+msgid "Copy the result's event procedures."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/pq/__init__.py:docstring
+#: of psycopg.pq.CopyResultFlag.NOTICEHOOKS:1
+msgid "Copy the notice hooks."
 msgstr ""
 
 #: ../../../api/pq.rst:6

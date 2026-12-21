@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-21 17:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -337,7 +337,27 @@ msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_capabilities.py:docstring
 #: of psycopg._capabilities.Capabilities.has_full_protocol_version:6
+#: ../../../api/objects.rst:162
 msgid "The feature requires libpq 18.0 or greater."
+msgstr ""
+
+#: ../../../api/objects.rst:159
+msgid ""
+"Check if the :ref:`authentication data hooks <pq-auth-data>`, used "
+"for :ref:`OAuth authentication <oauth>`, are implemented."
+msgstr ""
+
+#: ../../../api/objects.rst:168
+msgid ""
+"Check if the libpq makes the newer version of the OAuth token request to "
+"the :ref:`authentication data hooks <pq-auth-data>` "
+"(`~pq.OAuthBearerRequestV2`), which provides the "
+"`~pq.OAuthBearerRequestV2.issuer` and reports the "
+"`~pq.OAuthBearerRequestV2.error` set by the hook."
+msgstr ""
+
+#: ../../../api/objects.rst:174
+msgid "The feature requires libpq 19.0 or greater."
 msgstr ""
 
 #: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_capabilities.py:docstring
@@ -398,7 +418,7 @@ msgstr ""
 msgid "The feature requires libpq 17.0 or greater."
 msgstr ""
 
-#: ../../../api/objects.rst:169
+#: ../../../api/objects.rst:190
 msgid ""
 "The `!cancel_safe()` method is implemented anyway, but it will use the "
 "legacy :pq:`PQcancel` implementation."
@@ -416,21 +436,21 @@ msgstr ""
 msgid "Check if the `pq.PGconn.send_close_prepared()` method is implemented."
 msgstr ""
 
-#: ../../../api/objects.rst:175
+#: ../../../api/objects.rst:196
 msgid ":ref:`pgbouncer`"
 msgstr ""
 
-#: ../../../api/objects.rst:179
+#: ../../../api/objects.rst:200
 msgid "The description `Column` object"
 msgstr ""
 
-#: ../../../api/objects.rst:183
+#: ../../../api/objects.rst:204
 msgid ""
 "An object describing a column of data from a database result, `as described "
 "by the DBAPI`__, so it can also be unpacked as a 7-item tuple."
 msgstr ""
 
-#: ../../../api/objects.rst:186
+#: ../../../api/objects.rst:207
 msgid "The object is returned by `Cursor.description`."
 msgstr ""
 
@@ -476,7 +496,7 @@ msgstr ""
 msgid "The number of digits after the decimal point if available."
 msgstr ""
 
-#: ../../../api/objects.rst:203
+#: ../../../api/objects.rst:224
 msgid "Notifications"
 msgstr ""
 
@@ -485,27 +505,27 @@ msgstr ""
 msgid "An asynchronous notification received from the database."
 msgstr ""
 
-#: ../../../api/objects.rst:207
+#: ../../../api/objects.rst:228
 msgid "The object is usually returned by `Connection.notifies()`."
 msgstr ""
 
-#: ../../../api/objects.rst:211
+#: ../../../api/objects.rst:232
 msgid "The name of the channel on which the notification was received."
 msgstr ""
 
-#: ../../../api/objects.rst:215
+#: ../../../api/objects.rst:236
 msgid "The message attached to the notification."
 msgstr ""
 
-#: ../../../api/objects.rst:219
+#: ../../../api/objects.rst:240
 msgid "The PID of the backend process which sent the notification."
 msgstr ""
 
-#: ../../../api/objects.rst:223
+#: ../../../api/objects.rst:244
 msgid "Pipeline-related objects"
 msgstr ""
 
-#: ../../../api/objects.rst:225
+#: ../../../api/objects.rst:246
 msgid "See :ref:`pipeline-mode` for details."
 msgstr ""
 
@@ -514,7 +534,7 @@ msgstr ""
 msgid "Handler for (sync) connection in pipeline mode."
 msgstr ""
 
-#: ../../../api/objects.rst:229
+#: ../../../api/objects.rst:250
 msgid "This object is returned by `Connection.pipeline()`."
 msgstr ""
 
@@ -537,15 +557,15 @@ msgstr ""
 msgid "Handler for (async) connection in pipeline mode."
 msgstr ""
 
-#: ../../../api/objects.rst:237
+#: ../../../api/objects.rst:258
 msgid "This object is returned by `AsyncConnection.pipeline()`."
 msgstr ""
 
-#: ../../../api/objects.rst:243
+#: ../../../api/objects.rst:264
 msgid "Transaction-related objects"
 msgstr ""
 
-#: ../../../api/objects.rst:245
+#: ../../../api/objects.rst:266
 msgid "See :ref:`transactions` for details about these objects."
 msgstr ""
 
@@ -554,12 +574,12 @@ msgstr ""
 msgid "Enum representing the isolation level for a transaction."
 msgstr ""
 
-#: ../../../api/objects.rst:250
+#: ../../../api/objects.rst:271
 msgid ""
 "The value is usually used with the `Connection.isolation_level` property."
 msgstr ""
 
-#: ../../../api/objects.rst:252
+#: ../../../api/objects.rst:273
 msgid ""
 "Check the PostgreSQL documentation for a description of the effects of the "
 "different `levels of transaction isolation`__."
@@ -617,11 +637,11 @@ msgstr ""
 msgid "The connection the object is managing."
 msgstr ""
 
-#: ../../../api/objects.rst:264
+#: ../../../api/objects.rst:285
 msgid "The current status of the transaction."
 msgstr ""
 
-#: ../../../api/objects.rst:268
+#: ../../../api/objects.rst:289
 msgid "See :ref:`transaction-status` for more details and examples."
 msgstr ""
 
@@ -631,7 +651,7 @@ msgid ""
 "Returned by `AsyncConnection.transaction()` to handle a transaction block."
 msgstr ""
 
-#: ../../../api/objects.rst:273
+#: ../../../api/objects.rst:294
 msgid "The class differs from `Transaction` in the following details:"
 msgstr ""
 
@@ -697,21 +717,21 @@ msgid ""
 "enclosing transaction contexts up to and including the one specified."
 msgstr ""
 
-#: ../../../api/objects.rst:285
+#: ../../../api/objects.rst:306
 msgid "It can be used as:"
 msgstr ""
 
-#: ../../../api/objects.rst:287
+#: ../../../api/objects.rst:308
 msgid ""
 "``raise Rollback``: roll back the operation that happened in the current "
 "transaction block and continue the program after the block."
 msgstr ""
 
-#: ../../../api/objects.rst:290
+#: ../../../api/objects.rst:311
 msgid "``raise Rollback()``: same effect as above"
 msgstr ""
 
-#: ../../../api/objects.rst:292
+#: ../../../api/objects.rst:313
 msgid ""
 ":samp:`raise Rollback({tx})`: roll back any operation that happened in the "
 "`Transaction` `!tx` (returned by a statement such as :samp:`with "
@@ -719,7 +739,7 @@ msgid ""
 "will continue after the `!tx` block."
 msgstr ""
 
-#: ../../../api/objects.rst:299
+#: ../../../api/objects.rst:320
 msgid "Two-Phase Commit related objects"
 msgstr ""
 
@@ -735,45 +755,51 @@ msgid ""
 "`bqual`)."
 msgstr ""
 
-#: ../../../api/objects.rst:303
+#: ../../../api/objects.rst:324
 msgid "See :ref:`two-phase-commit` for details."
 msgstr ""
 
-#: ../../../api/objects.rst:307
+#: ../../../api/objects.rst:328
+msgid ""
+"This object is unrelated to `psycopg.types.catalog.Xid`, which represents "
+"values of the PostgreSQL :sql:`xid` data type."
+msgstr ""
+
+#: ../../../api/objects.rst:333
 msgid "Format Identifier of the two-phase transaction."
 msgstr ""
 
-#: ../../../api/objects.rst:311
+#: ../../../api/objects.rst:337
 msgid "Global Transaction Identifier of the two-phase transaction."
 msgstr ""
 
-#: ../../../api/objects.rst:313
+#: ../../../api/objects.rst:339
 msgid ""
 "If the Xid doesn't follow the XA standard, it will be the PostgreSQL ID of "
 "the transaction (in which case `format_id` and `bqual` will be `!None`)."
 msgstr ""
 
-#: ../../../api/objects.rst:319
+#: ../../../api/objects.rst:345
 msgid "Branch Qualifier of the two-phase transaction."
 msgstr ""
 
-#: ../../../api/objects.rst:323
+#: ../../../api/objects.rst:349
 msgid "Timestamp at which the transaction was prepared for commit."
 msgstr ""
 
-#: ../../../api/objects.rst:325
+#: ../../../api/objects.rst:351
 msgid ""
 "Only available on transactions recovered by `~Connection.tpc_recover()`."
 msgstr ""
 
-#: ../../../api/objects.rst:329
+#: ../../../api/objects.rst:355
 msgid "Name of the user that executed the transaction."
 msgstr ""
 
-#: ../../../api/objects.rst:331 ../../../api/objects.rst:337
+#: ../../../api/objects.rst:357 ../../../api/objects.rst:363
 msgid "Only available on recovered transactions."
 msgstr ""
 
-#: ../../../api/objects.rst:335
+#: ../../../api/objects.rst:361
 msgid "Name of the database in which the transaction was executed."
 msgstr ""
