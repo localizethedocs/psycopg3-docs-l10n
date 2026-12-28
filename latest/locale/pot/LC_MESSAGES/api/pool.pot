@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-28 18:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -229,7 +229,7 @@ msgstr ""
 msgid "added `!open` parameter to the constructor."
 msgstr ""
 
-#: ../../../api/pool.rst:175 ../../../api/pool.rst:325
+#: ../../../api/pool.rst:175 ../../../api/pool.rst:328
 msgid "added `!check` parameter to the constructor."
 msgstr ""
 
@@ -239,7 +239,7 @@ msgid ""
 "See :ref:`pool-generic`."
 msgstr ""
 
-#: ../../../api/pool.rst:182 ../../../api/pool.rst:331
+#: ../../../api/pool.rst:182 ../../../api/pool.rst:334
 msgid "added `!close_returns` parameter to the constructor."
 msgstr ""
 
@@ -552,7 +552,37 @@ msgid ""
 "if you use the much more comfortable `connection()` context manager."
 msgstr ""
 
-#: ../../../api/pool.rst:269
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg_pool/pool.py:docstring
+#: of psycopg_pool.pool.ConnectionPool.unmanaged_connection:1
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg_pool/pool_async.py:docstring
+#: psycopg_pool.pool_async.AsyncConnectionPool.unmanaged_connection:1
+msgid ""
+"Return a new connection configured like the pool's connections, but not "
+"managed by the pool."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg_pool/pool.py:docstring
+#: of psycopg_pool.pool.ConnectionPool.unmanaged_connection:4
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg_pool/pool_async.py:docstring
+#: psycopg_pool.pool_async.AsyncConnectionPool.unmanaged_connection:4
+msgid ""
+"The pool does not track the returned connection: it is not counted in the "
+"pool size, not subject to `!max_lifetime` or `!max_idle`, and not returned "
+"to the pool on close. The caller is responsible for closing it. The pool's `!"
+"conninfo`, `!kwargs`, `!connection_class`, and `!configure` callback are "
+"applied as for any pool-managed connection."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg_pool/pool.py:docstring
+#: of psycopg_pool.pool.ConnectionPool.unmanaged_connection:10
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg_pool/pool_async.py:docstring
+#: psycopg_pool.pool_async.AsyncConnectionPool.unmanaged_connection:10
+msgid ""
+"The connection still contributes to the `!connections_num`, `!"
+"connections_ms`, and `!connections_errors` stats counters."
+msgstr ""
+
+#: ../../../api/pool.rst:272
 msgid "Pool exceptions"
 msgstr ""
 
@@ -561,8 +591,8 @@ msgstr ""
 msgid "The pool couldn't provide a connection in acceptable time."
 msgstr ""
 
-#: ../../../api/pool.rst:273 ../../../api/pool.rst:277
-#: ../../../api/pool.rst:281
+#: ../../../api/pool.rst:276 ../../../api/pool.rst:280
+#: ../../../api/pool.rst:284
 msgid "Subclass of `~psycopg.OperationalError`"
 msgstr ""
 
@@ -576,11 +606,11 @@ msgstr ""
 msgid "Too many requests in the queue waiting for a connection from the pool."
 msgstr ""
 
-#: ../../../api/pool.rst:285
+#: ../../../api/pool.rst:288
 msgid "The `!AsyncConnectionPool` class"
 msgstr ""
 
-#: ../../../api/pool.rst:287
+#: ../../../api/pool.rst:290
 msgid ""
 "`!AsyncConnectionPool` has a very similar interface to the `ConnectionPool` "
 "class but its blocking methods are implemented as `!async` coroutines. It "
@@ -588,57 +618,57 @@ msgid ""
 "specified in the `!connection_class` parameter."
 msgstr ""
 
-#: ../../../api/pool.rst:292
+#: ../../../api/pool.rst:295
 msgid ""
 "Only the functions and parameters with a different signature from `!"
 "ConnectionPool` are listed here."
 msgstr ""
 
-#: ../../../api/pool.rst:297
+#: ../../../api/pool.rst:300
 msgid "The connection string. It can be an async function too."
 msgstr ""
 
-#: ../../../api/pool.rst:300
+#: ../../../api/pool.rst:303
 msgid ""
 "The class of the connections to serve. It should be an `!AsyncConnection` "
 "subclass."
 msgstr ""
 
-#: ../../../api/pool.rst:304
+#: ../../../api/pool.rst:307
 msgid ""
 "Extra arguments to pass to `!connect()`. It can be an async function too."
 msgstr ""
 
-#: ../../../api/pool.rst:309
+#: ../../../api/pool.rst:312
 msgid ""
 "A callback to check that a connection is working correctly when obtained "
 "from the pool."
 msgstr ""
 
-#: ../../../api/pool.rst:313
+#: ../../../api/pool.rst:316
 msgid "A callback to configure a connection after creation."
 msgstr ""
 
-#: ../../../api/pool.rst:316
+#: ../../../api/pool.rst:319
 msgid ""
 "A callback to reset a connection after it has been returned to the pool."
 msgstr ""
 
-#: ../../../api/pool.rst:320
+#: ../../../api/pool.rst:323
 msgid ""
 "Callback invoked if an attempt to create a new connection fails for more "
 "than `!reconnect_timeout` seconds."
 msgstr ""
 
-#: ../../../api/pool.rst:328
+#: ../../../api/pool.rst:331
 msgid "The `!reconnect_failed` parameter can be `!async`."
 msgstr ""
 
-#: ../../../api/pool.rst:334
+#: ../../../api/pool.rst:337
 msgid "`conninfo` and `kwargs` can be callable (sync or async)."
 msgstr ""
 
-#: ../../../api/pool.rst:339
+#: ../../../api/pool.rst:342
 msgid ""
 "Opening an async pool in the constructor (using `!open=True` on init) will "
 "become an error in a future pool version. Please note that, currently, `!"
@@ -646,36 +676,36 @@ msgid ""
 "parameter will be changed to `!False`."
 msgstr ""
 
-#: ../../../api/pool.rst:344
+#: ../../../api/pool.rst:347
 msgid ""
 "In order to make sure that your code will keep working as expected in future "
 "versions, please specify `!open=False` in the constructor and use an "
 "explicit `!await pool.open()`::"
 msgstr ""
 
-#: ../../../api/pool.rst:348
+#: ../../../api/pool.rst:351
 msgid ""
 "pool = AsyncConnectionPool(..., open=False)\n"
 "await pool.open()"
 msgstr ""
 
-#: ../../../api/pool.rst:351
+#: ../../../api/pool.rst:354
 msgid "or use the pool context manager::"
 msgstr ""
 
-#: ../../../api/pool.rst:353
+#: ../../../api/pool.rst:356
 msgid ""
 "async with AsyncConnectionPool(..., open=False) as pool:\n"
 "    ..."
 msgstr ""
 
-#: ../../../api/pool.rst:356
+#: ../../../api/pool.rst:359
 msgid ""
 "Starting from psycopg_pool 3.2, opening an async pool in the constructor "
 "raises a warning."
 msgstr ""
 
-#: ../../../api/pool.rst:361
+#: ../../../api/pool.rst:364
 msgid ""
 "async with my_pool.connection() as conn:\n"
 "    await conn.execute(...)\n"
@@ -683,68 +713,68 @@ msgid ""
 "# the connection is now back in the pool"
 msgstr ""
 
-#: ../../../api/pool.rst:373
+#: ../../../api/pool.rst:376
 msgid ""
 "The pool can also be used as an async context manager, in which case it will "
 "be opened (if necessary) on entering the block and closed on exiting it:"
 msgstr ""
 
-#: ../../../api/pool.rst:377
+#: ../../../api/pool.rst:380
 msgid ""
 "async with AsyncConnectionPool(...) as pool:\n"
 "    # code using the pool"
 msgstr ""
 
-#: ../../../api/pool.rst:382
+#: ../../../api/pool.rst:385
 msgid ""
 "All the other constructor parameters are the same as in `!ConnectionPool`."
 msgstr ""
 
-#: ../../../api/pool.rst:396
+#: ../../../api/pool.rst:402
 msgid "Null connection pools"
 msgstr ""
 
-#: ../../../api/pool.rst:400
+#: ../../../api/pool.rst:406
 msgid ""
 "The `NullConnectionPool` is a `ConnectionPool` subclass which doesn't create "
 "connections preemptively and doesn't keep unused connections in its state. "
 "See :ref:`null-pool` for further details."
 msgstr ""
 
-#: ../../../api/pool.rst:404
+#: ../../../api/pool.rst:410
 msgid ""
 "The interface of the object is entirely compatible with its parent class. "
 "Its behaviour is similar, with the following differences:"
 msgstr ""
 
-#: ../../../api/pool.rst:409
+#: ../../../api/pool.rst:415
 msgid ""
 "All the other constructor parameters are the same as in `ConnectionPool`."
 msgstr ""
 
-#: ../../../api/pool.rst:411
+#: ../../../api/pool.rst:417
 msgid "Always 0, cannot be changed."
 msgstr ""
 
-#: ../../../api/pool.rst:414
+#: ../../../api/pool.rst:420
 msgid ""
 "If None or 0, create a new connection at every request, without a maximum. "
 "If greater than 0, don't create more than `!max_size` connections and queue "
 "the waiting clients."
 msgstr ""
 
-#: ../../../api/pool.rst:419
+#: ../../../api/pool.rst:425
 msgid ""
 "It is only called when there are waiting clients in the queue, before giving "
 "them a connection already open. If no client is waiting, the connection is "
 "closed and discarded without a fuss."
 msgstr ""
 
-#: ../../../api/pool.rst:425
+#: ../../../api/pool.rst:431
 msgid "Ignored, as null pools don't leave idle connections sitting around."
 msgstr ""
 
-#: ../../../api/pool.rst:428
+#: ../../../api/pool.rst:434
 msgid ""
 "Only invoked for the connection attempts performed in the background. Not "
 "invoked when a failure to connect is raised to the requesting client "
@@ -773,13 +803,13 @@ msgstr ""
 msgid "No-op, as the pool doesn't have connections in its state."
 msgstr ""
 
-#: ../../../api/pool.rst:438
+#: ../../../api/pool.rst:444
 msgid ""
 "The `AsyncNullConnectionPool` is, similarly, an `AsyncConnectionPool` "
 "subclass with the same behaviour as the `NullConnectionPool`."
 msgstr ""
 
-#: ../../../api/pool.rst:443
+#: ../../../api/pool.rst:449
 msgid ""
 "The interface is the same as its parent class `AsyncConnectionPool`. The "
 "behaviour is different in the same way described for `NullConnectionPool`."
