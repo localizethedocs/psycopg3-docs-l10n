@@ -37,9 +37,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-11-29 22:36:40 +0100",
-      "hash" : "422d40e9e99b5db5c1709e4cbc3eedfb1581ef2d",
-      "title" : "fix: add pgconn_ptr to the pq.abc.PGconn protocol"
+      "date" : "2026-12-28 12:33:45 +0000",
+      "hash" : "4d135d8ad60f8d37e014633c9b04842b2af5330f",
+      "title" : "Merge pull request #1305 from SAY-5/feat/pool-dedicated-connection"
     }
   },
   "type" : "branch",

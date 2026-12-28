@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: psycopg latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"POT-Creation-Date: 2026-12-28 18:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,165 +23,168 @@ msgstr ""
 
 #: ../../../release.rst:6
 msgid ""
-"Check if there is a new version of libpq_ or OpenSSL_; in that case update "
-"``LIBPQ_VERSION`` and/or ``OPENSSL_VERSION`` in ``.github/workflows/packages-"
-"bin.yml``."
+"Run ``tools/update_deps.py`` to update libpq_, OpenSSL_, and the other "
+"libraries bundled in the binary packages. Check the warnings: the script "
+"doesn't move to a new release series unless asked to. If anything changed, "
+"push the changes and wait for the `Build and cache libpq`__ workflow to "
+"finish before building the packages. The versions are in ``tools/ci/"
+"libpq.env`` and, for Windows, in ``tools/ci/vcpkg.json``."
 msgstr ""
 
-#: ../../../release.rst:14
+#: ../../../release.rst:19
 msgid ""
 "Check if there is a new `cibuildwheel release`__; if so, upgrade it in "
 "``.github/workflows/packages-bin.yml``."
 msgstr ""
 
-#: ../../../release.rst:19
+#: ../../../release.rst:24
 msgid "Use ``tools/bump_version.py`` to upgrade package version numbers."
 msgstr ""
 
-#: ../../../release.rst:21
+#: ../../../release.rst:26
 msgid "Push to GitHub to run `the tests workflow`__."
 msgstr ""
 
-#: ../../../release.rst:25
+#: ../../../release.rst:30
 msgid "Build the packages by manually triggering the required ones among:"
 msgstr ""
 
-#: ../../../release.rst:27
+#: ../../../release.rst:32
 msgid "`Source packages`__"
 msgstr ""
 
-#: ../../../release.rst:28
+#: ../../../release.rst:33
 msgid "`Binary packages`__"
 msgstr ""
 
-#: ../../../release.rst:29
+#: ../../../release.rst:34
 msgid "`Pool packages`__"
 msgstr ""
 
-#: ../../../release.rst:35
+#: ../../../release.rst:40
 msgid "Delete the ``wheelhouse`` directory if there is one."
 msgstr ""
 
-#: ../../../release.rst:37
+#: ../../../release.rst:42
 msgid ""
 "If all packages were built ok, push the new tag created by "
 "``bump_version.py``::"
 msgstr ""
 
-#: ../../../release.rst:39
+#: ../../../release.rst:44
 msgid "git push --tags"
 msgstr ""
 
-#: ../../../release.rst:41
+#: ../../../release.rst:46
 msgid ""
 "Download the ``artifacts.zip`` package from the last Packages workflow run."
 msgstr ""
 
-#: ../../../release.rst:43
+#: ../../../release.rst:48
 msgid "Unpack the packages in the wheelhouse dir::"
 msgstr ""
 
-#: ../../../release.rst:45
+#: ../../../release.rst:50
 msgid ""
 "mkdir -p wheelhouse\n"
 "cd wheelhouse\n"
 "unzip ~/Downloads/artifact.zip"
 msgstr ""
 
-#: ../../../release.rst:49
+#: ../../../release.rst:54
 msgid "If the package is a testing one, upload it to TestPyPI with::"
 msgstr ""
 
-#: ../../../release.rst:51
+#: ../../../release.rst:56
 msgid "$ twine upload -r testpypi *"
 msgstr ""
 
-#: ../../../release.rst:53
+#: ../../../release.rst:58
 msgid "If the package is stable, omit ``-r testpypi``::"
 msgstr ""
 
-#: ../../../release.rst:55
+#: ../../../release.rst:60
 msgid "$ twine upload *"
 msgstr ""
 
-#: ../../../release.rst:57
+#: ../../../release.rst:62
 msgid "Run ``tools/bump_version.py -l dev`` to bump to the next dev version."
 msgstr ""
 
-#: ../../../release.rst:61
+#: ../../../release.rst:66
 msgid "When a new PostgreSQL major version is released"
 msgstr ""
 
-#: ../../../release.rst:63
+#: ../../../release.rst:68
 msgid ""
 "Add the new version to ``tools/update_errors.py`` and run the script to add "
 "new error classes."
 msgstr ""
 
-#: ../../../release.rst:66
+#: ../../../release.rst:71
 msgid ""
 "If the script above found any changes, document the version added at the "
 "bottom of ``docs/api/errors.rst``."
 msgstr ""
 
-#: ../../../release.rst:69
+#: ../../../release.rst:74
 msgid ""
 "Run the script ``tools/update_oids.py`` to add new oids. Use ``-h`` to get "
 "an example docker command line to run a server locally."
 msgstr ""
 
-#: ../../../release.rst:72
+#: ../../../release.rst:77
 msgid "Check if there are new enum values to include in:"
 msgstr ""
 
-#: ../../../release.rst:74
+#: ../../../release.rst:79
 msgid "``psycopg_c/psycopg_c/pq/libpq.pxd``;"
 msgstr ""
 
-#: ../../../release.rst:75
+#: ../../../release.rst:80
 msgid "``psycopg/psycopg/pq/_enums.py``."
 msgstr ""
 
-#: ../../../release.rst:77
+#: ../../../release.rst:82
 msgid "Include the new version in GitHub Actions test and package grids."
 msgstr ""
 
-#: ../../../release.rst:79
+#: ../../../release.rst:84
 msgid "Bump ``PG_VERSION`` in the ``macos`` job of"
 msgstr ""
 
-#: ../../../release.rst:81
+#: ../../../release.rst:86
 msgid "``.github/workflows/packages-bin.yml``."
 msgstr ""
 
-#: ../../../release.rst:82
+#: ../../../release.rst:87
 msgid "``.github/workflows/tests.yml``."
 msgstr ""
 
-#: ../../../release.rst:84
+#: ../../../release.rst:89
 msgid "Update the documented versions in:"
 msgstr ""
 
-#: ../../../release.rst:86
+#: ../../../release.rst:91
 msgid "``docs/basic/install.rst``;"
 msgstr ""
 
-#: ../../../release.rst:87
+#: ../../../release.rst:92
 msgid "``content/features/contents.lr`` in the psycopg-website repository."
 msgstr ""
 
-#: ../../../release.rst:91
+#: ../../../release.rst:96
 msgid "Adding new libpq wrapper methods"
 msgstr ""
 
-#: ../../../release.rst:93
+#: ../../../release.rst:98
 msgid ""
 "The ``psycopg.pq`` module is a thin wrapper around the libpq, only doing the "
 "minimal work to make the library somewhat Pythonic (e.g. converting types "
 "and raising exceptions instead of returning error values)."
 msgstr ""
 
-#: ../../../release.rst:97
+#: ../../../release.rst:102
 msgid ""
 "When new features are added to the libpq we often want to expose them to "
 "Python (either to allow Python users to use them directly or to build new "
@@ -191,7 +194,7 @@ msgid ""
 "eventually to bubble up to some Python object."
 msgstr ""
 
-#: ../../../release.rst:104
+#: ../../../release.rst:109
 msgid ""
 "It is polite to add new top-level object interfaces (such as "
 "``connection.info`` or ``Capabilities``) only in minor releases (3.x), but "
@@ -200,7 +203,7 @@ msgid ""
 "was added in 3.2.10 but only advertised in 3.3)."
 msgstr ""
 
-#: ../../../release.rst:110
+#: ../../../release.rst:115
 msgid ""
 "You can use `PR 1140`__ as a reference for the work to do (code, tests, "
 "documentation). In this PR, the changes in the first commit are suitable to "
@@ -208,64 +211,64 @@ msgid ""
 "commit make the new functionality public."
 msgstr ""
 
-#: ../../../release.rst:119
+#: ../../../release.rst:124
 msgid "When a new Python major version is released"
 msgstr ""
 
-#: ../../../release.rst:121
+#: ../../../release.rst:126
 msgid ""
 "Add the new version to the relevant test matrices in ``.github/workflows/"
 "tests.yml`` and ``.github/workflows/packages-bin.yml``."
 msgstr ""
 
-#: ../../../release.rst:124
+#: ../../../release.rst:129
 msgid ""
 "Move the upper bounds of the Python version to test in 3rd party tests, in "
 "``.github/workflows/3rd-party-tests.yml``."
 msgstr ""
 
-#: ../../../release.rst:127
+#: ../../../release.rst:132
 msgid ""
 "Update ``docs/basic/install.rst`` with the correct range of supported Python "
 "versions."
 msgstr ""
 
-#: ../../../release.rst:130
+#: ../../../release.rst:135
 msgid ""
 "Add the ``Programming Language :: Python :: 3.<X>`` classifier to ``psycopg/"
 "pyproject.toml``, ``psycopg_c/pyproject.toml``, and ``psycopg_pool/"
 "pyproject.toml``."
 msgstr ""
 
-#: ../../../release.rst:136
+#: ../../../release.rst:141
 msgid "When dropping end-of-life Python versions"
 msgstr ""
 
-#: ../../../release.rst:138
+#: ../../../release.rst:143
 msgid ""
 "Update project metadata, ``requires-python`` and (maybe) package "
 "dependencies in ``pyproject.toml`` files of the corresponding ``psycopg`` "
 "directories."
 msgstr ""
 
-#: ../../../release.rst:141
+#: ../../../release.rst:146
 msgid ""
 "Update GitHub Actions workflow files in the ``.github/workflows/`` "
 "directory, e.g., ``tests.yml``, ``.3rd-party-tests.yml``, ``packages-"
 "bin.yml``."
 msgstr ""
 
-#: ../../../release.rst:144
+#: ../../../release.rst:149
 msgid "Bump versions in the ``tests/constraints.txt`` file if it is necessary."
 msgstr ""
 
-#: ../../../release.rst:146
+#: ../../../release.rst:151
 msgid ""
 "Bump ``build-system.requires`` in ``*/pyproject.toml``. Install the packages "
 "with ``pip install ./psycopg*/`` and check for any warnings."
 msgstr ""
 
-#: ../../../release.rst:149
+#: ../../../release.rst:154
 msgid ""
 "You may grep throughout the project for occurrences of a version to be "
 "dropped. However, smaller pull requests are preferable, being easier to "
@@ -273,22 +276,22 @@ msgid ""
 "python>`_ Python 3.8::"
 msgstr ""
 
-#: ../../../release.rst:153
+#: ../../../release.rst:158
 msgid ""
 "git grep -E -e '\\b3\\.8\\b' -e '\\b(cp)?38\\b' -e '\\b3, 8\\b'\n"
 "git grep -E -e '\\b3\\.9\\b' -e '\\b(cp)?39\\b' -e '\\b3, 9\\b'"
 msgstr ""
 
-#: ../../../release.rst:156
+#: ../../../release.rst:161
 msgid ""
 "Consider using pyupgrade_ with ``--py3NN-plus`` in order to refresh syntax "
 "to Python 3.NN (the new minimum supported version)."
 msgstr ""
 
-#: ../../../release.rst:161
+#: ../../../release.rst:166
 msgid "Examples:"
 msgstr ""
 
-#: ../../../release.rst:163
+#: ../../../release.rst:168
 msgid "`PR #977 <https://github.com/psycopg/psycopg/pull/977>`_"
 msgstr ""
