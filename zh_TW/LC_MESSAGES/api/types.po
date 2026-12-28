@@ -1,0 +1,865 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, Daniele Varrazzo and The Psycopg Team
+# This file is distributed under the same license as the psycopg package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: psycopg latest\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:51+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../api/types.rst:6
+msgid "`!types` -- Types information and adapters"
+msgstr ""
+
+#: ../../../api/types.rst:10
+msgid "The `!psycopg.types` package exposes:"
+msgstr ""
+
+#: ../../../api/types.rst:12
+msgid ""
+"objects to describe PostgreSQL types, such as `TypeInfo`, `TypesRegistry`, "
+"to help or :ref:`customise the types conversion <adaptation>`;"
+msgstr ""
+
+#: ../../../api/types.rst:15
+msgid ""
+"concrete implementations of `~psycopg.abc.Loader` and `~psycopg.abc.Dumper` "
+"protocols to :ref:`handle builtin data types <types-adaptation>`;"
+msgstr ""
+
+#: ../../../api/types.rst:18
+msgid ""
+"helper objects to represent PostgreSQL data types which :ref:`don't have a "
+"straightforward Python representation <extra-adaptation>`, such as "
+"`~range.Range`."
+msgstr ""
+
+#: ../../../api/types.rst:24
+msgid "Types information"
+msgstr "型別資訊"
+
+#: ../../../api/types.rst:26
+msgid ""
+"The `TypeInfo` object describes simple information about a PostgreSQL data "
+"type, such as its name, oid and array oid. `!TypeInfo` subclasses may hold "
+"more information, for instance the components of a composite type."
+msgstr ""
+
+#: ../../../api/types.rst:30
+msgid ""
+"You can use `TypeInfo.fetch()` to query information from a database catalog, "
+"which is then used by helper functions, such as "
+"`~psycopg.types.hstore.register_hstore()`, to register adapters on types "
+"whose OID is not known upfront or to create more specialised adapters."
+msgstr ""
+
+#: ../../../api/types.rst:35
+msgid ""
+"The `!TypeInfo` object doesn't instruct Psycopg to convert a PostgreSQL type "
+"into a Python type: this is the role of a `~psycopg.abc.Loader`. However it "
+"can extend the behaviour of other adapters: if you create a loader for `!"
+"MyType`, using the `TypeInfo` information, Psycopg will be able to "
+"seamlessly manage arrays of `!MyType` or ranges and composite types using `!"
+"MyType` as a subtype."
+msgstr ""
+
+#: ../../../api/types.rst:42
+msgid ""
+":ref:`adaptation` describes how to convert from Python objects to PostgreSQL "
+"types and back."
+msgstr ""
+
+#: ../../../api/types.rst:45
+msgid ""
+"from psycopg.adapt import Loader\n"
+"from psycopg.types import TypeInfo\n"
+"\n"
+"t = TypeInfo.fetch(conn, \"mytype\")\n"
+"t.register(conn)\n"
+"\n"
+"for record in conn.execute(\"SELECT mytypearray FROM mytable\"):\n"
+"    # records will return lists of \"mytype\" as string\n"
+"\n"
+"class MyTypeLoader(Loader):\n"
+"    def load(self, data):\n"
+"        # parse the data and return a MyType instance\n"
+"\n"
+"conn.adapters.register_loader(\"mytype\", MyTypeLoader)\n"
+"\n"
+"for record in conn.execute(\"SELECT mytypearray FROM mytable\"):\n"
+"    # records will return lists of MyType instances"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/__init__.py:docstring
+#: of psycopg.types.TypeInfo:1
+msgid "Hold information about a PostgreSQL base type."
+msgstr ""
+
+#: ../../../api/types.rst:76
+msgid "Query a system catalog to read information about a type."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get:0
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: psycopg.types.json.set_json_dumps:0 psycopg.types.json.set_json_loads:0
+#: ../../../api/types.rst:0
+msgid "Parameters"
+msgstr "參數"
+
+#: ../../../api/types.rst:78
+msgid "the connection to query"
+msgstr ""
+
+#: ../../../api/types.rst:80
+msgid "the name of the type to query. It can include a schema name."
+msgstr ""
+
+#: ../../../api/types.rst:0
+msgid "Returns"
+msgstr ""
+
+#: ../../../api/types.rst:83
+msgid ""
+"a `!TypeInfo` object (or subclass) populated with the type information, `!"
+"None` if not found."
+msgstr ""
+
+#: ../../../api/types.rst:86
+msgid ""
+"If the connection is async, `!fetch()` will behave as a coroutine and the "
+"caller will need to `!await` on it to get the result::"
+msgstr ""
+
+#: ../../../api/types.rst:89
+msgid "t = await TypeInfo.fetch(aconn, \"mytype\")"
+msgstr "t = await TypeInfo.fetch(aconn, \"mytype\")"
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypeInfo.register:1
+msgid "Register the type information, globally or in the specified `!context`."
+msgstr ""
+
+#: ../../../api/types.rst:93
+msgid ""
+"the context where the type is registered, for instance a "
+"`~psycopg.Connection` or `~psycopg.Cursor`. `!None` registers the `!"
+"TypeInfo` globally."
+msgstr ""
+
+#: ../../../api/types.rst:97
+msgid ""
+"Registering the `TypeInfo` in a context allows the adapters of that context "
+"to look up type information: for instance it allows Psycopg to automatically "
+"recognise arrays of that type and load them from the database as a list of "
+"the base type."
+msgstr ""
+
+#: ../../../api/types.rst:103
+msgid ""
+"In order to get information about dynamic PostgreSQL types, Psycopg offers a "
+"few `!TypeInfo` subclasses, whose `!fetch()` method can extract more "
+"complete information about the type, such as "
+"`~psycopg.types.composite.CompositeInfo`, `~psycopg.types.range.RangeInfo`, "
+"`~psycopg.types.multirange.MultirangeInfo`, `~psycopg.types.enum.EnumInfo`."
+msgstr ""
+
+#: ../../../api/types.rst:109
+msgid ""
+"`!TypeInfo` objects are collected in `TypesRegistry` instances, which help "
+"type information lookup. Every `~psycopg.adapt.AdaptersMap` exposes its type "
+"map on its `~psycopg.adapt.AdaptersMap.types` attribute."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/__init__.py:docstring
+#: of psycopg.types.TypesRegistry:1
+msgid "Container for the information about types in a database."
+msgstr ""
+
+#: ../../../api/types.rst:115
+msgid ""
+"`!TypesRegistry` instances are typically exposed by "
+"`~psycopg.adapt.AdaptersMap` objects in adapt contexts such as "
+"`~psycopg.Connection` or `~psycopg.Cursor` (e.g. `!conn.adapters.types`)."
+msgstr ""
+
+#: ../../../api/types.rst:119
+msgid ""
+"The global registry, from which the others inherit, is available as "
+"`psycopg.adapters`\\ `!.types`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.__getitem__:1
+#: psycopg._typeinfo.TypesRegistry.get:1
+msgid "Return info about a type, specified by name or oid"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.__getitem__:3
+#: psycopg._typeinfo.TypesRegistry.get:3
+msgid "the name or oid of the type to look for."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.__getitem__:5
+msgid "Raise KeyError if not found."
+msgstr ""
+
+#: ../../../api/types.rst:124
+msgid ""
+">>> import psycopg\n"
+"\n"
+">>> psycopg.adapters.types[\"text\"]\n"
+"<TypeInfo: text (oid: 25, array oid: 1009)>\n"
+"\n"
+">>> psycopg.adapters.types[23]\n"
+"<TypeInfo: int4 (oid: 23, array oid: 1007)>"
+msgstr ""
+">>> import psycopg\n"
+"\n"
+">>> psycopg.adapters.types[\"text\"]\n"
+"<TypeInfo: text (oid: 25, array oid: 1009)>\n"
+"\n"
+">>> psycopg.adapters.types[23]\n"
+"<TypeInfo: int4 (oid: 23, array oid: 1007)>"
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get:5
+msgid "Unlike `__getitem__`, return None if not found."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get_oid:1
+msgid "Return the oid of a PostgreSQL type by name."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get_oid:3
+msgid "the name of the type to look for."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get_oid:5
+msgid "Return the array oid if the type ends with \"``[]``\""
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get_oid:7
+msgid "Raise KeyError if the name is unknown."
+msgstr ""
+
+#: ../../../api/types.rst:138
+msgid ""
+">>> psycopg.adapters.types.get_oid(\"text[]\")\n"
+"1009"
+msgstr ""
+">>> psycopg.adapters.types.get_oid(\"text[]\")\n"
+"1009"
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get_by_subtype:1
+msgid "Return info about a `TypeInfo` subclass by its element name or oid."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get_by_subtype:3
+msgid ""
+"the subtype of `!TypeInfo` to look for. Currently supported are "
+"`~psycopg.types.range.RangeInfo` and "
+"`~psycopg.types.multirange.MultirangeInfo`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get_by_subtype:6
+msgid "The name or OID of the subtype of the element to look for."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/_typeinfo.py:docstring
+#: of psycopg._typeinfo.TypesRegistry.get_by_subtype:7
+msgid ""
+"The `!TypeInfo` object of class `!cls` whose subtype is `!subtype`. `!None` "
+"if the element or its range are not found."
+msgstr ""
+
+#: ../../../api/types.rst:149
+msgid "JSON adapters"
+msgstr ""
+
+#: ../../../api/types.rst:151
+msgid "See :ref:`adapt-json` for details."
+msgstr "詳情請參見 :ref:`adapt-json`\\ 。"
+
+#: ../../../api/types.rst:158
+msgid ""
+"Wrappers to signal to convert `!obj` to a json or jsonb PostgreSQL value."
+msgstr ""
+
+#: ../../../api/types.rst:160
+msgid ""
+"Any object supported by the underlying `!dumps()` function can be wrapped."
+msgstr ""
+
+#: ../../../api/types.rst:162
+msgid ""
+"If a `!dumps` function is passed to the wrapper, use it to dump the wrapped "
+"object. Otherwise use the function specified by `set_json_dumps()`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: of psycopg.types.json.set_json_dumps:1
+msgid ""
+"Set the JSON serialisation function to store JSON objects in the database."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: of psycopg.types.json.set_json_dumps:3
+msgid "The dump function to use."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: of psycopg.types.json.set_json_dumps:4
+msgid "Where to use the `!dumps` function. If not specified, use it globally."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: of psycopg.types.json.set_json_dumps:8
+msgid ""
+"By default dumping JSON uses the builtin `json.dumps`. You can override it "
+"to use a different JSON library or to use customised arguments."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: of psycopg.types.json.set_json_dumps:11
+msgid ""
+"If the `Json` wrapper specified a `!dumps` function, use it in preference to "
+"the one set by this function."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: of psycopg.types.json.set_json_loads:1
+msgid "Set the JSON parsing function to fetch JSON objects from the database."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: of psycopg.types.json.set_json_loads:3
+msgid "The load function to use."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: of psycopg.types.json.set_json_loads:4
+msgid "Where to use the `!loads` function. If not specified, use it globally."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/json.py:docstring
+#: of psycopg.types.json.set_json_loads:8
+msgid ""
+"By default loading JSON uses the builtin `json.loads`. You can override it "
+"to use a different JSON library or to use customised arguments."
+msgstr ""
+
+#: ../../../api/types.rst:173
+msgid "Enum adapters"
+msgstr ""
+
+#: ../../../api/types.rst:175
+msgid "See :ref:`adapt-enum` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/enum.py:docstring
+#: of psycopg.types.enum.EnumInfo:1
+msgid "Manage information about an enum type."
+msgstr ""
+
+#: ../../../api/types.rst:181
+msgid ""
+"`!EnumInfo` is a subclass of `~psycopg.types.TypeInfo`: refer to the "
+"latter's documentation for generic usage, especially the "
+"`~psycopg.types.TypeInfo.fetch()` method."
+msgstr ""
+
+#: ../../../api/types.rst:188
+msgid ""
+"After `~psycopg.types.TypeInfo.fetch()`, it contains the labels defined in "
+"the PostgreSQL enum type."
+msgstr ""
+
+#: ../../../api/types.rst:194
+msgid ""
+"After `register_enum()` is called, it will contain the Python type mapping "
+"to the registered enum."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/enum.py:docstring
+#: of psycopg.types.enum.register_enum:1
+msgid "Register the adapters to load and dump an enum type."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/enum.py:docstring
+#: of psycopg.types.enum.register_enum:3
+msgid "The object with the information about the enum to register."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
+#: of psycopg.types.composite.register_composite:4
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/enum.py:docstring
+#: psycopg.types.enum.register_enum:4
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/hstore.py:docstring
+#: psycopg.types.hstore.register_hstore:4
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
+#: psycopg.types.multirange.register_multirange:4
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: psycopg.types.range.register_range:4 ../../../api/types.rst:408
+msgid ""
+"The context where to register the adapters. If `!None`, register it globally."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/enum.py:docstring
+#: of psycopg.types.enum.register_enum:6
+msgid ""
+"Python enum type matching the PostgreSQL one. If `!None`, a new enum will be "
+"generated and exposed as `EnumInfo.enum`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/enum.py:docstring
+#: of psycopg.types.enum.register_enum:8
+msgid "Override the mapping between `!enum` members and `!info` labels."
+msgstr ""
+
+#: ../../../api/types.rst:199
+msgid ""
+"After registering, fetching data of the registered enum will cast PostgreSQL "
+"enum labels into corresponding Python enum members."
+msgstr ""
+
+#: ../../../api/types.rst:202
+msgid ""
+"If no `!enum` is specified, a new `~enum.Enum` is created based on "
+"PostgreSQL enum labels."
+msgstr ""
+
+#: ../../../api/types.rst:209
+msgid "Numeric wrappers"
+msgstr ""
+
+#: ../../../api/types.rst:213
+msgid ""
+"Wrappers to force a Python number to be dumped as a specific PostgreSQL "
+"type, overriding the automatic choice described in :ref:`adapt-numbers`."
+msgstr ""
+
+#: ../../../api/types.rst:216
+msgid ""
+">>> from psycopg.types.numeric import Int8\n"
+">>> conn.execute(\"SELECT pg_typeof(%s)\", [Int8(1)]).fetchone()[0]\n"
+"'bigint'"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/numeric.py:docstring
+#: of psycopg.types.numeric.Int2:1
+msgid "Force dumping a Python `!int` as a PostgreSQL :sql:`smallint/int2`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/numeric.py:docstring
+#: of psycopg.types.numeric.Int4:1
+msgid "Force dumping a Python `!int` as a PostgreSQL :sql:`integer/int4`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/numeric.py:docstring
+#: of psycopg.types.numeric.Int8:1
+msgid "Force dumping a Python `!int` as a PostgreSQL :sql:`bigint/int8`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/numeric.py:docstring
+#: of psycopg.types.numeric.IntNumeric:1
+msgid "Force dumping a Python `!int` as a PostgreSQL :sql:`numeric/decimal`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/numeric.py:docstring
+#: of psycopg.types.numeric.Float4:1
+msgid "Force dumping a Python `!float` as a PostgreSQL :sql:`float4/real`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/numeric.py:docstring
+#: of psycopg.types.numeric.Float8:1
+msgid ""
+"Force dumping a Python `!float` as a PostgreSQL :sql:`float8/double "
+"precision`."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/numeric.py:docstring
+#: of psycopg.types.numeric.Oid:1
+msgid "Force dumping a Python `!int` as a PostgreSQL :sql:`oid`."
+msgstr ""
+
+#: ../../../api/types.rst:234
+msgid "Range adapters"
+msgstr ""
+
+#: ../../../api/types.rst:236
+msgid "See :ref:`adapt-range` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range:1
+msgid "Python representation for a PostgreSQL range type."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range:3
+msgid "lower bound for the range. `!None` means unbounded"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range:4
+msgid "upper bound for the range. `!None` means unbounded"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range:5
+msgid ""
+"one of the literal strings ``()``, ``[)``, ``(]``, ``[]``, representing "
+"whether the lower or upper bounds are included"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range:7
+msgid "if `!True`, the range is empty"
+msgstr ""
+
+#: ../../../api/types.rst:242
+msgid ""
+"This Python type is only used to pass and retrieve range values to and from "
+"PostgreSQL and doesn't attempt to replicate the PostgreSQL range features: "
+"it doesn't perform normalization and doesn't implement all the operators__ "
+"supported by the database."
+msgstr ""
+
+#: ../../../api/types.rst:247
+msgid ""
+"PostgreSQL will perform normalisation on `!Range` objects used as query "
+"parameters, so, when they are fetched back, they will be found in the normal "
+"form (for instance ranges on integers will have ``[)`` bounds)."
+msgstr ""
+
+#: ../../../api/types.rst:253
+msgid ""
+"`!Range` objects are immutable, hashable, and support the `!in` operator "
+"(checking if an element is within the range). They can be tested for "
+"equivalence. Empty ranges evaluate to `!False` in a boolean context, "
+"nonempty ones evaluate to `!True`."
+msgstr ""
+
+#: ../../../api/types.rst:258
+msgid "`!Range` objects have the following attributes:"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range.isempty:1
+msgid "`!True` if the range is empty."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range.lower:1
+msgid "The lower bound of the range. `!None` if empty or unbounded."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range.upper:1
+msgid "The upper bound of the range. `!None` if empty or unbounded."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range.lower_inc:1
+msgid "`!True` if the lower bound is included in the range."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range.upper_inc:1
+msgid "`!True` if the upper bound is included in the range."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range.lower_inf:1
+msgid "`!True` if the range doesn't have a lower bound."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.Range.upper_inf:1
+msgid "`!True` if the range doesn't have an upper bound."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.RangeInfo:1
+msgid "Manage information about a range type."
+msgstr ""
+
+#: ../../../api/types.rst:270
+msgid ""
+"`!RangeInfo` is a `~psycopg.types.TypeInfo` subclass: check its "
+"documentation for generic details, especially the "
+"`~psycopg.types.TypeInfo.fetch()` method."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.register_range:1
+msgid "Register the adapters to load and dump a range type."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.register_range:3
+msgid "The object with the information about the range to register."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: of psycopg.types.range.register_range:7
+msgid ""
+"Register loaders so that loading data of this type will result in a `Range` "
+"with bounds parsed as the right subtype."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
+#: of psycopg.types.composite.register_composite:17
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/hstore.py:docstring
+#: psycopg.types.hstore.register_hstore:9
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
+#: psycopg.types.multirange.register_multirange:12
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/range.py:docstring
+#: psycopg.types.range.register_range:12 ../../../api/types.rst:413
+msgid ""
+"Registering the adapters doesn't affect objects already created, even if "
+"they are children of the registered context. For instance, registering the "
+"adapter globally doesn't affect already existing connections."
+msgstr ""
+
+#: ../../../api/types.rst:280
+msgid "Multirange adapters"
+msgstr ""
+
+#: ../../../api/types.rst:282
+msgid "See :ref:`adapt-multirange` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
+#: of psycopg.types.multirange.Multirange:1
+msgid "Python representation for a PostgreSQL multirange type."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
+#: of psycopg.types.multirange.Multirange:3
+msgid "Sequence of ranges to initialise the object."
+msgstr ""
+
+#: ../../../api/types.rst:288
+msgid ""
+"This Python type is only used to pass and retrieve multirange values to and "
+"from PostgreSQL and doesn't attempt to replicate the PostgreSQL multirange "
+"features: overlapping items are not merged, empty ranges are not discarded, "
+"the items are not ordered, the behaviour of `multirange operators`__ is not "
+"replicated in Python."
+msgstr ""
+
+#: ../../../api/types.rst:294
+msgid ""
+"PostgreSQL will perform normalisation on `!Multirange` objects used as query "
+"parameters, so, when they are fetched back, they will be found ordered, with "
+"overlapping ranges merged, etc."
+msgstr ""
+
+#: ../../../api/types.rst:300
+msgid ""
+"`!Multirange` objects are a `~collections.abc.MutableSequence` and are "
+"totally ordered: they behave pretty much like a list of `!Range`. Like "
+"Range, they are `~typing.Generic` on the subtype of their range, so you can "
+"declare a variable to be `!Multirange[date]` and mypy will complain if you "
+"try to add a `!Range[Decimal]` to it."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
+#: of psycopg.types.multirange.MultirangeInfo:1
+msgid "Manage information about a multirange type."
+msgstr ""
+
+#: ../../../api/types.rst:308
+msgid ""
+"`!MultirangeInfo` is a `~psycopg.types.TypeInfo` subclass: check its "
+"documentation for general details, especially the "
+"`~psycopg.types.TypeInfo.fetch()` method."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
+#: of psycopg.types.multirange.register_multirange:1
+msgid "Register the adapters to load and dump a multirange type."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
+#: of psycopg.types.multirange.register_multirange:3
+msgid "The object with the information about the multirange to register."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/multirange.py:docstring
+#: of psycopg.types.multirange.register_multirange:7
+msgid ""
+"Register loaders so that loading data of this type will result in a "
+"`Multirange` with bounds parsed as the right subtype."
+msgstr ""
+
+#: ../../../api/types.rst:318
+msgid "Composite adapters"
+msgstr ""
+
+#: ../../../api/types.rst:320
+msgid "See :ref:`adapt-composite` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
+#: of psycopg.types.composite.CompositeInfo:1
+msgid "Manage information about a composite type."
+msgstr ""
+
+#: ../../../api/types.rst:326
+msgid ""
+"`!CompositeInfo` is a `~psycopg.types.TypeInfo` subclass: check its "
+"documentation for the general usage, especially the "
+"`~psycopg.types.TypeInfo.fetch()` method."
+msgstr ""
+
+#: ../../../api/types.rst:333
+msgid "Tuple containing the field names of the composite type."
+msgstr ""
+
+#: ../../../api/types.rst:338
+msgid "Tuple containing the field OIDs of the composite type."
+msgstr ""
+
+#: ../../../api/types.rst:343
+msgid ""
+"After `register_composite()` is called, it will contain the Python type "
+"adapting the registered composite."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
+#: of psycopg.types.composite.register_composite:1
+msgid "Register the adapters to load and dump a composite type."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
+#: of psycopg.types.composite.register_composite:3
+msgid "The object with the information about the composite to register."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
+#: of psycopg.types.composite.register_composite:6
+msgid ""
+"Callable to create a Python object from the sequence of attributes read from "
+"the composite."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
+#: of psycopg.types.composite.register_composite:8
+msgid ""
+"optional function that will be used when loading a composite type from the "
+"database if the Python type is not a sequence compatible with the composite "
+"fields"
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/composite.py:docstring
+#: of psycopg.types.composite.register_composite:11
+msgid ""
+"optional function that will be used when dumping an object to the database "
+"if the object is not a sequence compatible with the composite fields"
+msgstr ""
+
+#: ../../../api/types.rst:348
+msgid ""
+"After registering the `CompositeInfo`, fetching data of the registered "
+"composite type will invoke `!factory` to create corresponding Python "
+"objects. If no factory is specified, Psycopg will generate a "
+"`~collections.namedtuple` with the same fields as the composite type, and "
+"use it to return fetched data. The factory will be made available on `!"
+"info.`\\ `~CompositeInfo.python_type`."
+msgstr ""
+
+#: ../../../api/types.rst:355
+msgid ""
+"If the `!factory` is a type (and not a generic callable) then dumpers for "
+"such type are created and registered too, so that passing objects of that "
+"type to a query will adapt them to the registered composite type. This "
+"assumes that the `!factory` type is a sequence; if this is not the case you "
+"can specify the `!make_sequence` parameter: a function taking the object to "
+"dump and the composite info and returning a sequence of values. "
+"See :ref:`composite-non-sequence`."
+msgstr ""
+
+#: ../../../api/types.rst:363
+msgid ""
+"The `!factory` callable will be called with the sequence of values from the "
+"composite. If passing the sequence of positional arguments is not suitable "
+"for the `!factory` type you can specify the `!make_object` parameter: a "
+"function taking the sequence of composite values and the type info, and "
+"which should return a new instance of the object to load. "
+"See :ref:`composite-non-sequence`."
+msgstr ""
+
+#: ../../../api/types.rst:370
+msgid "the `!make_object` and `!make_sequence` parameters."
+msgstr ""
+
+#: ../../../api/types.rst:377
+msgid "Hstore adapters"
+msgstr ""
+
+#: ../../../api/types.rst:379
+msgid "See :ref:`adapt-hstore` for details."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/hstore.py:docstring
+#: of psycopg.types.hstore.register_hstore:1
+msgid "Register the adapters to load and dump hstore."
+msgstr ""
+
+#: ../../../../../../.conda/lib/python3.14/site-packages/psycopg/types/hstore.py:docstring
+#: of psycopg.types.hstore.register_hstore:3
+msgid "The object with the information about the hstore type."
+msgstr ""
+
+#: ../../../api/types.rst:389
+msgid "Shapely adapters"
+msgstr ""
+
+#: ../../../api/types.rst:391
+msgid "See :ref:`adapt-shapely` for details."
+msgstr ""
+
+#: ../../../api/types.rst:397
+msgid "Register Shapely dumpers and loaders."
+msgstr ""
+
+#: ../../../api/types.rst:399
+msgid ""
+"After invoking this function on an adapter, the queries retrieving PostGIS "
+"geometry objects will return Shapely's shape object instances both in text "
+"and binary mode."
+msgstr ""
+
+#: ../../../api/types.rst:403
+msgid "Similarly, shape objects can be sent to the database."
+msgstr ""
+
+#: ../../../api/types.rst:405
+msgid "This requires the Shapely library to be installed."
+msgstr ""
+
+#: ../../../api/types.rst:407
+msgid "The object with the information about the geometry type."
+msgstr ""
